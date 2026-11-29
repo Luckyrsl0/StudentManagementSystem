@@ -1,4 +1,5 @@
-﻿using StudentManagementSystem.Model;
+﻿using StudentManagementSystem.Control;
+using StudentManagementSystem.Model;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -14,6 +15,7 @@ namespace StudentManagementSystem.Forms
         private Button currentActiveButton;
         private Color activeColor;
         private readonly User? currentUser;
+        private UserControl? activeControl = null;
 
         // Default constructor (kinahanglan sa Visual Studio Designer)
         public MainForm()
@@ -36,7 +38,6 @@ namespace StudentManagementSystem.Forms
             // Admin lang ang makakita ug makagamit sa User Management button
             bool isAdmin = currentUser is Administrator || currentUser?.Role == "Admin";
             userManageBtn.Enabled = isAdmin;
-
             userManageBtn.ForeColor = isAdmin ? Color.White : Color.Gray;
         }
 
@@ -61,9 +62,48 @@ namespace StudentManagementSystem.Forms
             currentActiveButton.BackColor = Color.FromArgb(28, 77, 189);
         }
 
+        // Ilisan ang sulod sa viewPanel og UserControl
+        private void LoadViewControl(UserControl control)
+        {
+            if (activeControl != null)
+            {
+                viewPanel.Controls.Remove(activeControl);
+                activeControl.Dispose();
+                activeControl = null;
+            }
+
+            // Itago una ang default Home elements sulod sa viewPanel
+            foreach (System.Windows.Forms.Control c in viewPanel.Controls)
+            {
+                c.Visible = false;
+            }
+
+            activeControl = control;
+            control.Dock = DockStyle.Fill;
+            viewPanel.Controls.Add(control);
+            control.BringToFront();
+        }
+
+        // Ibalik ang default Home screen sa viewPanel
+        private void ShowHomeView()
+        {
+            if (activeControl != null)
+            {
+                viewPanel.Controls.Remove(activeControl);
+                activeControl.Dispose();
+                activeControl = null;
+            }
+
+            foreach (System.Windows.Forms.Control c in viewPanel.Controls)
+            {
+                c.Visible = true;
+            }
+        }
+
         private void homeBtn_Click(object sender, EventArgs e)
         {
             SetActiveButton((Button)sender);
+            ShowHomeView();
         }
 
         private void studentBtn_Click(object sender, EventArgs e)
@@ -90,8 +130,7 @@ namespace StudentManagementSystem.Forms
             }
 
             SetActiveButton((Button)sender);
-
-            // Pwede na nimo gamiton ang 'admin' object diri (e.g., admin.CreateAccount / admin.DeleteAccount)
+            LoadViewControl(new AdministratorControl(admin));
         }
 
         private void LogoutBtn_Click(object sender, EventArgs e)
