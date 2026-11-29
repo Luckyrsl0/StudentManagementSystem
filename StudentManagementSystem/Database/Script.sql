@@ -7,6 +7,15 @@ CREATE TABLE users (
     role VARCHAR(50) NOT NULL
 );
 
+CREATE TABLE Administrator (
+    userId INT PRIMARY KEY,
+    adminCode VARCHAR(50) NOT NULL UNIQUE,
+    CONSTRAINT fk_administrator_user
+        FOREIGN KEY (userId) REFERENCES users(userId)
+        ON DELETE CASCADE
+        ON UPDATE CASCADE
+);
+
 INSERT INTO users (username, passwordHash, role)
 VALUES 
 	('admin', 'admin1234', 'Admin'),
