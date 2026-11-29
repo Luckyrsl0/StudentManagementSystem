@@ -1,7 +1,7 @@
-using System;
-using System.Windows.Forms;
 using StudentManagementSystem.Forms;
 using StudentManagementSystem.Model;
+using System;
+using System.Windows.Forms;
 
 namespace StudentManagementSystem
 {
@@ -53,7 +53,7 @@ namespace StudentManagementSystem
                 {
                     MessageBox.Show($"Login successful! Welcome, {currentUser.Username} ({currentUser.Role}).", "Login Successful", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
-                    MainForm mainForm = new MainForm();
+                    MainForm mainForm = new MainForm(currentUser);
                     mainForm.FormClosed += (s, args) => this.Close();
                     mainForm.Show();
                     this.Hide();
@@ -76,7 +76,7 @@ namespace StudentManagementSystem
             {
                 forgotForm.ShowDialog();
             }
-            this.Show(); 
+            this.Show();
         }
 
         private void ExitLabel_Click(object sender, EventArgs e)

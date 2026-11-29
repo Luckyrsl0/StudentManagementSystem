@@ -11,10 +11,11 @@ namespace StudentManagementSystem.Forms
 {
     public partial class MainForm : Form
     {
-
         private Button currentActiveButton;
         private Color activeColor;
-      
+        private readonly User? currentUser;
+
+        // Default constructor (kinahanglan sa Visual Studio Designer)
         public MainForm()
         {
             InitializeComponent();
@@ -23,15 +24,31 @@ namespace StudentManagementSystem.Forms
             currentActiveButton = homebtn;
         }
 
+        // Constructor nga gamiton gikan sa LoginForm
+        public MainForm(User loggedInUser) : this()
+        {
+            this.currentUser = loggedInUser;
+            ApplyRolePermissions();
+        }
+
+        private void ApplyRolePermissions()
+        {
+            // Admin lang ang makakita ug makagamit sa User Management button
+            bool isAdmin = currentUser is Administrator || currentUser?.Role == "Admin";
+            userManageBtn.Enabled = isAdmin;
+
+            userManageBtn.ForeColor = isAdmin ? Color.White : Color.Gray;
+        }
+
         private void Dashboard_Load(object sender, EventArgs e)
         {
-           activeColor = homebtn.BackColor;
+            activeColor = homebtn.BackColor;
             currentActiveButton = homebtn;
         }
 
         private void SetActiveButton(Button button)
         {
-            if(button == currentActiveButton)
+            if (button == currentActiveButton)
             {
                 return; // Button is already active, no need to change
             }
@@ -44,12 +61,11 @@ namespace StudentManagementSystem.Forms
             currentActiveButton.BackColor = Color.FromArgb(28, 77, 189);
         }
 
-
         private void homeBtn_Click(object sender, EventArgs e)
         {
             SetActiveButton((Button)sender);
         }
-        
+
         private void studentBtn_Click(object sender, EventArgs e)
         {
             SetActiveButton((Button)sender);
@@ -67,10 +83,16 @@ namespace StudentManagementSystem.Forms
 
         private void userBtn_Click(object sender, EventArgs e)
         {
+            if (currentUser is not Administrator admin)
+            {
+                MessageBox.Show("Access Denied: Administrators only.", "Unauthorized", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
             SetActiveButton((Button)sender);
+
+            // Pwede na nimo gamiton ang 'admin' object diri (e.g., admin.CreateAccount / admin.DeleteAccount)
         }
-
-
 
         private void LogoutBtn_Click(object sender, EventArgs e)
         {
@@ -79,6 +101,5 @@ namespace StudentManagementSystem.Forms
             loginForm.Show();
             this.Hide();
         }
-
     }
 }
