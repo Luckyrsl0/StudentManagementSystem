@@ -73,6 +73,16 @@ namespace StudentManagementSystem.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap blue_home {
+            get {
+                object obj = ResourceManager.GetObject("blue_home", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap hiddenEyeIcon {
             get {
                 object obj = ResourceManager.GetObject("hiddenEyeIcon", resourceCulture);
@@ -226,6 +236,16 @@ namespace StudentManagementSystem.Properties {
         internal static System.Drawing.Bitmap white_list {
             get {
                 object obj = ResourceManager.GetObject("white_list", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap whtie_logout {
+            get {
+                object obj = ResourceManager.GetObject("whtie_logout", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }

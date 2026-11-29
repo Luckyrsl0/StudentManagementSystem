@@ -28,98 +28,142 @@
         /// </summary>
         private void InitializeComponent()
         {
-            panel2 = new Panel();
-            panel6 = new Panel();
-            panel5 = new Panel();
-            label2 = new Label();
+            leftNavPanel = new Panel();
+            panel1 = new Panel();
             filterText = new TextBox();
+            addBtn = new Button();
+            homebtn = new Button();
+            grayline1 = new Panel();
+            grayline0 = new Panel();
             LogoutBtn = new Button();
             userManageBtn = new Button();
             enrollBtn = new Button();
             courseBtn = new Button();
             studentBtn = new Button();
-            addStudentBtn = new Button();
-            panel3 = new Panel();
-            panel1 = new Panel();
-            panel4 = new Panel();
-            pictureBox1 = new PictureBox();
+            viewPanel = new Panel();
+            grayline3 = new Panel();
             Home = new Label();
-            panel2.SuspendLayout();
-            panel3.SuspendLayout();
+            pictureBox1 = new PictureBox();
+            waveDesign = new Panel();
+            headerPanel = new Panel();
+            leftNavPanel.SuspendLayout();
+            viewPanel.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             SuspendLayout();
             // 
-            // panel2
+            // leftNavPanel
             // 
-            panel2.BackColor = Color.FromArgb(15, 40, 84);
-            panel2.Controls.Add(panel6);
-            panel2.Controls.Add(panel5);
-            panel2.Controls.Add(label2);
-            panel2.Controls.Add(filterText);
-            panel2.Controls.Add(LogoutBtn);
-            panel2.Controls.Add(userManageBtn);
-            panel2.Controls.Add(enrollBtn);
-            panel2.Controls.Add(courseBtn);
-            panel2.Controls.Add(studentBtn);
-            panel2.Controls.Add(addStudentBtn);
-            panel2.Location = new Point(1, -3);
-            panel2.Name = "panel2";
-            panel2.Size = new Size(325, 661);
-            panel2.TabIndex = 2;
-            panel2.Paint += panel2_Paint;
+            leftNavPanel.BackColor = Color.FromArgb(15, 40, 84);
+            leftNavPanel.Controls.Add(panel1);
+            leftNavPanel.Controls.Add(filterText);
+            leftNavPanel.Controls.Add(addBtn);
+            leftNavPanel.Controls.Add(homebtn);
+            leftNavPanel.Controls.Add(grayline1);
+            leftNavPanel.Controls.Add(grayline0);
+            leftNavPanel.Controls.Add(LogoutBtn);
+            leftNavPanel.Controls.Add(userManageBtn);
+            leftNavPanel.Controls.Add(enrollBtn);
+            leftNavPanel.Controls.Add(courseBtn);
+            leftNavPanel.Controls.Add(studentBtn);
+            leftNavPanel.Location = new Point(1, -2);
+            leftNavPanel.Margin = new Padding(3, 2, 3, 2);
+            leftNavPanel.Name = "leftNavPanel";
+            leftNavPanel.Size = new Size(284, 496);
+            leftNavPanel.TabIndex = 2;
             // 
-            // panel6
+            // panel1
             // 
-            panel6.BackColor = Color.FromArgb(212, 212, 212);
-            panel6.Location = new Point(13, 501);
-            panel6.Name = "panel6";
-            panel6.Size = new Size(280, 1);
-            panel6.TabIndex = 1;
-            // 
-            // panel5
-            // 
-            panel5.BackColor = Color.FromArgb(212, 212, 212);
-            panel5.Location = new Point(13, 167);
-            panel5.Name = "panel5";
-            panel5.Size = new Size(280, 1);
-            panel5.TabIndex = 0;
-            // 
-            // label2
-            // 
-            label2.AutoSize = true;
-            label2.Font = new Font("Century Gothic", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label2.ForeColor = Color.FromArgb(107, 103, 103);
-            label2.Location = new Point(21, 193);
-            label2.Name = "label2";
-            label2.Size = new Size(71, 18);
-            label2.TabIndex = 8;
-            label2.Text = "Modules";
+            panel1.AllowDrop = true;
+            panel1.BackColor = Color.FromArgb(28, 77, 189);
+            panel1.Location = new Point(22, 179);
+            panel1.Margin = new Padding(3, 2, 3, 2);
+            panel1.Name = "panel1";
+            panel1.Size = new Size(238, 2);
+            panel1.TabIndex = 1;
             // 
             // filterText
             // 
-            filterText.Cursor = Cursors.Hand;
-            filterText.Font = new Font("Century Gothic", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            filterText.ForeColor = Color.FromArgb(19, 99, 212);
-            filterText.Location = new Point(18, 97);
-            filterText.Multiline = true;
+            filterText.BackColor = Color.FromArgb(15, 40, 84);
+            filterText.BorderStyle = BorderStyle.None;
+            filterText.Font = new Font("Century Gothic", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            filterText.ForeColor = Color.White;
+            filterText.Location = new Point(21, 152);
             filterText.Name = "filterText";
-            filterText.PlaceholderText = "Search";
-            filterText.Size = new Size(271, 44);
-            filterText.TabIndex = 7;
+            filterText.PlaceholderText = "Search...";
+            filterText.Size = new Size(238, 20);
+            filterText.TabIndex = 10;
+            // 
+            // addBtn
+            // 
+            addBtn.BackColor = Color.FromArgb(28, 77, 189);
+            addBtn.Cursor = Cursors.Hand;
+            addBtn.FlatAppearance.BorderSize = 0;
+            addBtn.FlatStyle = FlatStyle.Flat;
+            addBtn.Font = new Font("Century Gothic", 11.25F);
+            addBtn.ForeColor = Color.White;
+            addBtn.Image = Properties.Resources.white_add;
+            addBtn.ImageAlign = ContentAlignment.MiddleLeft;
+            addBtn.Location = new Point(21, 109);
+            addBtn.Margin = new Padding(3, 2, 3, 2);
+            addBtn.Name = "addBtn";
+            addBtn.Size = new Size(238, 35);
+            addBtn.TabIndex = 9;
+            addBtn.Text = "New Student";
+            addBtn.UseVisualStyleBackColor = false;
+            // 
+            // homebtn
+            // 
+            homebtn.BackColor = Color.FromArgb(28, 77, 189);
+            homebtn.Cursor = Cursors.Hand;
+            homebtn.FlatAppearance.BorderSize = 0;
+            homebtn.FlatStyle = FlatStyle.Flat;
+            homebtn.Font = new Font("Century Gothic", 11.25F);
+            homebtn.ForeColor = Color.White;
+            homebtn.Image = Properties.Resources.white_home;
+            homebtn.ImageAlign = ContentAlignment.MiddleLeft;
+            homebtn.Location = new Point(21, 209);
+            homebtn.Margin = new Padding(3, 2, 3, 2);
+            homebtn.Name = "homebtn";
+            homebtn.Size = new Size(238, 35);
+            homebtn.TabIndex = 8;
+            homebtn.Text = "Home";
+            homebtn.UseVisualStyleBackColor = false;
+            homebtn.Click += homeBtn_Click;
+            // 
+            // grayline1
+            // 
+            grayline1.BackColor = Color.FromArgb(212, 212, 212);
+            grayline1.Location = new Point(17, 418);
+            grayline1.Margin = new Padding(3, 2, 3, 2);
+            grayline1.Name = "grayline1";
+            grayline1.Size = new Size(245, 1);
+            grayline1.TabIndex = 1;
+            // 
+            // grayline0
+            // 
+            grayline0.AllowDrop = true;
+            grayline0.BackColor = Color.FromArgb(212, 212, 212);
+            grayline0.Location = new Point(17, 194);
+            grayline0.Margin = new Padding(3, 2, 3, 2);
+            grayline0.Name = "grayline0";
+            grayline0.Size = new Size(245, 1);
+            grayline0.TabIndex = 0;
             // 
             // LogoutBtn
             // 
-            LogoutBtn.BackColor = Color.IndianRed;
+            LogoutBtn.BackColor = Color.Transparent;
             LogoutBtn.Cursor = Cursors.Hand;
             LogoutBtn.FlatAppearance.BorderColor = Color.Red;
             LogoutBtn.FlatAppearance.BorderSize = 0;
             LogoutBtn.FlatStyle = FlatStyle.Flat;
             LogoutBtn.Font = new Font("Century Gothic", 11.25F, FontStyle.Bold);
             LogoutBtn.ForeColor = Color.White;
+            LogoutBtn.Image = Properties.Resources.whtie_logout;
             LogoutBtn.ImageAlign = ContentAlignment.MiddleLeft;
-            LogoutBtn.Location = new Point(17, 561);
+            LogoutBtn.Location = new Point(21, 431);
+            LogoutBtn.Margin = new Padding(3, 2, 3, 2);
             LogoutBtn.Name = "LogoutBtn";
-            LogoutBtn.Size = new Size(272, 52);
+            LogoutBtn.Size = new Size(238, 39);
             LogoutBtn.TabIndex = 6;
             LogoutBtn.Text = "Log Out";
             LogoutBtn.UseVisualStyleBackColor = false;
@@ -127,7 +171,7 @@
             // 
             // userManageBtn
             // 
-            userManageBtn.BackColor = Color.RoyalBlue;
+            userManageBtn.BackColor = Color.Transparent;
             userManageBtn.Cursor = Cursors.Hand;
             userManageBtn.FlatAppearance.BorderSize = 0;
             userManageBtn.FlatStyle = FlatStyle.Flat;
@@ -135,16 +179,18 @@
             userManageBtn.ForeColor = Color.White;
             userManageBtn.Image = Properties.Resources.white_groups;
             userManageBtn.ImageAlign = ContentAlignment.MiddleLeft;
-            userManageBtn.Location = new Point(17, 408);
+            userManageBtn.Location = new Point(21, 371);
+            userManageBtn.Margin = new Padding(3, 2, 3, 2);
             userManageBtn.Name = "userManageBtn";
-            userManageBtn.Size = new Size(272, 48);
+            userManageBtn.Size = new Size(238, 36);
             userManageBtn.TabIndex = 5;
             userManageBtn.Text = "User Management";
             userManageBtn.UseVisualStyleBackColor = false;
+            userManageBtn.Click += userBtn_Click;
             // 
             // enrollBtn
             // 
-            enrollBtn.BackColor = Color.RoyalBlue;
+            enrollBtn.BackColor = Color.Transparent;
             enrollBtn.Cursor = Cursors.Hand;
             enrollBtn.FlatAppearance.BorderSize = 0;
             enrollBtn.FlatStyle = FlatStyle.Flat;
@@ -152,16 +198,18 @@
             enrollBtn.ForeColor = Color.White;
             enrollBtn.Image = Properties.Resources.white_list;
             enrollBtn.ImageAlign = ContentAlignment.MiddleLeft;
-            enrollBtn.Location = new Point(17, 350);
+            enrollBtn.Location = new Point(21, 327);
+            enrollBtn.Margin = new Padding(3, 2, 3, 2);
             enrollBtn.Name = "enrollBtn";
-            enrollBtn.Size = new Size(272, 52);
+            enrollBtn.Size = new Size(238, 39);
             enrollBtn.TabIndex = 4;
             enrollBtn.Text = "Enrollments";
             enrollBtn.UseVisualStyleBackColor = false;
+            enrollBtn.Click += enrollmentBtn_Click;
             // 
             // courseBtn
             // 
-            courseBtn.BackColor = Color.RoyalBlue;
+            courseBtn.BackColor = Color.Transparent;
             courseBtn.Cursor = Cursors.Hand;
             courseBtn.FlatAppearance.BorderSize = 0;
             courseBtn.FlatStyle = FlatStyle.Flat;
@@ -169,16 +217,18 @@
             courseBtn.ForeColor = Color.White;
             courseBtn.Image = Properties.Resources.white_book;
             courseBtn.ImageAlign = ContentAlignment.MiddleLeft;
-            courseBtn.Location = new Point(17, 297);
+            courseBtn.Location = new Point(21, 288);
+            courseBtn.Margin = new Padding(3, 2, 3, 2);
             courseBtn.Name = "courseBtn";
-            courseBtn.Size = new Size(272, 47);
+            courseBtn.Size = new Size(238, 35);
             courseBtn.TabIndex = 3;
             courseBtn.Text = "Courses";
             courseBtn.UseVisualStyleBackColor = false;
+            courseBtn.Click += courseBtn_Click;
             // 
             // studentBtn
             // 
-            studentBtn.BackColor = Color.RoyalBlue;
+            studentBtn.BackColor = Color.Transparent;
             studentBtn.Cursor = Cursors.Hand;
             studentBtn.FlatAppearance.BorderSize = 0;
             studentBtn.FlatStyle = FlatStyle.Flat;
@@ -186,118 +236,116 @@
             studentBtn.ForeColor = Color.White;
             studentBtn.Image = Properties.Resources.white_groups;
             studentBtn.ImageAlign = ContentAlignment.MiddleLeft;
-            studentBtn.Location = new Point(17, 244);
+            studentBtn.Location = new Point(21, 248);
+            studentBtn.Margin = new Padding(3, 2, 3, 2);
             studentBtn.Name = "studentBtn";
-            studentBtn.Size = new Size(272, 47);
+            studentBtn.Size = new Size(238, 35);
             studentBtn.TabIndex = 2;
             studentBtn.Text = "Student";
             studentBtn.UseVisualStyleBackColor = false;
+            studentBtn.Click += studentBtn_Click;
             // 
-            // addStudentBtn
+            // viewPanel
             // 
-            addStudentBtn.BackColor = Color.FromArgb(19, 99, 212);
-            addStudentBtn.Cursor = Cursors.Hand;
-            addStudentBtn.FlatStyle = FlatStyle.Flat;
-            addStudentBtn.Font = new Font("Century Gothic", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            addStudentBtn.ForeColor = Color.White;
-            addStudentBtn.Image = Properties.Resources.white_add;
-            addStudentBtn.ImageAlign = ContentAlignment.MiddleLeft;
-            addStudentBtn.Location = new Point(17, 28);
-            addStudentBtn.Name = "addStudentBtn";
-            addStudentBtn.Size = new Size(272, 51);
-            addStudentBtn.TabIndex = 1;
-            addStudentBtn.Text = "New Student";
-            addStudentBtn.TextImageRelation = TextImageRelation.ImageBeforeText;
-            addStudentBtn.UseVisualStyleBackColor = false;
+            viewPanel.BackColor = Color.White;
+            viewPanel.Controls.Add(grayline3);
+            viewPanel.Controls.Add(Home);
+            viewPanel.Controls.Add(pictureBox1);
+            viewPanel.Controls.Add(waveDesign);
+            viewPanel.Location = new Point(292, 61);
+            viewPanel.Margin = new Padding(3, 2, 3, 2);
+            viewPanel.Name = "viewPanel";
+            viewPanel.Size = new Size(704, 410);
+            viewPanel.TabIndex = 3;
             // 
-            // panel3
+            // grayline3
             // 
-            panel3.BackColor = SystemColors.InactiveBorder;
-            panel3.Controls.Add(Home);
-            panel3.Controls.Add(pictureBox1);
-            panel3.Controls.Add(panel4);
-            panel3.Location = new Point(334, 81);
-            panel3.Name = "panel3";
-            panel3.Size = new Size(804, 547);
-            panel3.TabIndex = 3;
-            // 
-            // panel1
-            // 
-            panel1.BackColor = Color.Black;
-            panel1.Location = new Point(296, -3);
-            panel1.Name = "panel1";
-            panel1.Size = new Size(900, 78);
-            panel1.TabIndex = 3;
-            // 
-            // panel4
-            // 
-            panel4.BackColor = Color.RoyalBlue;
-            panel4.Location = new Point(24, 87);
-            panel4.Name = "panel4";
-            panel4.Size = new Size(755, 442);
-            panel4.TabIndex = 0;
-            // 
-            // pictureBox1
-            // 
-            pictureBox1.BackColor = Color.FromArgb(19, 99, 212);
-            pictureBox1.Image = Properties.Resources.white_home;
-            pictureBox1.Location = new Point(23, 13);
-            pictureBox1.Margin = new Padding(3, 4, 3, 4);
-            pictureBox1.Name = "pictureBox1";
-            pictureBox1.Size = new Size(49, 49);
-            pictureBox1.SizeMode = PictureBoxSizeMode.Zoom;
-            pictureBox1.TabIndex = 2;
-            pictureBox1.TabStop = false;
+            grayline3.BackColor = Color.FromArgb(212, 212, 212);
+            grayline3.Location = new Point(21, 55);
+            grayline3.Margin = new Padding(3, 2, 3, 2);
+            grayline3.Name = "grayline3";
+            grayline3.Size = new Size(661, 1);
+            grayline3.TabIndex = 1;
             // 
             // Home
             // 
             Home.AutoSize = true;
-            Home.Font = new Font("Century Gothic", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            Home.Location = new Point(78, 27);
+            Home.Font = new Font("Century Gothic", 21.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            Home.ForeColor = Color.FromArgb(15, 40, 84);
+            Home.Location = new Point(69, 10);
             Home.Name = "Home";
             Home.RightToLeft = RightToLeft.Yes;
-            Home.Size = new Size(65, 23);
+            Home.Size = new Size(100, 36);
             Home.TabIndex = 1;
             Home.Text = "Home";
-            Home.Click += Home_Click;
+            // 
+            // pictureBox1
+            // 
+            pictureBox1.BackColor = Color.Transparent;
+            pictureBox1.Image = Properties.Resources.blue_home;
+            pictureBox1.Location = new Point(20, 10);
+            pictureBox1.Name = "pictureBox1";
+            pictureBox1.Size = new Size(43, 37);
+            pictureBox1.SizeMode = PictureBoxSizeMode.Zoom;
+            pictureBox1.TabIndex = 2;
+            pictureBox1.TabStop = false;
+            // 
+            // waveDesign
+            // 
+            waveDesign.BackgroundImage = Properties.Resources.waev1;
+            waveDesign.BackgroundImageLayout = ImageLayout.Stretch;
+            waveDesign.Location = new Point(-23, 308);
+            waveDesign.Name = "waveDesign";
+            waveDesign.Size = new Size(744, 122);
+            waveDesign.TabIndex = 4;
+            // 
+            // headerPanel
+            // 
+            headerPanel.BackColor = Color.FromArgb(28, 77, 189);
+            headerPanel.Location = new Point(259, -2);
+            headerPanel.Margin = new Padding(3, 2, 3, 2);
+            headerPanel.Name = "headerPanel";
+            headerPanel.Size = new Size(788, 58);
+            headerPanel.TabIndex = 3;
             // 
             // MainForm
             // 
-            AutoScaleDimensions = new SizeF(8F, 20F);
+            AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(222, 222, 222);
-            ClientSize = new Size(1150, 640);
-            Controls.Add(panel3);
-            Controls.Add(panel2);
-            Controls.Add(panel1);
-            Margin = new Padding(3, 4, 3, 4);
+            ClientSize = new Size(1006, 480);
+            Controls.Add(viewPanel);
+            Controls.Add(leftNavPanel);
+            Controls.Add(headerPanel);
             Name = "MainForm";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "MainForm";
-            panel2.ResumeLayout(false);
-            panel2.PerformLayout();
-            panel3.ResumeLayout(false);
-            panel3.PerformLayout();
+            leftNavPanel.ResumeLayout(false);
+            leftNavPanel.PerformLayout();
+            viewPanel.ResumeLayout(false);
+            viewPanel.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             ResumeLayout(false);
         }
 
         #endregion
-        private Panel panel2;
-        private Panel panel5;
-        private Panel panel3;
-        private Panel panel4;
+        private Panel leftNavPanel;
+        private Panel grayline0;
+        private Panel viewPanel;
         private Button LogoutBtn;
         private Button userManageBtn;
         private Button enrollBtn;
         private Button courseBtn;
         private Button studentBtn;
-        private Button addStudentBtn;
-        private Label label2;
-        private TextBox filterText;
         private Label Home;
         private PictureBox pictureBox1;
-        private Panel panel6;
+        private Panel grayline1;
+        private Panel headerPanel;
+        private Button homebtn;
+        private Button addBtn;
+        private Panel grayline3;
+        private TextBox filterText;
         private Panel panel1;
+        private Panel waveDesign;
     }
 }
