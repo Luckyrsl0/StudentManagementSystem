@@ -79,6 +79,7 @@
             // 
             btnResetPassword.BackColor = Color.FromArgb(15, 40, 84);
             btnResetPassword.Cursor = Cursors.Hand;
+            btnResetPassword.FlatAppearance.BorderColor = Color.FromArgb(15, 40, 84);
             btnResetPassword.FlatAppearance.BorderSize = 0;
             btnResetPassword.FlatStyle = FlatStyle.Flat;
             btnResetPassword.Font = new Font("Century Gothic", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
@@ -88,6 +89,7 @@
             btnResetPassword.Name = "btnResetPassword";
             btnResetPassword.Size = new Size(219, 38);
             btnResetPassword.TabIndex = 27;
+            btnResetPassword.TabStop = false;
             btnResetPassword.Text = "Continue";
             btnResetPassword.UseVisualStyleBackColor = false;
             btnResetPassword.Click += btnResetPassword_Click;

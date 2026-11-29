@@ -13,6 +13,7 @@ namespace StudentManagementSystem.Model
         public int UserId => userId;
         public string Username => username;
         public string Role => role;
+        internal string PasswordHash => passwordHash;
 
         protected User(int userId, string username, string passwordHash, string role)
         {

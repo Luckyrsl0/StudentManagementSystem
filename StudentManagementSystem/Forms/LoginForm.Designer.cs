@@ -104,6 +104,7 @@
             // 
             loginBtn.BackColor = Color.FromArgb(15, 40, 84);
             loginBtn.Cursor = Cursors.Hand;
+            loginBtn.FlatAppearance.BorderColor = Color.FromArgb(15, 40, 84);
             loginBtn.FlatAppearance.BorderSize = 0;
             loginBtn.FlatStyle = FlatStyle.Flat;
             loginBtn.Font = new Font("Century Gothic", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
@@ -113,6 +114,7 @@
             loginBtn.Name = "loginBtn";
             loginBtn.Size = new Size(176, 49);
             loginBtn.TabIndex = 5;
+            loginBtn.TabStop = false;
             loginBtn.Text = "Log in";
             loginBtn.UseVisualStyleBackColor = false;
             loginBtn.Click += loginBtn_Click;

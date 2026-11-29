@@ -1,4 +1,5 @@
-﻿using System;
+﻿using StudentManagementSystem.Model;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -13,11 +14,10 @@ namespace StudentManagementSystem.Forms
 
         private Button currentActiveButton;
         private Color activeColor;
-
+      
         public MainForm()
         {
             InitializeComponent();
-
 
             activeColor = homebtn.BackColor;
             currentActiveButton = homebtn;

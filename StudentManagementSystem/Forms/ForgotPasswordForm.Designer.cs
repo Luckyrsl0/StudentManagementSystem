@@ -46,6 +46,7 @@
             // 
             btnVerifyUsername.BackColor = Color.FromArgb(11, 45, 107);
             btnVerifyUsername.Cursor = Cursors.Hand;
+            btnVerifyUsername.FlatAppearance.BorderColor = Color.FromArgb(15, 40, 84);
             btnVerifyUsername.FlatAppearance.BorderSize = 0;
             btnVerifyUsername.FlatStyle = FlatStyle.Flat;
             btnVerifyUsername.Font = new Font("Century Gothic", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
@@ -55,6 +56,7 @@
             btnVerifyUsername.Name = "btnVerifyUsername";
             btnVerifyUsername.Size = new Size(219, 49);
             btnVerifyUsername.TabIndex = 16;
+            btnVerifyUsername.TabStop = false;
             btnVerifyUsername.Text = "Continue";
             btnVerifyUsername.UseVisualStyleBackColor = false;
             btnVerifyUsername.Click += btnVerifyUsername_Click;

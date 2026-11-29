@@ -29,6 +29,7 @@
         private void InitializeComponent()
         {
             leftNavPanel = new Panel();
+            logo = new PictureBox();
             panel1 = new Panel();
             filterText = new TextBox();
             addBtn = new Button();
@@ -41,19 +42,26 @@
             courseBtn = new Button();
             studentBtn = new Button();
             viewPanel = new Panel();
+            pictureBox2 = new PictureBox();
+            label3 = new Label();
+            label2 = new Label();
+            label1 = new Label();
             grayline3 = new Panel();
             Home = new Label();
             pictureBox1 = new PictureBox();
             waveDesign = new Panel();
             headerPanel = new Panel();
             leftNavPanel.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)logo).BeginInit();
             viewPanel.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox2).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             SuspendLayout();
             // 
             // leftNavPanel
             // 
             leftNavPanel.BackColor = Color.FromArgb(15, 40, 84);
+            leftNavPanel.Controls.Add(logo);
             leftNavPanel.Controls.Add(panel1);
             leftNavPanel.Controls.Add(filterText);
             leftNavPanel.Controls.Add(addBtn);
@@ -70,6 +78,16 @@
             leftNavPanel.Name = "leftNavPanel";
             leftNavPanel.Size = new Size(284, 496);
             leftNavPanel.TabIndex = 2;
+            // 
+            // logo
+            // 
+            logo.Image = Properties.Resources.logo;
+            logo.Location = new Point(21, 14);
+            logo.Name = "logo";
+            logo.Size = new Size(239, 90);
+            logo.SizeMode = PictureBoxSizeMode.Zoom;
+            logo.TabIndex = 11;
+            logo.TabStop = false;
             // 
             // panel1
             // 
@@ -98,6 +116,7 @@
             addBtn.BackColor = Color.FromArgb(28, 77, 189);
             addBtn.Cursor = Cursors.Hand;
             addBtn.FlatAppearance.BorderSize = 0;
+            addBtn.FlatAppearance.MouseOverBackColor = Color.FromArgb(73, 136, 196);
             addBtn.FlatStyle = FlatStyle.Flat;
             addBtn.Font = new Font("Century Gothic", 11.25F);
             addBtn.ForeColor = Color.White;
@@ -116,6 +135,7 @@
             homebtn.BackColor = Color.FromArgb(28, 77, 189);
             homebtn.Cursor = Cursors.Hand;
             homebtn.FlatAppearance.BorderSize = 0;
+            homebtn.FlatAppearance.MouseOverBackColor = Color.FromArgb(73, 136, 196);
             homebtn.FlatStyle = FlatStyle.Flat;
             homebtn.Font = new Font("Century Gothic", 11.25F);
             homebtn.ForeColor = Color.White;
@@ -153,8 +173,9 @@
             // 
             LogoutBtn.BackColor = Color.Transparent;
             LogoutBtn.Cursor = Cursors.Hand;
-            LogoutBtn.FlatAppearance.BorderColor = Color.Red;
+            LogoutBtn.FlatAppearance.BorderColor = Color.IndianRed;
             LogoutBtn.FlatAppearance.BorderSize = 0;
+            LogoutBtn.FlatAppearance.MouseOverBackColor = Color.IndianRed;
             LogoutBtn.FlatStyle = FlatStyle.Flat;
             LogoutBtn.Font = new Font("Century Gothic", 11.25F, FontStyle.Bold);
             LogoutBtn.ForeColor = Color.White;
@@ -174,6 +195,7 @@
             userManageBtn.BackColor = Color.Transparent;
             userManageBtn.Cursor = Cursors.Hand;
             userManageBtn.FlatAppearance.BorderSize = 0;
+            userManageBtn.FlatAppearance.MouseOverBackColor = Color.FromArgb(73, 136, 196);
             userManageBtn.FlatStyle = FlatStyle.Flat;
             userManageBtn.Font = new Font("Century Gothic", 11.25F);
             userManageBtn.ForeColor = Color.White;
@@ -193,6 +215,7 @@
             enrollBtn.BackColor = Color.Transparent;
             enrollBtn.Cursor = Cursors.Hand;
             enrollBtn.FlatAppearance.BorderSize = 0;
+            enrollBtn.FlatAppearance.MouseOverBackColor = Color.FromArgb(73, 136, 196);
             enrollBtn.FlatStyle = FlatStyle.Flat;
             enrollBtn.Font = new Font("Century Gothic", 11.25F);
             enrollBtn.ForeColor = Color.White;
@@ -212,6 +235,7 @@
             courseBtn.BackColor = Color.Transparent;
             courseBtn.Cursor = Cursors.Hand;
             courseBtn.FlatAppearance.BorderSize = 0;
+            courseBtn.FlatAppearance.MouseOverBackColor = Color.FromArgb(73, 136, 196);
             courseBtn.FlatStyle = FlatStyle.Flat;
             courseBtn.Font = new Font("Century Gothic", 11.25F);
             courseBtn.ForeColor = Color.White;
@@ -231,6 +255,7 @@
             studentBtn.BackColor = Color.Transparent;
             studentBtn.Cursor = Cursors.Hand;
             studentBtn.FlatAppearance.BorderSize = 0;
+            studentBtn.FlatAppearance.MouseOverBackColor = Color.FromArgb(73, 136, 196);
             studentBtn.FlatStyle = FlatStyle.Flat;
             studentBtn.Font = new Font("Century Gothic", 11.25F);
             studentBtn.ForeColor = Color.White;
@@ -248,6 +273,10 @@
             // viewPanel
             // 
             viewPanel.BackColor = Color.White;
+            viewPanel.Controls.Add(pictureBox2);
+            viewPanel.Controls.Add(label3);
+            viewPanel.Controls.Add(label2);
+            viewPanel.Controls.Add(label1);
             viewPanel.Controls.Add(grayline3);
             viewPanel.Controls.Add(Home);
             viewPanel.Controls.Add(pictureBox1);
@@ -257,6 +286,52 @@
             viewPanel.Name = "viewPanel";
             viewPanel.Size = new Size(704, 410);
             viewPanel.TabIndex = 3;
+            // 
+            // pictureBox2
+            // 
+            pictureBox2.Image = Properties.Resources.mainform;
+            pictureBox2.Location = new Point(443, 70);
+            pictureBox2.Name = "pictureBox2";
+            pictureBox2.Size = new Size(239, 215);
+            pictureBox2.SizeMode = PictureBoxSizeMode.Zoom;
+            pictureBox2.TabIndex = 8;
+            pictureBox2.TabStop = false;
+            // 
+            // label3
+            // 
+            label3.BackColor = Color.Transparent;
+            label3.Font = new Font("Century Gothic", 27.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label3.ForeColor = Color.FromArgb(15, 40, 84);
+            label3.Location = new Point(34, 161);
+            label3.Margin = new Padding(0);
+            label3.Name = "label3";
+            label3.Size = new Size(163, 41);
+            label3.TabIndex = 7;
+            label3.Text = "System";
+            // 
+            // label2
+            // 
+            label2.BackColor = Color.Transparent;
+            label2.Font = new Font("Century Gothic", 27.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label2.ForeColor = Color.FromArgb(28, 77, 189);
+            label2.Location = new Point(34, 121);
+            label2.Margin = new Padding(0);
+            label2.Name = "label2";
+            label2.Size = new Size(406, 52);
+            label2.TabIndex = 6;
+            label2.Text = "Student Management";
+            // 
+            // label1
+            // 
+            label1.BackColor = Color.Transparent;
+            label1.Font = new Font("Century Gothic", 27.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label1.ForeColor = Color.FromArgb(15, 40, 84);
+            label1.Location = new Point(34, 82);
+            label1.Margin = new Padding(0);
+            label1.Name = "label1";
+            label1.Size = new Size(406, 52);
+            label1.TabIndex = 5;
+            label1.Text = "Welcome to the";
             // 
             // grayline3
             // 
@@ -322,8 +397,10 @@
             Text = "MainForm";
             leftNavPanel.ResumeLayout(false);
             leftNavPanel.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)logo).EndInit();
             viewPanel.ResumeLayout(false);
             viewPanel.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox2).EndInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             ResumeLayout(false);
         }
@@ -347,5 +424,10 @@
         private TextBox filterText;
         private Panel panel1;
         private Panel waveDesign;
+        private Label label1;
+        private Label label3;
+        private Label label2;
+        private PictureBox pictureBox2;
+        private PictureBox logo;
     }
 }
