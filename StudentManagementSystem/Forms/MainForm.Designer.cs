@@ -129,6 +129,7 @@
             addBtn.TabIndex = 9;
             addBtn.Text = "New Student";
             addBtn.UseVisualStyleBackColor = false;
+            addBtn.Click += addBtn_Click;
             // 
             // homebtn
             // 
