@@ -221,7 +221,7 @@
             tablePanel.Location = new Point(328, 69);
             tablePanel.Margin = new Padding(4);
             tablePanel.Name = "tablePanel";
-            tablePanel.Size = new Size(460, 474);
+            tablePanel.Size = new Size(460, 469);
             tablePanel.TabIndex = 1;
             // 
             // panel1
@@ -251,7 +251,7 @@
             deleteBtn.FlatStyle = FlatStyle.Flat;
             deleteBtn.Font = new Font("Century Gothic", 10.2F, FontStyle.Bold);
             deleteBtn.ForeColor = Color.White;
-            deleteBtn.Location = new Point(289, 428);
+            deleteBtn.Location = new Point(287, 423);
             deleteBtn.Margin = new Padding(4);
             deleteBtn.Name = "deleteBtn";
             deleteBtn.Size = new Size(155, 41);
@@ -272,7 +272,7 @@
             userData.ReadOnly = true;
             userData.RowHeadersWidth = 51;
             userData.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            userData.Size = new Size(427, 368);
+            userData.Size = new Size(427, 363);
             userData.TabIndex = 0;
             // 
             // panel7
