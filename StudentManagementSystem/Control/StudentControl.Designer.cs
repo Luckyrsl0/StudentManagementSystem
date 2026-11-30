@@ -28,9 +28,9 @@
         /// </summary>
         private void InitializeComponent()
         {
-            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle5 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle6 = new DataGridViewCellStyle();
             pictureBox1 = new PictureBox();
             label1 = new Label();
             dataGridView1 = new DataGridView();
@@ -44,7 +44,7 @@
             // pictureBox1
             // 
             pictureBox1.Image = Properties.Resources.mainform;
-            pictureBox1.Location = new Point(21, 9);
+            pictureBox1.Location = new Point(21, 10);
             pictureBox1.Name = "pictureBox1";
             pictureBox1.Size = new Size(43, 37);
             pictureBox1.SizeMode = PictureBoxSizeMode.Zoom;
@@ -55,7 +55,7 @@
             // 
             label1.Font = new Font("Century Gothic", 21.75F, FontStyle.Bold);
             label1.ForeColor = Color.FromArgb(15, 40, 84);
-            label1.Location = new Point(70, 9);
+            label1.Location = new Point(70, 10);
             label1.Name = "label1";
             label1.Size = new Size(253, 36);
             label1.TabIndex = 0;
@@ -66,46 +66,46 @@
             dataGridView1.AllowUserToAddRows = false;
             dataGridView1.AllowUserToDeleteRows = false;
             dataGridView1.AllowUserToResizeRows = false;
-            dataGridViewCellStyle1.BackColor = Color.FromArgb(214, 230, 255);
-            dataGridViewCellStyle1.ForeColor = Color.FromArgb(15, 40, 84);
-            dataGridViewCellStyle1.SelectionBackColor = Color.FromArgb(73, 136, 196);
-            dataGridViewCellStyle1.SelectionForeColor = Color.White;
-            dataGridView1.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
+            dataGridViewCellStyle4.BackColor = Color.FromArgb(214, 230, 255);
+            dataGridViewCellStyle4.ForeColor = Color.FromArgb(15, 40, 84);
+            dataGridViewCellStyle4.SelectionBackColor = Color.FromArgb(73, 136, 196);
+            dataGridViewCellStyle4.SelectionForeColor = Color.White;
+            dataGridView1.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle4;
             dataGridView1.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dataGridView1.BackgroundColor = Color.White;
             dataGridView1.BorderStyle = BorderStyle.None;
             dataGridView1.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
             dataGridView1.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
-            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle2.BackColor = Color.FromArgb(15, 40, 84);
-            dataGridViewCellStyle2.Font = new Font("Century Gothic", 9.75F, FontStyle.Bold);
-            dataGridViewCellStyle2.ForeColor = Color.White;
-            dataGridViewCellStyle2.SelectionBackColor = Color.FromArgb(15, 40, 84);
-            dataGridViewCellStyle2.SelectionForeColor = Color.White;
-            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.True;
-            dataGridView1.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
+            dataGridViewCellStyle5.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle5.BackColor = Color.FromArgb(15, 40, 84);
+            dataGridViewCellStyle5.Font = new Font("Century Gothic", 9.75F, FontStyle.Bold);
+            dataGridViewCellStyle5.ForeColor = Color.White;
+            dataGridViewCellStyle5.SelectionBackColor = Color.FromArgb(15, 40, 84);
+            dataGridViewCellStyle5.SelectionForeColor = Color.White;
+            dataGridViewCellStyle5.WrapMode = DataGridViewTriState.True;
+            dataGridView1.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle5;
             dataGridView1.ColumnHeadersHeight = 34;
             dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
-            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle3.BackColor = Color.White;
-            dataGridViewCellStyle3.Font = new Font("Century Gothic", 9F);
-            dataGridViewCellStyle3.ForeColor = Color.FromArgb(15, 40, 84);
-            dataGridViewCellStyle3.Padding = new Padding(4, 0, 0, 0);
-            dataGridViewCellStyle3.SelectionBackColor = Color.FromArgb(73, 136, 196);
-            dataGridViewCellStyle3.SelectionForeColor = Color.White;
-            dataGridViewCellStyle3.WrapMode = DataGridViewTriState.False;
-            dataGridView1.DefaultCellStyle = dataGridViewCellStyle3;
+            dataGridViewCellStyle6.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle6.BackColor = Color.White;
+            dataGridViewCellStyle6.Font = new Font("Century Gothic", 9F);
+            dataGridViewCellStyle6.ForeColor = Color.FromArgb(15, 40, 84);
+            dataGridViewCellStyle6.Padding = new Padding(4, 0, 0, 0);
+            dataGridViewCellStyle6.SelectionBackColor = Color.FromArgb(73, 136, 196);
+            dataGridViewCellStyle6.SelectionForeColor = Color.White;
+            dataGridViewCellStyle6.WrapMode = DataGridViewTriState.False;
+            dataGridView1.DefaultCellStyle = dataGridViewCellStyle6;
             dataGridView1.EnableHeadersVisualStyles = false;
             dataGridView1.GridColor = Color.FromArgb(189, 232, 245);
-            dataGridView1.Location = new Point(21, 100);
+            dataGridView1.Location = new Point(21, 63);
             dataGridView1.MultiSelect = false;
             dataGridView1.Name = "dataGridView1";
             dataGridView1.ReadOnly = true;
             dataGridView1.RowHeadersVisible = false;
             dataGridView1.RowTemplate.Height = 30;
             dataGridView1.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dataGridView1.Size = new Size(661, 245);
+            dataGridView1.Size = new Size(661, 282);
             dataGridView1.TabIndex = 2;
             // 
             // button1
@@ -146,10 +146,10 @@
             // 
             // panel1
             // 
-            panel1.BackColor = Color.FromArgb(189, 232, 245);
-            panel1.Location = new Point(21, 52);
+            panel1.BackColor = Color.FromArgb(212, 212, 212);
+            panel1.Location = new Point(21, 55);
             panel1.Name = "panel1";
-            panel1.Size = new Size(661, 2);
+            panel1.Size = new Size(661, 1);
             panel1.TabIndex = 5;
             // 
             // StudentControl

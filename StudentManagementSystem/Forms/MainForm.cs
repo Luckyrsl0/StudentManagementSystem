@@ -102,9 +102,7 @@ namespace StudentManagementSystem.Forms
 
         private void addBtn_Click(object sender, EventArgs e)
         {
-            if (activeControl is NewStudentControl) return; // Avoids reloading if already open
-
-            SetActiveButton((Button)sender);
+            if (activeControl is NewStudentControl) return; // Avoids reloading if already 
             LoadViewControl(new NewStudentControl());
         }
 

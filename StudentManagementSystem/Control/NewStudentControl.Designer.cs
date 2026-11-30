@@ -99,17 +99,19 @@
             pnlHeader.Controls.Add(picIcon);
             pnlHeader.Dock = DockStyle.Top;
             pnlHeader.Location = new Point(0, 0);
+            pnlHeader.Margin = new Padding(3, 2, 3, 2);
             pnlHeader.Name = "pnlHeader";
-            pnlHeader.Size = new Size(805, 88);
+            pnlHeader.Size = new Size(704, 62);
             pnlHeader.TabIndex = 0;
             // 
             // pnlHeaderAccent
             // 
             pnlHeaderAccent.BackColor = Color.FromArgb(212, 212, 212);
             pnlHeaderAccent.Dock = DockStyle.Bottom;
-            pnlHeaderAccent.Location = new Point(0, 87);
+            pnlHeaderAccent.Location = new Point(0, 61);
+            pnlHeaderAccent.Margin = new Padding(3, 2, 3, 2);
             pnlHeaderAccent.Name = "pnlHeaderAccent";
-            pnlHeaderAccent.Size = new Size(805, 1);
+            pnlHeaderAccent.Size = new Size(704, 1);
             pnlHeaderAccent.TabIndex = 0;
             // 
             // lblTitle
@@ -118,9 +120,9 @@
             lblTitle.BackColor = Color.Transparent;
             lblTitle.Font = new Font("Century Gothic", 21.75F, FontStyle.Bold);
             lblTitle.ForeColor = Color.FromArgb(15, 40, 84);
-            lblTitle.Location = new Point(83, 27);
+            lblTitle.Location = new Point(73, 20);
             lblTitle.Name = "lblTitle";
-            lblTitle.Size = new Size(460, 44);
+            lblTitle.Size = new Size(363, 36);
             lblTitle.TabIndex = 2;
             lblTitle.Text = "New Student Registration";
             // 
@@ -128,9 +130,10 @@
             // 
             picIcon.BackColor = Color.Transparent;
             picIcon.Image = Properties.Resources.person;
-            picIcon.Location = new Point(28, 27);
+            picIcon.Location = new Point(24, 20);
+            picIcon.Margin = new Padding(3, 2, 3, 2);
             picIcon.Name = "picIcon";
-            picIcon.Size = new Size(49, 49);
+            picIcon.Size = new Size(43, 37);
             picIcon.SizeMode = PictureBoxSizeMode.Zoom;
             picIcon.TabIndex = 3;
             picIcon.TabStop = false;
@@ -141,9 +144,10 @@
             pnlBody.Controls.Add(pnlContactCard);
             pnlBody.Controls.Add(pnlPersonalCard);
             pnlBody.Dock = DockStyle.Fill;
-            pnlBody.Location = new Point(0, 88);
+            pnlBody.Location = new Point(0, 62);
+            pnlBody.Margin = new Padding(3, 2, 3, 2);
             pnlBody.Name = "pnlBody";
-            pnlBody.Size = new Size(805, 385);
+            pnlBody.Size = new Size(704, 292);
             pnlBody.TabIndex = 1;
             // 
             // pnlContactCard
@@ -154,9 +158,10 @@
             pnlContactCard.Controls.Add(pnlContactBox);
             pnlContactCard.Controls.Add(lblAddress);
             pnlContactCard.Controls.Add(pnlAddressBox);
-            pnlContactCard.Location = new Point(41, 227);
+            pnlContactCard.Location = new Point(36, 170);
+            pnlContactCard.Margin = new Padding(3, 2, 3, 2);
             pnlContactCard.Name = "pnlContactCard";
-            pnlContactCard.Size = new Size(704, 136);
+            pnlContactCard.Size = new Size(616, 102);
             pnlContactCard.TabIndex = 1;
             // 
             // lblContactTitle
@@ -164,9 +169,9 @@
             lblContactTitle.AutoSize = true;
             lblContactTitle.Font = new Font("Century Gothic", 10.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblContactTitle.ForeColor = Color.White;
-            lblContactTitle.Location = new Point(24, 14);
+            lblContactTitle.Location = new Point(21, 10);
             lblContactTitle.Name = "lblContactTitle";
-            lblContactTitle.Size = new Size(186, 22);
+            lblContactTitle.Size = new Size(154, 18);
             lblContactTitle.TabIndex = 1;
             lblContactTitle.Text = "Contact Information";
             // 
@@ -175,9 +180,9 @@
             lblContact.AutoSize = true;
             lblContact.Font = new Font("Century Gothic", 9F, FontStyle.Bold);
             lblContact.ForeColor = Color.White;
-            lblContact.Location = new Point(24, 56);
+            lblContact.Location = new Point(21, 43);
             lblContact.Name = "lblContact";
-            lblContact.Size = new Size(189, 18);
+            lblContact.Size = new Size(149, 16);
             lblContact.TabIndex = 2;
             lblContact.Text = "Contact Number / Email ";
             // 
@@ -185,10 +190,11 @@
             // 
             pnlContactBox.BackColor = Color.FromArgb(123, 175, 212);
             pnlContactBox.Controls.Add(pnlContactField);
-            pnlContactBox.Location = new Point(24, 78);
+            pnlContactBox.Location = new Point(21, 58);
+            pnlContactBox.Margin = new Padding(3, 2, 3, 2);
             pnlContactBox.Name = "pnlContactBox";
             pnlContactBox.Padding = new Padding(1);
-            pnlContactBox.Size = new Size(316, 34);
+            pnlContactBox.Size = new Size(276, 26);
             pnlContactBox.TabIndex = 0;
             // 
             // pnlContactField
@@ -197,9 +203,10 @@
             pnlContactField.Controls.Add(txtContact);
             pnlContactField.Dock = DockStyle.Fill;
             pnlContactField.Location = new Point(1, 1);
+            pnlContactField.Margin = new Padding(3, 2, 3, 2);
             pnlContactField.Name = "pnlContactField";
-            pnlContactField.Padding = new Padding(10, 6, 10, 0);
-            pnlContactField.Size = new Size(314, 32);
+            pnlContactField.Padding = new Padding(9, 4, 9, 0);
+            pnlContactField.Size = new Size(274, 24);
             pnlContactField.TabIndex = 0;
             // 
             // txtContact
@@ -209,10 +216,11 @@
             txtContact.Dock = DockStyle.Fill;
             txtContact.Font = new Font("Century Gothic", 9F);
             txtContact.ForeColor = Color.FromArgb(15, 40, 84);
-            txtContact.Location = new Point(10, 6);
+            txtContact.Location = new Point(9, 4);
+            txtContact.Margin = new Padding(3, 2, 3, 2);
             txtContact.Name = "txtContact";
             txtContact.PlaceholderText = "09XX-XXX-XXXX or email";
-            txtContact.Size = new Size(294, 19);
+            txtContact.Size = new Size(256, 15);
             txtContact.TabIndex = 0;
             // 
             // lblAddress
@@ -220,9 +228,9 @@
             lblAddress.AutoSize = true;
             lblAddress.Font = new Font("Century Gothic", 9F, FontStyle.Bold);
             lblAddress.ForeColor = Color.White;
-            lblAddress.Location = new Point(364, 56);
+            lblAddress.Location = new Point(318, 43);
             lblAddress.Name = "lblAddress";
-            lblAddress.Size = new Size(118, 18);
+            lblAddress.Size = new Size(95, 16);
             lblAddress.TabIndex = 3;
             lblAddress.Text = "Home Address ";
             // 
@@ -230,10 +238,11 @@
             // 
             pnlAddressBox.BackColor = Color.FromArgb(123, 175, 212);
             pnlAddressBox.Controls.Add(pnlAddressField);
-            pnlAddressBox.Location = new Point(364, 78);
+            pnlAddressBox.Location = new Point(318, 58);
+            pnlAddressBox.Margin = new Padding(3, 2, 3, 2);
             pnlAddressBox.Name = "pnlAddressBox";
             pnlAddressBox.Padding = new Padding(1);
-            pnlAddressBox.Size = new Size(316, 34);
+            pnlAddressBox.Size = new Size(276, 26);
             pnlAddressBox.TabIndex = 1;
             // 
             // pnlAddressField
@@ -242,9 +251,10 @@
             pnlAddressField.Controls.Add(txtAddress);
             pnlAddressField.Dock = DockStyle.Fill;
             pnlAddressField.Location = new Point(1, 1);
+            pnlAddressField.Margin = new Padding(3, 2, 3, 2);
             pnlAddressField.Name = "pnlAddressField";
-            pnlAddressField.Padding = new Padding(10, 6, 10, 0);
-            pnlAddressField.Size = new Size(314, 32);
+            pnlAddressField.Padding = new Padding(9, 4, 9, 0);
+            pnlAddressField.Size = new Size(274, 24);
             pnlAddressField.TabIndex = 0;
             // 
             // txtAddress
@@ -254,10 +264,11 @@
             txtAddress.Dock = DockStyle.Fill;
             txtAddress.Font = new Font("Century Gothic", 9F);
             txtAddress.ForeColor = Color.FromArgb(15, 40, 84);
-            txtAddress.Location = new Point(10, 6);
+            txtAddress.Location = new Point(9, 4);
+            txtAddress.Margin = new Padding(3, 2, 3, 2);
             txtAddress.Name = "txtAddress";
             txtAddress.PlaceholderText = "Street, Barangay, City";
-            txtAddress.Size = new Size(294, 19);
+            txtAddress.Size = new Size(256, 15);
             txtAddress.TabIndex = 0;
             // 
             // pnlPersonalCard
@@ -274,9 +285,10 @@
             pnlPersonalCard.Controls.Add(pnlMiddleNameBox);
             pnlPersonalCard.Controls.Add(lblLastName);
             pnlPersonalCard.Controls.Add(pnlLastNameBox);
-            pnlPersonalCard.Location = new Point(41, 17);
+            pnlPersonalCard.Location = new Point(36, 13);
+            pnlPersonalCard.Margin = new Padding(3, 2, 3, 2);
             pnlPersonalCard.Name = "pnlPersonalCard";
-            pnlPersonalCard.Size = new Size(704, 204);
+            pnlPersonalCard.Size = new Size(616, 153);
             pnlPersonalCard.TabIndex = 0;
             // 
             // lblPersonalTitle
@@ -284,9 +296,9 @@
             lblPersonalTitle.AutoSize = true;
             lblPersonalTitle.Font = new Font("Century Gothic", 10.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblPersonalTitle.ForeColor = Color.White;
-            lblPersonalTitle.Location = new Point(25, 17);
+            lblPersonalTitle.Location = new Point(22, 13);
             lblPersonalTitle.Name = "lblPersonalTitle";
-            lblPersonalTitle.Size = new Size(190, 22);
+            lblPersonalTitle.Size = new Size(157, 18);
             lblPersonalTitle.TabIndex = 1;
             lblPersonalTitle.Text = "Personal Information";
             // 
@@ -295,9 +307,9 @@
             lblStudentId.AutoSize = true;
             lblStudentId.Font = new Font("Century Gothic", 9F);
             lblStudentId.ForeColor = Color.White;
-            lblStudentId.Location = new Point(24, 56);
+            lblStudentId.Location = new Point(21, 42);
             lblStudentId.Name = "lblStudentId";
-            lblStudentId.Size = new Size(88, 20);
+            lblStudentId.Size = new Size(73, 17);
             lblStudentId.TabIndex = 2;
             lblStudentId.Text = "Student ID ";
             // 
@@ -305,10 +317,11 @@
             // 
             pnlStudentIdBox.BackColor = Color.FromArgb(123, 175, 212);
             pnlStudentIdBox.Controls.Add(pnlStudentIdField);
-            pnlStudentIdBox.Location = new Point(24, 78);
+            pnlStudentIdBox.Location = new Point(21, 58);
+            pnlStudentIdBox.Margin = new Padding(3, 2, 3, 2);
             pnlStudentIdBox.Name = "pnlStudentIdBox";
             pnlStudentIdBox.Padding = new Padding(1);
-            pnlStudentIdBox.Size = new Size(316, 34);
+            pnlStudentIdBox.Size = new Size(276, 26);
             pnlStudentIdBox.TabIndex = 0;
             // 
             // pnlStudentIdField
@@ -318,9 +331,10 @@
             pnlStudentIdField.Dock = DockStyle.Fill;
             pnlStudentIdField.Font = new Font("Century Gothic", 9F);
             pnlStudentIdField.Location = new Point(1, 1);
+            pnlStudentIdField.Margin = new Padding(3, 2, 3, 2);
             pnlStudentIdField.Name = "pnlStudentIdField";
-            pnlStudentIdField.Padding = new Padding(10, 6, 10, 0);
-            pnlStudentIdField.Size = new Size(314, 32);
+            pnlStudentIdField.Padding = new Padding(9, 4, 9, 0);
+            pnlStudentIdField.Size = new Size(274, 24);
             pnlStudentIdField.TabIndex = 0;
             // 
             // mtxtStudentId
@@ -330,10 +344,11 @@
             mtxtStudentId.Dock = DockStyle.Fill;
             mtxtStudentId.Font = new Font("Segoe UI", 10.5F);
             mtxtStudentId.ForeColor = Color.White;
-            mtxtStudentId.Location = new Point(10, 6);
+            mtxtStudentId.Location = new Point(9, 4);
+            mtxtStudentId.Margin = new Padding(3, 2, 3, 2);
             mtxtStudentId.Mask = "0000-00000";
             mtxtStudentId.Name = "mtxtStudentId";
-            mtxtStudentId.Size = new Size(294, 24);
+            mtxtStudentId.Size = new Size(256, 19);
             mtxtStudentId.TabIndex = 0;
             // 
             // lblBirthDate
@@ -341,9 +356,9 @@
             lblBirthDate.AutoSize = true;
             lblBirthDate.Font = new Font("Century Gothic", 9F);
             lblBirthDate.ForeColor = Color.White;
-            lblBirthDate.Location = new Point(364, 56);
+            lblBirthDate.Location = new Point(318, 42);
             lblBirthDate.Name = "lblBirthDate";
-            lblBirthDate.Size = new Size(103, 20);
+            lblBirthDate.Size = new Size(85, 17);
             lblBirthDate.TabIndex = 3;
             lblBirthDate.Text = "Date of Birth ";
             // 
@@ -351,10 +366,11 @@
             // 
             pnlBirthDateBox.BackColor = Color.FromArgb(123, 175, 212);
             pnlBirthDateBox.Controls.Add(pnlBirthDateField);
-            pnlBirthDateBox.Location = new Point(364, 78);
+            pnlBirthDateBox.Location = new Point(318, 58);
+            pnlBirthDateBox.Margin = new Padding(3, 2, 3, 2);
             pnlBirthDateBox.Name = "pnlBirthDateBox";
             pnlBirthDateBox.Padding = new Padding(1);
-            pnlBirthDateBox.Size = new Size(316, 34);
+            pnlBirthDateBox.Size = new Size(276, 26);
             pnlBirthDateBox.TabIndex = 1;
             // 
             // pnlBirthDateField
@@ -363,9 +379,10 @@
             pnlBirthDateField.Controls.Add(dtpBirthDate);
             pnlBirthDateField.Dock = DockStyle.Fill;
             pnlBirthDateField.Location = new Point(1, 1);
+            pnlBirthDateField.Margin = new Padding(3, 2, 3, 2);
             pnlBirthDateField.Name = "pnlBirthDateField";
-            pnlBirthDateField.Padding = new Padding(6, 3, 6, 0);
-            pnlBirthDateField.Size = new Size(314, 32);
+            pnlBirthDateField.Padding = new Padding(5, 2, 5, 0);
+            pnlBirthDateField.Size = new Size(274, 24);
             pnlBirthDateField.TabIndex = 0;
             // 
             // dtpBirthDate
@@ -378,9 +395,10 @@
             dtpBirthDate.Dock = DockStyle.Fill;
             dtpBirthDate.Font = new Font("Century Gothic", 9F);
             dtpBirthDate.Format = DateTimePickerFormat.Short;
-            dtpBirthDate.Location = new Point(6, 3);
+            dtpBirthDate.Location = new Point(5, 2);
+            dtpBirthDate.Margin = new Padding(3, 2, 3, 2);
             dtpBirthDate.Name = "dtpBirthDate";
-            dtpBirthDate.Size = new Size(302, 26);
+            dtpBirthDate.Size = new Size(264, 22);
             dtpBirthDate.TabIndex = 0;
             // 
             // lblFirstName
@@ -388,9 +406,9 @@
             lblFirstName.AutoSize = true;
             lblFirstName.Font = new Font("Century Gothic", 9F);
             lblFirstName.ForeColor = Color.White;
-            lblFirstName.Location = new Point(24, 124);
+            lblFirstName.Location = new Point(21, 94);
             lblFirstName.Name = "lblFirstName";
-            lblFirstName.Size = new Size(87, 20);
+            lblFirstName.Size = new Size(73, 17);
             lblFirstName.TabIndex = 4;
             lblFirstName.Text = "First Name ";
             // 
@@ -398,10 +416,11 @@
             // 
             pnlFirstNameBox.BackColor = Color.FromArgb(123, 175, 212);
             pnlFirstNameBox.Controls.Add(pnlFirstNameField);
-            pnlFirstNameBox.Location = new Point(24, 146);
+            pnlFirstNameBox.Location = new Point(21, 110);
+            pnlFirstNameBox.Margin = new Padding(3, 2, 3, 2);
             pnlFirstNameBox.Name = "pnlFirstNameBox";
             pnlFirstNameBox.Padding = new Padding(1);
-            pnlFirstNameBox.Size = new Size(202, 34);
+            pnlFirstNameBox.Size = new Size(177, 26);
             pnlFirstNameBox.TabIndex = 2;
             // 
             // pnlFirstNameField
@@ -410,9 +429,10 @@
             pnlFirstNameField.Controls.Add(txtFirstName);
             pnlFirstNameField.Dock = DockStyle.Fill;
             pnlFirstNameField.Location = new Point(1, 1);
+            pnlFirstNameField.Margin = new Padding(3, 2, 3, 2);
             pnlFirstNameField.Name = "pnlFirstNameField";
-            pnlFirstNameField.Padding = new Padding(10, 6, 10, 0);
-            pnlFirstNameField.Size = new Size(200, 32);
+            pnlFirstNameField.Padding = new Padding(9, 4, 9, 0);
+            pnlFirstNameField.Size = new Size(175, 24);
             pnlFirstNameField.TabIndex = 0;
             // 
             // txtFirstName
@@ -422,10 +442,11 @@
             txtFirstName.Dock = DockStyle.Fill;
             txtFirstName.Font = new Font("Century Gothic", 9F);
             txtFirstName.ForeColor = Color.White;
-            txtFirstName.Location = new Point(10, 6);
+            txtFirstName.Location = new Point(9, 4);
+            txtFirstName.Margin = new Padding(3, 2, 3, 2);
             txtFirstName.Name = "txtFirstName";
             txtFirstName.PlaceholderText = "e.g., Juan";
-            txtFirstName.Size = new Size(180, 19);
+            txtFirstName.Size = new Size(157, 15);
             txtFirstName.TabIndex = 0;
             // 
             // lblMiddleName
@@ -433,9 +454,9 @@
             lblMiddleName.AutoSize = true;
             lblMiddleName.Font = new Font("Century Gothic", 9F);
             lblMiddleName.ForeColor = Color.White;
-            lblMiddleName.Location = new Point(251, 124);
+            lblMiddleName.Location = new Point(220, 94);
             lblMiddleName.Name = "lblMiddleName";
-            lblMiddleName.Size = new Size(108, 20);
+            lblMiddleName.Size = new Size(88, 17);
             lblMiddleName.TabIndex = 5;
             lblMiddleName.Text = "Middle Name";
             // 
@@ -443,10 +464,11 @@
             // 
             pnlMiddleNameBox.BackColor = Color.FromArgb(123, 175, 212);
             pnlMiddleNameBox.Controls.Add(pnlMiddleNameField);
-            pnlMiddleNameBox.Location = new Point(251, 146);
+            pnlMiddleNameBox.Location = new Point(220, 110);
+            pnlMiddleNameBox.Margin = new Padding(3, 2, 3, 2);
             pnlMiddleNameBox.Name = "pnlMiddleNameBox";
             pnlMiddleNameBox.Padding = new Padding(1);
-            pnlMiddleNameBox.Size = new Size(202, 34);
+            pnlMiddleNameBox.Size = new Size(177, 26);
             pnlMiddleNameBox.TabIndex = 3;
             // 
             // pnlMiddleNameField
@@ -455,9 +477,10 @@
             pnlMiddleNameField.Controls.Add(txtMiddleName);
             pnlMiddleNameField.Dock = DockStyle.Fill;
             pnlMiddleNameField.Location = new Point(1, 1);
+            pnlMiddleNameField.Margin = new Padding(3, 2, 3, 2);
             pnlMiddleNameField.Name = "pnlMiddleNameField";
-            pnlMiddleNameField.Padding = new Padding(10, 6, 10, 0);
-            pnlMiddleNameField.Size = new Size(200, 32);
+            pnlMiddleNameField.Padding = new Padding(9, 4, 9, 0);
+            pnlMiddleNameField.Size = new Size(175, 24);
             pnlMiddleNameField.TabIndex = 0;
             // 
             // txtMiddleName
@@ -467,10 +490,11 @@
             txtMiddleName.Dock = DockStyle.Fill;
             txtMiddleName.Font = new Font("Century Gothic", 9F);
             txtMiddleName.ForeColor = Color.White;
-            txtMiddleName.Location = new Point(10, 6);
+            txtMiddleName.Location = new Point(9, 4);
+            txtMiddleName.Margin = new Padding(3, 2, 3, 2);
             txtMiddleName.Name = "txtMiddleName";
             txtMiddleName.PlaceholderText = "Optional";
-            txtMiddleName.Size = new Size(180, 19);
+            txtMiddleName.Size = new Size(157, 15);
             txtMiddleName.TabIndex = 0;
             // 
             // lblLastName
@@ -478,9 +502,9 @@
             lblLastName.AutoSize = true;
             lblLastName.Font = new Font("Century Gothic", 9F);
             lblLastName.ForeColor = Color.White;
-            lblLastName.Location = new Point(478, 124);
+            lblLastName.Location = new Point(418, 94);
             lblLastName.Name = "lblLastName";
-            lblLastName.Size = new Size(89, 20);
+            lblLastName.Size = new Size(74, 17);
             lblLastName.TabIndex = 6;
             lblLastName.Text = "Last Name ";
             // 
@@ -488,10 +512,11 @@
             // 
             pnlLastNameBox.BackColor = Color.FromArgb(123, 175, 212);
             pnlLastNameBox.Controls.Add(pnlLastNameField);
-            pnlLastNameBox.Location = new Point(478, 146);
+            pnlLastNameBox.Location = new Point(418, 110);
+            pnlLastNameBox.Margin = new Padding(3, 2, 3, 2);
             pnlLastNameBox.Name = "pnlLastNameBox";
             pnlLastNameBox.Padding = new Padding(1);
-            pnlLastNameBox.Size = new Size(202, 34);
+            pnlLastNameBox.Size = new Size(177, 26);
             pnlLastNameBox.TabIndex = 4;
             // 
             // pnlLastNameField
@@ -500,9 +525,10 @@
             pnlLastNameField.Controls.Add(txtLastName);
             pnlLastNameField.Dock = DockStyle.Fill;
             pnlLastNameField.Location = new Point(1, 1);
+            pnlLastNameField.Margin = new Padding(3, 2, 3, 2);
             pnlLastNameField.Name = "pnlLastNameField";
-            pnlLastNameField.Padding = new Padding(10, 6, 10, 0);
-            pnlLastNameField.Size = new Size(200, 32);
+            pnlLastNameField.Padding = new Padding(9, 4, 9, 0);
+            pnlLastNameField.Size = new Size(175, 24);
             pnlLastNameField.TabIndex = 0;
             // 
             // txtLastName
@@ -512,10 +538,11 @@
             txtLastName.Dock = DockStyle.Fill;
             txtLastName.Font = new Font("Century Gothic", 9F);
             txtLastName.ForeColor = Color.White;
-            txtLastName.Location = new Point(10, 6);
+            txtLastName.Location = new Point(9, 4);
+            txtLastName.Margin = new Padding(3, 2, 3, 2);
             txtLastName.Name = "txtLastName";
             txtLastName.PlaceholderText = "e.g., Dela Cruz";
-            txtLastName.Size = new Size(180, 19);
+            txtLastName.Size = new Size(157, 15);
             txtLastName.TabIndex = 0;
             // 
             // pnlFooterBorder
@@ -523,8 +550,9 @@
             pnlFooterBorder.BackColor = Color.FromArgb(214, 230, 255);
             pnlFooterBorder.Dock = DockStyle.Top;
             pnlFooterBorder.Location = new Point(0, 0);
+            pnlFooterBorder.Margin = new Padding(3, 2, 3, 2);
             pnlFooterBorder.Name = "pnlFooterBorder";
-            pnlFooterBorder.Size = new Size(805, 1);
+            pnlFooterBorder.Size = new Size(704, 1);
             pnlFooterBorder.TabIndex = 3;
             // 
             // btnClear
@@ -539,9 +567,10 @@
             btnClear.FlatStyle = FlatStyle.Flat;
             btnClear.Font = new Font("Century Gothic", 10.2F, FontStyle.Bold);
             btnClear.ForeColor = Color.White;
-            btnClear.Location = new Point(605, 15);
+            btnClear.Location = new Point(529, 11);
+            btnClear.Margin = new Padding(3, 2, 3, 2);
             btnClear.Name = "btnClear";
-            btnClear.Size = new Size(140, 40);
+            btnClear.Size = new Size(122, 30);
             btnClear.TabIndex = 0;
             btnClear.Text = "Clear";
             btnClear.UseVisualStyleBackColor = false;
@@ -555,9 +584,10 @@
             pnlFooter.Controls.Add(btnClear);
             pnlFooter.Controls.Add(pnlFooterBorder);
             pnlFooter.Dock = DockStyle.Bottom;
-            pnlFooter.Location = new Point(0, 473);
+            pnlFooter.Location = new Point(0, 354);
+            pnlFooter.Margin = new Padding(3, 2, 3, 2);
             pnlFooter.Name = "pnlFooter";
-            pnlFooter.Size = new Size(805, 74);
+            pnlFooter.Size = new Size(704, 56);
             pnlFooter.TabIndex = 2;
             // 
             // btnSave
@@ -572,23 +602,25 @@
             btnSave.FlatStyle = FlatStyle.Flat;
             btnSave.Font = new Font("Century Gothic", 10.2F, FontStyle.Bold);
             btnSave.ForeColor = Color.White;
-            btnSave.Location = new Point(459, 15);
+            btnSave.Location = new Point(402, 11);
+            btnSave.Margin = new Padding(3, 2, 3, 2);
             btnSave.Name = "btnSave";
-            btnSave.Size = new Size(140, 40);
+            btnSave.Size = new Size(122, 30);
             btnSave.TabIndex = 4;
             btnSave.Text = "Save";
             btnSave.UseVisualStyleBackColor = false;
             // 
             // NewStudentControl
             // 
-            AutoScaleDimensions = new SizeF(8F, 20F);
+            AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.White;
             Controls.Add(pnlBody);
             Controls.Add(pnlHeader);
             Controls.Add(pnlFooter);
+            Margin = new Padding(3, 2, 3, 2);
             Name = "NewStudentControl";
-            Size = new Size(805, 547);
+            Size = new Size(704, 410);
             pnlHeader.ResumeLayout(false);
             pnlHeader.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)picIcon).EndInit();
