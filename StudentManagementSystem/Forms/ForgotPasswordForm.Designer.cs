@@ -31,15 +31,15 @@
             btnVerifyUsername = new Button();
             panel1 = new Panel();
             txtUsername = new TextBox();
-            personIcon = new PictureBox();
-            logoImage = new PictureBox();
             label1 = new Label();
             label2 = new Label();
             panel2 = new Panel();
             backToLoginLink = new Label();
+            personIcon = new PictureBox();
+            logoImage = new PictureBox();
+            panel2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)personIcon).BeginInit();
             ((System.ComponentModel.ISupportInitialize)logoImage).BeginInit();
-            panel2.SuspendLayout();
             SuspendLayout();
             // 
             // btnVerifyUsername
@@ -83,29 +83,6 @@
             txtUsername.Size = new Size(249, 22);
             txtUsername.TabIndex = 18;
             // 
-            // personIcon
-            // 
-            personIcon.Image = Properties.Resources.person;
-            personIcon.Location = new Point(507, 148);
-            personIcon.Margin = new Padding(3, 2, 3, 2);
-            personIcon.Name = "personIcon";
-            personIcon.Size = new Size(44, 31);
-            personIcon.SizeMode = PictureBoxSizeMode.Zoom;
-            personIcon.TabIndex = 12;
-            personIcon.TabStop = false;
-            // 
-            // logoImage
-            // 
-            logoImage.BackgroundImageLayout = ImageLayout.Zoom;
-            logoImage.Image = Properties.Resources.mail;
-            logoImage.Location = new Point(90, 78);
-            logoImage.Margin = new Padding(3, 2, 3, 2);
-            logoImage.Name = "logoImage";
-            logoImage.Size = new Size(269, 134);
-            logoImage.SizeMode = PictureBoxSizeMode.Zoom;
-            logoImage.TabIndex = 11;
-            logoImage.TabStop = false;
-            // 
             // label1
             // 
             label1.AutoSize = true;
@@ -132,10 +109,12 @@
             // 
             panel2.BackgroundImage = Properties.Resources.wave2;
             panel2.BackgroundImageLayout = ImageLayout.Stretch;
+            panel2.Controls.Add(logoImage);
+            panel2.Controls.Add(personIcon);
             panel2.Controls.Add(backToLoginLink);
-            panel2.Location = new Point(-42, 90);
+            panel2.Location = new Point(-42, 38);
             panel2.Name = "panel2";
-            panel2.Size = new Size(938, 238);
+            panel2.Size = new Size(938, 290);
             panel2.TabIndex = 24;
             // 
             // backToLoginLink
@@ -146,12 +125,37 @@
             backToLoginLink.FlatStyle = FlatStyle.Flat;
             backToLoginLink.Font = new Font("Century Gothic", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
             backToLoginLink.ForeColor = Color.White;
-            backToLoginLink.Location = new Point(638, 260);
+            backToLoginLink.Location = new Point(642, 230);
             backToLoginLink.Name = "backToLoginLink";
             backToLoginLink.Size = new Size(134, 22);
             backToLoginLink.TabIndex = 21;
             backToLoginLink.Text = "Back to Login";
             backToLoginLink.Click += backToLoginLink_Click;
+            // 
+            // personIcon
+            // 
+            personIcon.BackColor = Color.Transparent;
+            personIcon.Image = Properties.Resources.person;
+            personIcon.Location = new Point(552, 110);
+            personIcon.Margin = new Padding(3, 2, 3, 2);
+            personIcon.Name = "personIcon";
+            personIcon.Size = new Size(44, 31);
+            personIcon.SizeMode = PictureBoxSizeMode.Zoom;
+            personIcon.TabIndex = 22;
+            personIcon.TabStop = false;
+            // 
+            // logoImage
+            // 
+            logoImage.BackColor = Color.Transparent;
+            logoImage.BackgroundImageLayout = ImageLayout.Zoom;
+            logoImage.Image = Properties.Resources.mail;
+            logoImage.Location = new Point(130, 39);
+            logoImage.Margin = new Padding(3, 2, 3, 2);
+            logoImage.Name = "logoImage";
+            logoImage.Size = new Size(269, 134);
+            logoImage.SizeMode = PictureBoxSizeMode.Zoom;
+            logoImage.TabIndex = 23;
+            logoImage.TabStop = false;
             // 
             // ForgotPasswordForm
             // 
@@ -164,8 +168,6 @@
             Controls.Add(txtUsername);
             Controls.Add(btnVerifyUsername);
             Controls.Add(panel1);
-            Controls.Add(personIcon);
-            Controls.Add(logoImage);
             Controls.Add(panel2);
             ForeColor = SystemColors.Highlight;
             FormBorderStyle = FormBorderStyle.None;
@@ -173,10 +175,10 @@
             Name = "ForgotPasswordForm";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "ForgotPasswordForm";
-            ((System.ComponentModel.ISupportInitialize)personIcon).EndInit();
-            ((System.ComponentModel.ISupportInitialize)logoImage).EndInit();
             panel2.ResumeLayout(false);
             panel2.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)personIcon).EndInit();
+            ((System.ComponentModel.ISupportInitialize)logoImage).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -185,11 +187,11 @@
         private Button btnVerifyUsername;
         private Panel panel1;
         private TextBox txtUsername;
-        private PictureBox personIcon;
-        private PictureBox logoImage;
         private Label label1;
         private Label label2;
         private Panel panel2;
         private Label backToLoginLink;
+        private PictureBox logoImage;
+        private PictureBox personIcon;
     }
 }

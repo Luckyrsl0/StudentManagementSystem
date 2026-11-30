@@ -48,6 +48,7 @@
             // 
             // logoImage
             // 
+            logoImage.BackColor = Color.Transparent;
             logoImage.BackgroundImageLayout = ImageLayout.Zoom;
             logoImage.Image = Properties.Resources.logo;
             logoImage.Location = new Point(73, 44);
@@ -177,7 +178,7 @@
             ExitLabel.FlatStyle = FlatStyle.Flat;
             ExitLabel.Font = new Font("Century Gothic", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
             ExitLabel.ForeColor = Color.White;
-            ExitLabel.Location = new Point(645, 213);
+            ExitLabel.Location = new Point(645, 217);
             ExitLabel.Name = "ExitLabel";
             ExitLabel.Size = new Size(39, 22);
             ExitLabel.TabIndex = 10;
@@ -190,7 +191,7 @@
             loginLabel.BackColor = Color.Transparent;
             loginLabel.Font = new Font("Segoe UI Black", 26F, FontStyle.Bold, GraphicsUnit.Point, 0);
             loginLabel.ForeColor = Color.FromArgb(15, 40, 84);
-            loginLabel.Location = new Point(134, 141);
+            loginLabel.Location = new Point(134, 122);
             loginLabel.Name = "loginLabel";
             loginLabel.Size = new Size(141, 47);
             loginLabel.TabIndex = 7;

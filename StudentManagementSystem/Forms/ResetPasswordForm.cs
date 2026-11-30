@@ -74,10 +74,7 @@ namespace StudentManagementSystem.Forms
                 {
                     MessageBox.Show("Password has been reset successfully! You can now log in.", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
-                    LoginForm loginForm = new LoginForm();
-                    loginForm.FormClosed += (s, args) => this.Show();
-                    loginForm.Show();
-                    this.Hide();
+                    this.Close();
                 }
                 else
                 {

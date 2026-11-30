@@ -100,6 +100,7 @@
             // 
             clearBtn.BackColor = Color.FromArgb(244, 177, 131);
             clearBtn.Cursor = Cursors.Hand;
+            clearBtn.FlatAppearance.BorderColor = Color.FromArgb(244, 177, 131);
             clearBtn.FlatAppearance.BorderSize = 0;
             clearBtn.FlatStyle = FlatStyle.Flat;
             clearBtn.Font = new Font("Century Gothic", 11.25F);
@@ -117,6 +118,7 @@
             // 
             createBtn.BackColor = Color.FromArgb(28, 77, 189);
             createBtn.Cursor = Cursors.Hand;
+            createBtn.FlatAppearance.BorderColor = Color.FromArgb(28, 77, 189);
             createBtn.FlatAppearance.BorderSize = 0;
             createBtn.FlatStyle = FlatStyle.Flat;
             createBtn.Font = new Font("Century Gothic", 11.25F);
@@ -234,6 +236,7 @@
             // 
             deleteBtn.BackColor = Color.IndianRed;
             deleteBtn.Cursor = Cursors.Hand;
+            deleteBtn.FlatAppearance.BorderColor = Color.IndianRed;
             deleteBtn.FlatAppearance.BorderSize = 0;
             deleteBtn.FlatStyle = FlatStyle.Flat;
             deleteBtn.Font = new Font("Century Gothic", 11.25F);
