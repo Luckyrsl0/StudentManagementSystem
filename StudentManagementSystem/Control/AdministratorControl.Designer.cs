@@ -29,6 +29,7 @@
         private void InitializeComponent()
         {
             loginPanel = new Panel();
+            pictureBox1 = new PictureBox();
             eyeIcon = new PictureBox();
             panel6 = new Panel();
             clearBtn = new Button();
@@ -48,6 +49,7 @@
             userManageLabel = new Label();
             peronPicture = new PictureBox();
             loginPanel.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)eyeIcon).BeginInit();
             tablePanel.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)userData).BeginInit();
@@ -57,6 +59,7 @@
             // loginPanel
             // 
             loginPanel.BackColor = Color.FromArgb(15, 40, 84);
+            loginPanel.Controls.Add(pictureBox1);
             loginPanel.Controls.Add(eyeIcon);
             loginPanel.Controls.Add(panel6);
             loginPanel.Controls.Add(clearBtn);
@@ -71,14 +74,24 @@
             loginPanel.Location = new Point(13, 69);
             loginPanel.Margin = new Padding(4);
             loginPanel.Name = "loginPanel";
-            loginPanel.Size = new Size(290, 337);
+            loginPanel.Size = new Size(307, 469);
             loginPanel.TabIndex = 0;
+            // 
+            // pictureBox1
+            // 
+            pictureBox1.Image = Properties.Resources.logo;
+            pictureBox1.Location = new Point(14, 10);
+            pictureBox1.Name = "pictureBox1";
+            pictureBox1.Size = new Size(279, 98);
+            pictureBox1.SizeMode = PictureBoxSizeMode.Zoom;
+            pictureBox1.TabIndex = 9;
+            pictureBox1.TabStop = false;
             // 
             // eyeIcon
             // 
             eyeIcon.Cursor = Cursors.Hand;
             eyeIcon.Image = Properties.Resources.hiddenEyeIcon;
-            eyeIcon.Location = new Point(221, 61);
+            eyeIcon.Location = new Point(245, 155);
             eyeIcon.Name = "eyeIcon";
             eyeIcon.Size = new Size(48, 41);
             eyeIcon.SizeMode = PictureBoxSizeMode.Zoom;
@@ -91,7 +104,7 @@
             panel6.BackColor = Color.Transparent;
             panel6.BackgroundImage = Properties.Resources.waev1;
             panel6.BackgroundImageLayout = ImageLayout.Stretch;
-            panel6.Location = new Point(-13, 245);
+            panel6.Location = new Point(-13, 336);
             panel6.Name = "panel6";
             panel6.Size = new Size(321, 134);
             panel6.TabIndex = 7;
@@ -104,10 +117,10 @@
             clearBtn.FlatStyle = FlatStyle.Flat;
             clearBtn.Font = new Font("Century Gothic", 10.2F, FontStyle.Bold);
             clearBtn.ForeColor = Color.White;
-            clearBtn.Location = new Point(150, 187);
+            clearBtn.Location = new Point(164, 281);
             clearBtn.Margin = new Padding(4);
             clearBtn.Name = "clearBtn";
-            clearBtn.Size = new Size(118, 41);
+            clearBtn.Size = new Size(129, 41);
             clearBtn.TabIndex = 6;
             clearBtn.Text = "Clear";
             clearBtn.UseVisualStyleBackColor = false;
@@ -121,10 +134,10 @@
             createBtn.FlatStyle = FlatStyle.Flat;
             createBtn.Font = new Font("Century Gothic", 10.2F, FontStyle.Bold);
             createBtn.ForeColor = Color.White;
-            createBtn.Location = new Point(14, 187);
+            createBtn.Location = new Point(14, 281);
             createBtn.Margin = new Padding(4);
             createBtn.Name = "createBtn";
-            createBtn.Size = new Size(128, 41);
+            createBtn.Size = new Size(142, 41);
             createBtn.TabIndex = 5;
             createBtn.Text = "Create";
             createBtn.UseVisualStyleBackColor = false;
@@ -132,28 +145,28 @@
             // panel5
             // 
             panel5.BackColor = Color.FromArgb(28, 77, 189);
-            panel5.Location = new Point(14, 158);
+            panel5.Location = new Point(14, 252);
             panel5.Margin = new Padding(4);
             panel5.Name = "panel5";
-            panel5.Size = new Size(255, 3);
+            panel5.Size = new Size(280, 3);
             panel5.TabIndex = 4;
             // 
             // panel4
             // 
             panel4.BackColor = Color.FromArgb(28, 77, 189);
-            panel4.Location = new Point(14, 54);
+            panel4.Location = new Point(14, 148);
             panel4.Margin = new Padding(4);
             panel4.Name = "panel4";
-            panel4.Size = new Size(255, 3);
+            panel4.Size = new Size(280, 3);
             panel4.TabIndex = 4;
             // 
             // panel3
             // 
             panel3.BackColor = Color.FromArgb(28, 77, 189);
-            panel3.Location = new Point(14, 106);
+            panel3.Location = new Point(14, 200);
             panel3.Margin = new Padding(4);
             panel3.Name = "panel3";
-            panel3.Size = new Size(255, 3);
+            panel3.Size = new Size(280, 3);
             panel3.TabIndex = 3;
             // 
             // txtRole
@@ -162,11 +175,11 @@
             txtRole.BorderStyle = BorderStyle.None;
             txtRole.Font = new Font("Century Gothic", 11.25F);
             txtRole.ForeColor = Color.White;
-            txtRole.Location = new Point(14, 126);
+            txtRole.Location = new Point(14, 220);
             txtRole.Margin = new Padding(4);
             txtRole.Name = "txtRole";
             txtRole.PlaceholderText = "Role";
-            txtRole.Size = new Size(256, 23);
+            txtRole.Size = new Size(279, 23);
             txtRole.TabIndex = 2;
             // 
             // txtPassword
@@ -175,11 +188,11 @@
             txtPassword.BorderStyle = BorderStyle.None;
             txtPassword.Font = new Font("Century Gothic", 11.25F);
             txtPassword.ForeColor = Color.White;
-            txtPassword.Location = new Point(14, 73);
+            txtPassword.Location = new Point(14, 167);
             txtPassword.Margin = new Padding(4);
             txtPassword.Name = "txtPassword";
             txtPassword.PlaceholderText = "Password";
-            txtPassword.Size = new Size(256, 23);
+            txtPassword.Size = new Size(279, 23);
             txtPassword.TabIndex = 1;
             txtPassword.UseSystemPasswordChar = true;
             // 
@@ -190,11 +203,11 @@
             txtUsername.Cursor = Cursors.IBeam;
             txtUsername.Font = new Font("Century Gothic", 11.25F);
             txtUsername.ForeColor = Color.White;
-            txtUsername.Location = new Point(14, 21);
+            txtUsername.Location = new Point(14, 115);
             txtUsername.Margin = new Padding(4);
             txtUsername.Name = "txtUsername";
             txtUsername.PlaceholderText = "Username";
-            txtUsername.Size = new Size(256, 23);
+            txtUsername.Size = new Size(279, 23);
             txtUsername.TabIndex = 0;
             // 
             // tablePanel
@@ -205,10 +218,10 @@
             tablePanel.Controls.Add(deleteBtn);
             tablePanel.Controls.Add(userData);
             tablePanel.Font = new Font("Century Gothic", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            tablePanel.Location = new Point(310, 69);
+            tablePanel.Location = new Point(328, 69);
             tablePanel.Margin = new Padding(4);
             tablePanel.Name = "tablePanel";
-            tablePanel.Size = new Size(379, 337);
+            tablePanel.Size = new Size(460, 474);
             tablePanel.TabIndex = 1;
             // 
             // panel1
@@ -216,7 +229,7 @@
             panel1.BackColor = Color.FromArgb(212, 212, 212);
             panel1.Location = new Point(17, 45);
             panel1.Name = "panel1";
-            panel1.Size = new Size(345, 1);
+            panel1.Size = new Size(425, 1);
             panel1.TabIndex = 3;
             // 
             // systemAccLabel
@@ -238,7 +251,7 @@
             deleteBtn.FlatStyle = FlatStyle.Flat;
             deleteBtn.Font = new Font("Century Gothic", 10.2F, FontStyle.Bold);
             deleteBtn.ForeColor = Color.White;
-            deleteBtn.Location = new Point(206, 291);
+            deleteBtn.Location = new Point(289, 428);
             deleteBtn.Margin = new Padding(4);
             deleteBtn.Name = "deleteBtn";
             deleteBtn.Size = new Size(155, 41);
@@ -259,7 +272,7 @@
             userData.ReadOnly = true;
             userData.RowHeadersWidth = 51;
             userData.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            userData.Size = new Size(344, 231);
+            userData.Size = new Size(427, 368);
             userData.TabIndex = 0;
             // 
             // panel7
@@ -305,9 +318,10 @@
             Font = new Font("Century Gothic", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
             Margin = new Padding(4);
             Name = "AdministratorControl";
-            Size = new Size(704, 410);
+            Size = new Size(805, 547);
             loginPanel.ResumeLayout(false);
             loginPanel.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             ((System.ComponentModel.ISupportInitialize)eyeIcon).EndInit();
             tablePanel.ResumeLayout(false);
             tablePanel.PerformLayout();
@@ -338,5 +352,6 @@
         private PictureBox peronPicture;
         private PictureBox eyeIcon;
         private Panel panel1;
+        private PictureBox pictureBox1;
     }
 }
