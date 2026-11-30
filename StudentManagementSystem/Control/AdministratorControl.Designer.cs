@@ -179,7 +179,7 @@
             txtRole.Margin = new Padding(4);
             txtRole.Name = "txtRole";
             txtRole.PlaceholderText = "Role";
-            txtRole.Size = new Size(279, 23);
+            txtRole.Size = new Size(279, 19);
             txtRole.TabIndex = 2;
             // 
             // txtPassword
@@ -192,7 +192,7 @@
             txtPassword.Margin = new Padding(4);
             txtPassword.Name = "txtPassword";
             txtPassword.PlaceholderText = "Password";
-            txtPassword.Size = new Size(279, 23);
+            txtPassword.Size = new Size(279, 19);
             txtPassword.TabIndex = 1;
             txtPassword.UseSystemPasswordChar = true;
             // 
@@ -207,7 +207,7 @@
             txtUsername.Margin = new Padding(4);
             txtUsername.Name = "txtUsername";
             txtUsername.PlaceholderText = "Username";
-            txtUsername.Size = new Size(279, 23);
+            txtUsername.Size = new Size(279, 19);
             txtUsername.TabIndex = 0;
             // 
             // tablePanel
@@ -221,7 +221,7 @@
             tablePanel.Location = new Point(328, 69);
             tablePanel.Margin = new Padding(4);
             tablePanel.Name = "tablePanel";
-            tablePanel.Size = new Size(460, 469);
+            tablePanel.Size = new Size(461, 474);
             tablePanel.TabIndex = 1;
             // 
             // panel1
@@ -239,7 +239,7 @@
             systemAccLabel.ForeColor = Color.White;
             systemAccLabel.Location = new Point(17, 10);
             systemAccLabel.Name = "systemAccLabel";
-            systemAccLabel.Size = new Size(237, 32);
+            systemAccLabel.Size = new Size(185, 25);
             systemAccLabel.TabIndex = 8;
             systemAccLabel.Text = "System Accounts";
             // 
@@ -291,7 +291,7 @@
             userManageLabel.ForeColor = Color.FromArgb(15, 40, 84);
             userManageLabel.Location = new Point(62, 11);
             userManageLabel.Name = "userManageLabel";
-            userManageLabel.Size = new Size(348, 44);
+            userManageLabel.Size = new Size(274, 36);
             userManageLabel.TabIndex = 3;
             userManageLabel.Text = "User Management";
             // 
@@ -307,7 +307,7 @@
             // 
             // AdministratorControl
             // 
-            AutoScaleDimensions = new SizeF(9F, 20F);
+            AutoScaleDimensions = new SizeF(7F, 17F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.White;
             Controls.Add(peronPicture);

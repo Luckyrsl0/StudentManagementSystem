@@ -100,6 +100,14 @@ namespace StudentManagementSystem.Forms
             }
         }
 
+        private void addBtn_Click(object sender, EventArgs e)
+        {
+            if (activeControl is NewStudentControl) return; // Avoids reloading if already open
+
+            SetActiveButton((Button)sender);
+            LoadViewControl(new NewStudentControl());
+        }
+
         private void homeBtn_Click(object sender, EventArgs e)
         {
             SetActiveButton((Button)sender);
@@ -108,17 +116,27 @@ namespace StudentManagementSystem.Forms
 
         private void studentBtn_Click(object sender, EventArgs e)
         {
+            if (activeControl is StudentControl) return; // Avoids reloading if already open
+
             SetActiveButton((Button)sender);
+            LoadViewControl(new StudentControl());
         }
 
         private void courseBtn_Click(object sender, EventArgs e)
         {
+            if (activeControl is Course_Control) return; // Avoids reloading if already open
+
             SetActiveButton((Button)sender);
+            LoadViewControl(new Course_Control());
         }
 
         private void enrollmentBtn_Click(object sender, EventArgs e)
         {
+            if (activeControl is EnrollmentsControl) return; // Avoids reloading if already open)'
+
+
             SetActiveButton((Button)sender);
+            LoadViewControl(new EnrollmentsControl());
         }
 
         private void userBtn_Click(object sender, EventArgs e)
@@ -140,5 +158,7 @@ namespace StudentManagementSystem.Forms
             loginForm.Show();
             this.Hide();
         }
+
+     
     }
 }
