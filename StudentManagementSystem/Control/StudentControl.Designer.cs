@@ -40,9 +40,11 @@
             // 
             // pictureBox1
             // 
+            pictureBox1.Image = Properties.Resources.mainform;
             pictureBox1.Location = new Point(21, 9);
             pictureBox1.Name = "pictureBox1";
             pictureBox1.Size = new Size(43, 37);
+            pictureBox1.SizeMode = PictureBoxSizeMode.Zoom;
             pictureBox1.TabIndex = 1;
             pictureBox1.TabStop = false;
             pictureBox1.Click += pictureBox1_Click;
@@ -51,7 +53,7 @@
             // 
             label1.Font = new Font("Century Gothic", 21.75F, FontStyle.Bold);
             label1.ForeColor = Color.FromArgb(15, 40, 84);
-            label1.Location = new Point(70, 13);
+            label1.Location = new Point(70, 9);
             label1.Name = "label1";
             label1.Size = new Size(253, 36);
             label1.TabIndex = 0;
@@ -75,7 +77,7 @@
             button1.Name = "button1";
             button1.Size = new Size(115, 23);
             button1.TabIndex = 3;
-            button1.Text = "button1";
+            button1.Text = "Edit";
             button1.UseVisualStyleBackColor = false;
             // 
             // button2
@@ -86,7 +88,7 @@
             button2.Name = "button2";
             button2.Size = new Size(114, 23);
             button2.TabIndex = 4;
-            button2.Text = "button2";
+            button2.Text = "Delete";
             button2.UseVisualStyleBackColor = false;
             // 
             // panel1
