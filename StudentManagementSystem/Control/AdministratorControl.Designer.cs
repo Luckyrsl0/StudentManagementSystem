@@ -102,7 +102,7 @@
             clearBtn.Cursor = Cursors.Hand;
             clearBtn.FlatAppearance.BorderSize = 0;
             clearBtn.FlatStyle = FlatStyle.Flat;
-            clearBtn.Font = new Font("Century Gothic", 11.25F);
+            clearBtn.Font = new Font("Century Gothic", 10.2F, FontStyle.Bold);
             clearBtn.ForeColor = Color.White;
             clearBtn.Location = new Point(150, 187);
             clearBtn.Margin = new Padding(4);
@@ -119,7 +119,7 @@
             createBtn.Cursor = Cursors.Hand;
             createBtn.FlatAppearance.BorderSize = 0;
             createBtn.FlatStyle = FlatStyle.Flat;
-            createBtn.Font = new Font("Century Gothic", 11.25F);
+            createBtn.Font = new Font("Century Gothic", 10.2F, FontStyle.Bold);
             createBtn.ForeColor = Color.White;
             createBtn.Location = new Point(14, 187);
             createBtn.Margin = new Padding(4);
@@ -166,7 +166,7 @@
             txtRole.Margin = new Padding(4);
             txtRole.Name = "txtRole";
             txtRole.PlaceholderText = "Role";
-            txtRole.Size = new Size(256, 19);
+            txtRole.Size = new Size(256, 23);
             txtRole.TabIndex = 2;
             // 
             // txtPassword
@@ -179,7 +179,7 @@
             txtPassword.Margin = new Padding(4);
             txtPassword.Name = "txtPassword";
             txtPassword.PlaceholderText = "Password";
-            txtPassword.Size = new Size(256, 19);
+            txtPassword.Size = new Size(256, 23);
             txtPassword.TabIndex = 1;
             txtPassword.UseSystemPasswordChar = true;
             // 
@@ -194,7 +194,7 @@
             txtUsername.Margin = new Padding(4);
             txtUsername.Name = "txtUsername";
             txtUsername.PlaceholderText = "Username";
-            txtUsername.Size = new Size(256, 19);
+            txtUsername.Size = new Size(256, 23);
             txtUsername.TabIndex = 0;
             // 
             // tablePanel
@@ -226,7 +226,7 @@
             systemAccLabel.ForeColor = Color.White;
             systemAccLabel.Location = new Point(17, 10);
             systemAccLabel.Name = "systemAccLabel";
-            systemAccLabel.Size = new Size(185, 25);
+            systemAccLabel.Size = new Size(237, 32);
             systemAccLabel.TabIndex = 8;
             systemAccLabel.Text = "System Accounts";
             // 
@@ -236,7 +236,7 @@
             deleteBtn.Cursor = Cursors.Hand;
             deleteBtn.FlatAppearance.BorderSize = 0;
             deleteBtn.FlatStyle = FlatStyle.Flat;
-            deleteBtn.Font = new Font("Century Gothic", 11.25F);
+            deleteBtn.Font = new Font("Century Gothic", 10.2F, FontStyle.Bold);
             deleteBtn.ForeColor = Color.White;
             deleteBtn.Location = new Point(206, 291);
             deleteBtn.Margin = new Padding(4);
@@ -257,6 +257,7 @@
             userData.MultiSelect = false;
             userData.Name = "userData";
             userData.ReadOnly = true;
+            userData.RowHeadersWidth = 51;
             userData.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             userData.Size = new Size(344, 231);
             userData.TabIndex = 0;
@@ -277,7 +278,7 @@
             userManageLabel.ForeColor = Color.FromArgb(15, 40, 84);
             userManageLabel.Location = new Point(62, 11);
             userManageLabel.Name = "userManageLabel";
-            userManageLabel.Size = new Size(274, 36);
+            userManageLabel.Size = new Size(348, 44);
             userManageLabel.TabIndex = 3;
             userManageLabel.Text = "User Management";
             // 
@@ -286,14 +287,14 @@
             peronPicture.Image = Properties.Resources.person;
             peronPicture.Location = new Point(13, 11);
             peronPicture.Name = "peronPicture";
-            peronPicture.Size = new Size(43, 37);
+            peronPicture.Size = new Size(49, 49);
             peronPicture.SizeMode = PictureBoxSizeMode.Zoom;
             peronPicture.TabIndex = 4;
             peronPicture.TabStop = false;
             // 
             // AdministratorControl
             // 
-            AutoScaleDimensions = new SizeF(7F, 17F);
+            AutoScaleDimensions = new SizeF(9F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.White;
             Controls.Add(peronPicture);
