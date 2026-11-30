@@ -280,7 +280,7 @@
             panel7.BackColor = Color.FromArgb(212, 212, 212);
             panel7.Location = new Point(13, 61);
             panel7.Name = "panel7";
-            panel7.Size = new Size(676, 1);
+            panel7.Size = new Size(776, 1);
             panel7.TabIndex = 2;
             // 
             // userManageLabel
