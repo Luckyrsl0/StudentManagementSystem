@@ -147,7 +147,7 @@
             pnlBody.Location = new Point(0, 62);
             pnlBody.Margin = new Padding(3, 2, 3, 2);
             pnlBody.Name = "pnlBody";
-            pnlBody.Size = new Size(704, 292);
+            pnlBody.Size = new Size(704, 342);
             pnlBody.TabIndex = 1;
             // 
             // pnlContactCard
@@ -158,10 +158,10 @@
             pnlContactCard.Controls.Add(pnlContactBox);
             pnlContactCard.Controls.Add(lblAddress);
             pnlContactCard.Controls.Add(pnlAddressBox);
-            pnlContactCard.Location = new Point(36, 170);
+            pnlContactCard.Location = new Point(36, 205);
             pnlContactCard.Margin = new Padding(3, 2, 3, 2);
             pnlContactCard.Name = "pnlContactCard";
-            pnlContactCard.Size = new Size(616, 102);
+            pnlContactCard.Size = new Size(616, 106);
             pnlContactCard.TabIndex = 1;
             // 
             // lblContactTitle
@@ -288,7 +288,7 @@
             pnlPersonalCard.Location = new Point(36, 13);
             pnlPersonalCard.Margin = new Padding(3, 2, 3, 2);
             pnlPersonalCard.Name = "pnlPersonalCard";
-            pnlPersonalCard.Size = new Size(616, 153);
+            pnlPersonalCard.Size = new Size(616, 188);
             pnlPersonalCard.TabIndex = 0;
             // 
             // lblPersonalTitle
@@ -584,7 +584,7 @@
             pnlFooter.Controls.Add(btnClear);
             pnlFooter.Controls.Add(pnlFooterBorder);
             pnlFooter.Dock = DockStyle.Bottom;
-            pnlFooter.Location = new Point(0, 354);
+            pnlFooter.Location = new Point(0, 404);
             pnlFooter.Margin = new Padding(3, 2, 3, 2);
             pnlFooter.Name = "pnlFooter";
             pnlFooter.Size = new Size(704, 56);
@@ -620,7 +620,7 @@
             Controls.Add(pnlFooter);
             Margin = new Padding(3, 2, 3, 2);
             Name = "NewStudentControl";
-            Size = new Size(704, 410);
+            Size = new Size(704, 460);
             pnlHeader.ResumeLayout(false);
             pnlHeader.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)picIcon).EndInit();

@@ -50,7 +50,6 @@
             Home = new Label();
             pictureBox1 = new PictureBox();
             waveDesign = new Panel();
-            headerPanel = new Panel();
             leftNavPanel.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)logo).BeginInit();
             viewPanel.SuspendLayout();
@@ -282,10 +281,10 @@
             viewPanel.Controls.Add(Home);
             viewPanel.Controls.Add(pictureBox1);
             viewPanel.Controls.Add(waveDesign);
-            viewPanel.Location = new Point(292, 61);
+            viewPanel.Location = new Point(291, 9);
             viewPanel.Margin = new Padding(3, 2, 3, 2);
             viewPanel.Name = "viewPanel";
-            viewPanel.Size = new Size(704, 410);
+            viewPanel.Size = new Size(704, 460);
             viewPanel.TabIndex = 3;
             // 
             // pictureBox2
@@ -370,19 +369,10 @@
             // 
             waveDesign.BackgroundImage = Properties.Resources.waev1;
             waveDesign.BackgroundImageLayout = ImageLayout.Stretch;
-            waveDesign.Location = new Point(-23, 308);
+            waveDesign.Location = new Point(-9, 315);
             waveDesign.Name = "waveDesign";
-            waveDesign.Size = new Size(744, 122);
+            waveDesign.Size = new Size(744, 146);
             waveDesign.TabIndex = 4;
-            // 
-            // headerPanel
-            // 
-            headerPanel.BackColor = Color.FromArgb(28, 77, 189);
-            headerPanel.Location = new Point(259, -2);
-            headerPanel.Margin = new Padding(3, 2, 3, 2);
-            headerPanel.Name = "headerPanel";
-            headerPanel.Size = new Size(788, 58);
-            headerPanel.TabIndex = 3;
             // 
             // MainForm
             // 
@@ -392,7 +382,6 @@
             ClientSize = new Size(1006, 480);
             Controls.Add(viewPanel);
             Controls.Add(leftNavPanel);
-            Controls.Add(headerPanel);
             Name = "MainForm";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "MainForm";
@@ -418,7 +407,6 @@
         private Label Home;
         private PictureBox pictureBox1;
         private Panel grayline1;
-        private Panel headerPanel;
         private Button homebtn;
         private Button addBtn;
         private Panel grayline3;

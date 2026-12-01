@@ -104,7 +104,7 @@
             pnlGridCard.Margin = new Padding(3, 2, 3, 2);
             pnlGridCard.Name = "pnlGridCard";
             pnlGridCard.Padding = new Padding(1);
-            pnlGridCard.Size = new Size(656, 248);
+            pnlGridCard.Size = new Size(656, 298);
             pnlGridCard.TabIndex = 0;
             // 
             // dataGridView1
@@ -154,7 +154,7 @@
             dataGridView1.RowHeadersWidth = 51;
             dataGridView1.RowTemplate.Height = 38;
             dataGridView1.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dataGridView1.Size = new Size(654, 246);
+            dataGridView1.Size = new Size(654, 296);
             dataGridView1.TabIndex = 0;
             // 
             // pnlBody
@@ -166,7 +166,7 @@
             pnlBody.Margin = new Padding(3, 2, 3, 2);
             pnlBody.Name = "pnlBody";
             pnlBody.Padding = new Padding(24, 18, 24, 18);
-            pnlBody.Size = new Size(704, 284);
+            pnlBody.Size = new Size(704, 334);
             pnlBody.TabIndex = 1;
             // 
             // button2
@@ -226,7 +226,7 @@
             pnlFooter.Controls.Add(button2);
             pnlFooter.Controls.Add(pnlFooterBorder);
             pnlFooter.Dock = DockStyle.Bottom;
-            pnlFooter.Location = new Point(0, 343);
+            pnlFooter.Location = new Point(0, 393);
             pnlFooter.Margin = new Padding(3, 2, 3, 2);
             pnlFooter.Name = "pnlFooter";
             pnlFooter.Size = new Size(704, 67);
@@ -242,7 +242,7 @@
             Controls.Add(pnlHeader);
             Margin = new Padding(3, 2, 3, 2);
             Name = "EnrollmentsControl";
-            Size = new Size(704, 410);
+            Size = new Size(704, 460);
             pnlHeader.ResumeLayout(false);
             pnlHeader.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();

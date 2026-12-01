@@ -47,16 +47,19 @@
             panel7 = new Panel();
             userManageLabel = new Label();
             peronPicture = new PictureBox();
+            logoPicture = new PictureBox();
             loginPanel.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)eyeIcon).BeginInit();
             tablePanel.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)userData).BeginInit();
             ((System.ComponentModel.ISupportInitialize)peronPicture).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)logoPicture).BeginInit();
             SuspendLayout();
             // 
             // loginPanel
             // 
             loginPanel.BackColor = Color.FromArgb(15, 40, 84);
+            loginPanel.Controls.Add(logoPicture);
             loginPanel.Controls.Add(eyeIcon);
             loginPanel.Controls.Add(panel6);
             loginPanel.Controls.Add(clearBtn);
@@ -71,14 +74,14 @@
             loginPanel.Location = new Point(20, 59);
             loginPanel.Margin = new Padding(4);
             loginPanel.Name = "loginPanel";
-            loginPanel.Size = new Size(307, 347);
+            loginPanel.Size = new Size(307, 397);
             loginPanel.TabIndex = 0;
             // 
             // eyeIcon
             // 
             eyeIcon.Cursor = Cursors.Hand;
             eyeIcon.Image = Properties.Resources.hiddenEyeIcon;
-            eyeIcon.Location = new Point(243, 55);
+            eyeIcon.Location = new Point(244, 140);
             eyeIcon.Name = "eyeIcon";
             eyeIcon.Size = new Size(48, 41);
             eyeIcon.SizeMode = PictureBoxSizeMode.Zoom;
@@ -91,7 +94,7 @@
             panel6.BackColor = Color.Transparent;
             panel6.BackgroundImage = Properties.Resources.waev1;
             panel6.BackgroundImageLayout = ImageLayout.Stretch;
-            panel6.Location = new Point(-5, 265);
+            panel6.Location = new Point(-5, 318);
             panel6.Name = "panel6";
             panel6.Size = new Size(321, 83);
             panel6.TabIndex = 7;
@@ -105,7 +108,7 @@
             clearBtn.FlatStyle = FlatStyle.Flat;
             clearBtn.Font = new Font("Century Gothic", 10.2F, FontStyle.Bold);
             clearBtn.ForeColor = Color.White;
-            clearBtn.Location = new Point(162, 181);
+            clearBtn.Location = new Point(163, 266);
             clearBtn.Margin = new Padding(4);
             clearBtn.Name = "clearBtn";
             clearBtn.Size = new Size(129, 41);
@@ -123,7 +126,7 @@
             createBtn.FlatStyle = FlatStyle.Flat;
             createBtn.Font = new Font("Century Gothic", 10.2F, FontStyle.Bold);
             createBtn.ForeColor = Color.White;
-            createBtn.Location = new Point(12, 181);
+            createBtn.Location = new Point(13, 266);
             createBtn.Margin = new Padding(4);
             createBtn.Name = "createBtn";
             createBtn.Size = new Size(142, 41);
@@ -134,7 +137,7 @@
             // panel5
             // 
             panel5.BackColor = Color.FromArgb(28, 77, 189);
-            panel5.Location = new Point(12, 152);
+            panel5.Location = new Point(13, 237);
             panel5.Margin = new Padding(4);
             panel5.Name = "panel5";
             panel5.Size = new Size(280, 3);
@@ -143,7 +146,7 @@
             // panel4
             // 
             panel4.BackColor = Color.FromArgb(28, 77, 189);
-            panel4.Location = new Point(12, 48);
+            panel4.Location = new Point(13, 133);
             panel4.Margin = new Padding(4);
             panel4.Name = "panel4";
             panel4.Size = new Size(280, 3);
@@ -152,7 +155,7 @@
             // panel3
             // 
             panel3.BackColor = Color.FromArgb(28, 77, 189);
-            panel3.Location = new Point(12, 100);
+            panel3.Location = new Point(13, 185);
             panel3.Margin = new Padding(4);
             panel3.Name = "panel3";
             panel3.Size = new Size(280, 3);
@@ -164,7 +167,7 @@
             txtRole.BorderStyle = BorderStyle.None;
             txtRole.Font = new Font("Century Gothic", 11.25F);
             txtRole.ForeColor = Color.White;
-            txtRole.Location = new Point(12, 120);
+            txtRole.Location = new Point(13, 205);
             txtRole.Margin = new Padding(4);
             txtRole.Name = "txtRole";
             txtRole.PlaceholderText = "Role";
@@ -177,7 +180,7 @@
             txtPassword.BorderStyle = BorderStyle.None;
             txtPassword.Font = new Font("Century Gothic", 11.25F);
             txtPassword.ForeColor = Color.White;
-            txtPassword.Location = new Point(12, 67);
+            txtPassword.Location = new Point(13, 152);
             txtPassword.Margin = new Padding(4);
             txtPassword.Name = "txtPassword";
             txtPassword.PlaceholderText = "Password";
@@ -192,7 +195,7 @@
             txtUsername.Cursor = Cursors.IBeam;
             txtUsername.Font = new Font("Century Gothic", 11.25F);
             txtUsername.ForeColor = Color.White;
-            txtUsername.Location = new Point(12, 15);
+            txtUsername.Location = new Point(13, 100);
             txtUsername.Margin = new Padding(4);
             txtUsername.Name = "txtUsername";
             txtUsername.PlaceholderText = "Username";
@@ -210,7 +213,7 @@
             tablePanel.Location = new Point(335, 59);
             tablePanel.Margin = new Padding(4);
             tablePanel.Name = "tablePanel";
-            tablePanel.Size = new Size(362, 347);
+            tablePanel.Size = new Size(362, 397);
             tablePanel.TabIndex = 1;
             // 
             // panel1
@@ -241,7 +244,7 @@
             deleteBtn.FlatStyle = FlatStyle.Flat;
             deleteBtn.Font = new Font("Century Gothic", 10.2F, FontStyle.Bold);
             deleteBtn.ForeColor = Color.White;
-            deleteBtn.Location = new Point(193, 301);
+            deleteBtn.Location = new Point(194, 351);
             deleteBtn.Margin = new Padding(4);
             deleteBtn.Name = "deleteBtn";
             deleteBtn.Size = new Size(155, 41);
@@ -256,13 +259,13 @@
             userData.BackgroundColor = Color.FromArgb(42, 79, 122);
             userData.BorderStyle = BorderStyle.None;
             userData.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            userData.Location = new Point(17, 54);
+            userData.Location = new Point(17, 52);
             userData.MultiSelect = false;
             userData.Name = "userData";
             userData.ReadOnly = true;
             userData.RowHeadersWidth = 51;
             userData.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            userData.Size = new Size(331, 241);
+            userData.Size = new Size(331, 293);
             userData.TabIndex = 0;
             // 
             // panel7
@@ -295,6 +298,16 @@
             peronPicture.TabIndex = 4;
             peronPicture.TabStop = false;
             // 
+            // logoPicture
+            // 
+            logoPicture.Image = Properties.Resources.logo;
+            logoPicture.Location = new Point(13, 10);
+            logoPicture.Name = "logoPicture";
+            logoPicture.Size = new Size(279, 83);
+            logoPicture.SizeMode = PictureBoxSizeMode.Zoom;
+            logoPicture.TabIndex = 9;
+            logoPicture.TabStop = false;
+            // 
             // AdministratorControl
             // 
             AutoScaleDimensions = new SizeF(7F, 17F);
@@ -308,7 +321,7 @@
             Font = new Font("Century Gothic", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
             Margin = new Padding(4);
             Name = "AdministratorControl";
-            Size = new Size(704, 410);
+            Size = new Size(704, 460);
             loginPanel.ResumeLayout(false);
             loginPanel.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)eyeIcon).EndInit();
@@ -316,6 +329,7 @@
             tablePanel.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)userData).EndInit();
             ((System.ComponentModel.ISupportInitialize)peronPicture).EndInit();
+            ((System.ComponentModel.ISupportInitialize)logoPicture).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -341,5 +355,6 @@
         private PictureBox peronPicture;
         private PictureBox eyeIcon;
         private Panel panel1;
+        private PictureBox logoPicture;
     }
 }
