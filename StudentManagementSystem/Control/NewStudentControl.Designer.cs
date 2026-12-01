@@ -33,35 +33,35 @@
             lblTitle = new Label();
             picIcon = new PictureBox();
             pnlBody = new Panel();
-            pnlContactCard = new Panel();
-            lblContactTitle = new Label();
-            lblContact = new Label();
-            pnlContactBox = new Panel();
-            pnlContactField = new Panel();
-            txtContact = new TextBox();
-            lblAddress = new Label();
-            pnlAddressBox = new Panel();
-            pnlAddressField = new Panel();
-            txtAddress = new TextBox();
+            pnlAcademicCard = new Panel();
+            lblAcademicTitle = new Label();
+            lblProgram = new Label();
+            lblYearLevel = new Label();
+            lblEmail = new Label();
+            pnlProgramBox = new Panel();
+            pnlProgramField = new Panel();
+            txtProgram = new TextBox();
+            pnlYearLevelBox = new Panel();
+            pnlYearLevelField = new Panel();
+            cboYearLevel = new ComboBox();
+            pnlEmailBox = new Panel();
+            pnlEmailField = new Panel();
+            txtEmail = new TextBox();
             pnlPersonalCard = new Panel();
             lblPersonalTitle = new Label();
             lblStudentId = new Label();
+            lblBirthDate = new Label();
+            lblFirstName = new Label();
+            lblLastName = new Label();
             pnlStudentIdBox = new Panel();
             pnlStudentIdField = new Panel();
             mtxtStudentId = new MaskedTextBox();
-            lblBirthDate = new Label();
             pnlBirthDateBox = new Panel();
             pnlBirthDateField = new Panel();
             dtpBirthDate = new DateTimePicker();
-            lblFirstName = new Label();
             pnlFirstNameBox = new Panel();
             pnlFirstNameField = new Panel();
             txtFirstName = new TextBox();
-            lblMiddleName = new Label();
-            pnlMiddleNameBox = new Panel();
-            pnlMiddleNameField = new Panel();
-            txtMiddleName = new TextBox();
-            lblLastName = new Label();
             pnlLastNameBox = new Panel();
             pnlLastNameField = new Panel();
             txtLastName = new TextBox();
@@ -72,11 +72,13 @@
             pnlHeader.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)picIcon).BeginInit();
             pnlBody.SuspendLayout();
-            pnlContactCard.SuspendLayout();
-            pnlContactBox.SuspendLayout();
-            pnlContactField.SuspendLayout();
-            pnlAddressBox.SuspendLayout();
-            pnlAddressField.SuspendLayout();
+            pnlAcademicCard.SuspendLayout();
+            pnlProgramBox.SuspendLayout();
+            pnlProgramField.SuspendLayout();
+            pnlYearLevelBox.SuspendLayout();
+            pnlYearLevelField.SuspendLayout();
+            pnlEmailBox.SuspendLayout();
+            pnlEmailField.SuspendLayout();
             pnlPersonalCard.SuspendLayout();
             pnlStudentIdBox.SuspendLayout();
             pnlStudentIdField.SuspendLayout();
@@ -84,8 +86,6 @@
             pnlBirthDateField.SuspendLayout();
             pnlFirstNameBox.SuspendLayout();
             pnlFirstNameField.SuspendLayout();
-            pnlMiddleNameBox.SuspendLayout();
-            pnlMiddleNameField.SuspendLayout();
             pnlLastNameBox.SuspendLayout();
             pnlLastNameField.SuspendLayout();
             pnlFooter.SuspendLayout();
@@ -141,7 +141,7 @@
             // pnlBody
             // 
             pnlBody.BackColor = SystemColors.Control;
-            pnlBody.Controls.Add(pnlContactCard);
+            pnlBody.Controls.Add(pnlAcademicCard);
             pnlBody.Controls.Add(pnlPersonalCard);
             pnlBody.Dock = DockStyle.Fill;
             pnlBody.Location = new Point(0, 62);
@@ -150,145 +150,195 @@
             pnlBody.Size = new Size(704, 342);
             pnlBody.TabIndex = 1;
             // 
-            // pnlContactCard
+            // pnlAcademicCard
             // 
-            pnlContactCard.BackColor = Color.FromArgb(42, 79, 122);
-            pnlContactCard.Controls.Add(lblContactTitle);
-            pnlContactCard.Controls.Add(lblContact);
-            pnlContactCard.Controls.Add(pnlContactBox);
-            pnlContactCard.Controls.Add(lblAddress);
-            pnlContactCard.Controls.Add(pnlAddressBox);
-            pnlContactCard.Location = new Point(36, 205);
-            pnlContactCard.Margin = new Padding(3, 2, 3, 2);
-            pnlContactCard.Name = "pnlContactCard";
-            pnlContactCard.Size = new Size(616, 106);
-            pnlContactCard.TabIndex = 1;
+            pnlAcademicCard.BackColor = Color.FromArgb(42, 79, 122);
+            pnlAcademicCard.Controls.Add(lblAcademicTitle);
+            pnlAcademicCard.Controls.Add(lblProgram);
+            pnlAcademicCard.Controls.Add(lblYearLevel);
+            pnlAcademicCard.Controls.Add(lblEmail);
+            pnlAcademicCard.Controls.Add(pnlProgramBox);
+            pnlAcademicCard.Controls.Add(pnlYearLevelBox);
+            pnlAcademicCard.Controls.Add(pnlEmailBox);
+            pnlAcademicCard.Location = new Point(36, 177);
+            pnlAcademicCard.Margin = new Padding(3, 2, 3, 2);
+            pnlAcademicCard.Name = "pnlAcademicCard";
+            pnlAcademicCard.Size = new Size(616, 152);
+            pnlAcademicCard.TabIndex = 1;
             // 
-            // lblContactTitle
+            // lblAcademicTitle
             // 
-            lblContactTitle.AutoSize = true;
-            lblContactTitle.Font = new Font("Century Gothic", 10.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblContactTitle.ForeColor = Color.White;
-            lblContactTitle.Location = new Point(21, 10);
-            lblContactTitle.Name = "lblContactTitle";
-            lblContactTitle.Size = new Size(154, 18);
-            lblContactTitle.TabIndex = 1;
-            lblContactTitle.Text = "Contact Information";
+            lblAcademicTitle.AutoSize = true;
+            lblAcademicTitle.Font = new Font("Century Gothic", 10.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblAcademicTitle.ForeColor = Color.White;
+            lblAcademicTitle.Location = new Point(21, 10);
+            lblAcademicTitle.Name = "lblAcademicTitle";
+            lblAcademicTitle.Size = new Size(251, 18);
+            lblAcademicTitle.TabIndex = 0;
+            lblAcademicTitle.Text = "Academic && Contact Information";
             // 
-            // lblContact
+            // lblProgram
             // 
-            lblContact.AutoSize = true;
-            lblContact.Font = new Font("Century Gothic", 9F, FontStyle.Bold);
-            lblContact.ForeColor = Color.White;
-            lblContact.Location = new Point(21, 43);
-            lblContact.Name = "lblContact";
-            lblContact.Size = new Size(149, 16);
-            lblContact.TabIndex = 2;
-            lblContact.Text = "Contact Number / Email ";
+            lblProgram.AutoSize = true;
+            lblProgram.Font = new Font("Century Gothic", 9F);
+            lblProgram.ForeColor = Color.White;
+            lblProgram.Location = new Point(21, 43);
+            lblProgram.Name = "lblProgram";
+            lblProgram.Size = new Size(58, 17);
+            lblProgram.TabIndex = 1;
+            lblProgram.Text = "Program";
             // 
-            // pnlContactBox
+            // lblYearLevel
             // 
-            pnlContactBox.BackColor = Color.FromArgb(123, 175, 212);
-            pnlContactBox.Controls.Add(pnlContactField);
-            pnlContactBox.Location = new Point(21, 58);
-            pnlContactBox.Margin = new Padding(3, 2, 3, 2);
-            pnlContactBox.Name = "pnlContactBox";
-            pnlContactBox.Padding = new Padding(1);
-            pnlContactBox.Size = new Size(276, 26);
-            pnlContactBox.TabIndex = 0;
+            lblYearLevel.AutoSize = true;
+            lblYearLevel.Font = new Font("Century Gothic", 9F);
+            lblYearLevel.ForeColor = Color.White;
+            lblYearLevel.Location = new Point(318, 43);
+            lblYearLevel.Name = "lblYearLevel";
+            lblYearLevel.Size = new Size(71, 17);
+            lblYearLevel.TabIndex = 2;
+            lblYearLevel.Text = "Year Level";
             // 
-            // pnlContactField
+            // lblEmail
             // 
-            pnlContactField.BackColor = Color.FromArgb(42, 79, 122);
-            pnlContactField.Controls.Add(txtContact);
-            pnlContactField.Dock = DockStyle.Fill;
-            pnlContactField.Location = new Point(1, 1);
-            pnlContactField.Margin = new Padding(3, 2, 3, 2);
-            pnlContactField.Name = "pnlContactField";
-            pnlContactField.Padding = new Padding(9, 4, 9, 0);
-            pnlContactField.Size = new Size(274, 24);
-            pnlContactField.TabIndex = 0;
+            lblEmail.AutoSize = true;
+            lblEmail.Font = new Font("Century Gothic", 9F);
+            lblEmail.ForeColor = Color.White;
+            lblEmail.Location = new Point(21, 94);
+            lblEmail.Name = "lblEmail";
+            lblEmail.Size = new Size(89, 17);
+            lblEmail.TabIndex = 3;
+            lblEmail.Text = "Email Address";
             // 
-            // txtContact
+            // pnlProgramBox
             // 
-            txtContact.BackColor = Color.FromArgb(42, 79, 122);
-            txtContact.BorderStyle = BorderStyle.None;
-            txtContact.Dock = DockStyle.Fill;
-            txtContact.Font = new Font("Century Gothic", 9F);
-            txtContact.ForeColor = Color.FromArgb(15, 40, 84);
-            txtContact.Location = new Point(9, 4);
-            txtContact.Margin = new Padding(3, 2, 3, 2);
-            txtContact.Name = "txtContact";
-            txtContact.PlaceholderText = "09XX-XXX-XXXX or email";
-            txtContact.Size = new Size(256, 15);
-            txtContact.TabIndex = 0;
+            pnlProgramBox.BackColor = Color.FromArgb(123, 175, 212);
+            pnlProgramBox.Controls.Add(pnlProgramField);
+            pnlProgramBox.Location = new Point(21, 58);
+            pnlProgramBox.Margin = new Padding(3, 2, 3, 2);
+            pnlProgramBox.Name = "pnlProgramBox";
+            pnlProgramBox.Padding = new Padding(1);
+            pnlProgramBox.Size = new Size(276, 26);
+            pnlProgramBox.TabIndex = 0;
             // 
-            // lblAddress
+            // pnlProgramField
             // 
-            lblAddress.AutoSize = true;
-            lblAddress.Font = new Font("Century Gothic", 9F, FontStyle.Bold);
-            lblAddress.ForeColor = Color.White;
-            lblAddress.Location = new Point(318, 43);
-            lblAddress.Name = "lblAddress";
-            lblAddress.Size = new Size(95, 16);
-            lblAddress.TabIndex = 3;
-            lblAddress.Text = "Home Address ";
+            pnlProgramField.BackColor = Color.FromArgb(42, 79, 122);
+            pnlProgramField.Controls.Add(txtProgram);
+            pnlProgramField.Dock = DockStyle.Fill;
+            pnlProgramField.Location = new Point(1, 1);
+            pnlProgramField.Margin = new Padding(3, 2, 3, 2);
+            pnlProgramField.Name = "pnlProgramField";
+            pnlProgramField.Padding = new Padding(9, 4, 9, 0);
+            pnlProgramField.Size = new Size(274, 24);
+            pnlProgramField.TabIndex = 0;
             // 
-            // pnlAddressBox
+            // txtProgram
             // 
-            pnlAddressBox.BackColor = Color.FromArgb(123, 175, 212);
-            pnlAddressBox.Controls.Add(pnlAddressField);
-            pnlAddressBox.Location = new Point(318, 58);
-            pnlAddressBox.Margin = new Padding(3, 2, 3, 2);
-            pnlAddressBox.Name = "pnlAddressBox";
-            pnlAddressBox.Padding = new Padding(1);
-            pnlAddressBox.Size = new Size(276, 26);
-            pnlAddressBox.TabIndex = 1;
+            txtProgram.BackColor = Color.FromArgb(42, 79, 122);
+            txtProgram.BorderStyle = BorderStyle.None;
+            txtProgram.Dock = DockStyle.Fill;
+            txtProgram.Font = new Font("Century Gothic", 9F);
+            txtProgram.ForeColor = Color.White;
+            txtProgram.Location = new Point(9, 4);
+            txtProgram.Margin = new Padding(3, 2, 3, 2);
+            txtProgram.Name = "txtProgram";
+            txtProgram.PlaceholderText = "e.g., BS Information Technology";
+            txtProgram.Size = new Size(256, 15);
+            txtProgram.TabIndex = 0;
             // 
-            // pnlAddressField
+            // pnlYearLevelBox
             // 
-            pnlAddressField.BackColor = Color.FromArgb(42, 79, 122);
-            pnlAddressField.Controls.Add(txtAddress);
-            pnlAddressField.Dock = DockStyle.Fill;
-            pnlAddressField.Location = new Point(1, 1);
-            pnlAddressField.Margin = new Padding(3, 2, 3, 2);
-            pnlAddressField.Name = "pnlAddressField";
-            pnlAddressField.Padding = new Padding(9, 4, 9, 0);
-            pnlAddressField.Size = new Size(274, 24);
-            pnlAddressField.TabIndex = 0;
+            pnlYearLevelBox.BackColor = Color.FromArgb(123, 175, 212);
+            pnlYearLevelBox.Controls.Add(pnlYearLevelField);
+            pnlYearLevelBox.Location = new Point(318, 58);
+            pnlYearLevelBox.Margin = new Padding(3, 2, 3, 2);
+            pnlYearLevelBox.Name = "pnlYearLevelBox";
+            pnlYearLevelBox.Padding = new Padding(1);
+            pnlYearLevelBox.Size = new Size(276, 26);
+            pnlYearLevelBox.TabIndex = 1;
             // 
-            // txtAddress
+            // pnlYearLevelField
             // 
-            txtAddress.BackColor = Color.FromArgb(42, 79, 122);
-            txtAddress.BorderStyle = BorderStyle.None;
-            txtAddress.Dock = DockStyle.Fill;
-            txtAddress.Font = new Font("Century Gothic", 9F);
-            txtAddress.ForeColor = Color.FromArgb(15, 40, 84);
-            txtAddress.Location = new Point(9, 4);
-            txtAddress.Margin = new Padding(3, 2, 3, 2);
-            txtAddress.Name = "txtAddress";
-            txtAddress.PlaceholderText = "Street, Barangay, City";
-            txtAddress.Size = new Size(256, 15);
-            txtAddress.TabIndex = 0;
+            pnlYearLevelField.BackColor = Color.FromArgb(42, 79, 122);
+            pnlYearLevelField.Controls.Add(cboYearLevel);
+            pnlYearLevelField.Dock = DockStyle.Fill;
+            pnlYearLevelField.Location = new Point(1, 1);
+            pnlYearLevelField.Margin = new Padding(3, 2, 3, 2);
+            pnlYearLevelField.Name = "pnlYearLevelField";
+            pnlYearLevelField.Padding = new Padding(5, 2, 5, 0);
+            pnlYearLevelField.Size = new Size(274, 24);
+            pnlYearLevelField.TabIndex = 0;
+            // 
+            // cboYearLevel
+            // 
+            cboYearLevel.BackColor = Color.FromArgb(42, 79, 122);
+            cboYearLevel.Dock = DockStyle.Fill;
+            cboYearLevel.DropDownStyle = ComboBoxStyle.DropDownList;
+            cboYearLevel.FlatStyle = FlatStyle.Flat;
+            cboYearLevel.Font = new Font("Century Gothic", 9F);
+            cboYearLevel.ForeColor = Color.White;
+            cboYearLevel.FormattingEnabled = true;
+            cboYearLevel.Items.AddRange(new object[] { "1st Year", "2nd Year", "3rd Year", "4th Year", "5th Year", "6th Year" });
+            cboYearLevel.Location = new Point(5, 2);
+            cboYearLevel.Margin = new Padding(3, 2, 3, 2);
+            cboYearLevel.Name = "cboYearLevel";
+            cboYearLevel.Size = new Size(264, 25);
+            cboYearLevel.TabIndex = 0;
+            // 
+            // pnlEmailBox
+            // 
+            pnlEmailBox.BackColor = Color.FromArgb(123, 175, 212);
+            pnlEmailBox.Controls.Add(pnlEmailField);
+            pnlEmailBox.Location = new Point(21, 110);
+            pnlEmailBox.Margin = new Padding(3, 2, 3, 2);
+            pnlEmailBox.Name = "pnlEmailBox";
+            pnlEmailBox.Padding = new Padding(1);
+            pnlEmailBox.Size = new Size(573, 26);
+            pnlEmailBox.TabIndex = 2;
+            // 
+            // pnlEmailField
+            // 
+            pnlEmailField.BackColor = Color.FromArgb(42, 79, 122);
+            pnlEmailField.Controls.Add(txtEmail);
+            pnlEmailField.Dock = DockStyle.Fill;
+            pnlEmailField.Location = new Point(1, 1);
+            pnlEmailField.Margin = new Padding(3, 2, 3, 2);
+            pnlEmailField.Name = "pnlEmailField";
+            pnlEmailField.Padding = new Padding(9, 4, 9, 0);
+            pnlEmailField.Size = new Size(571, 24);
+            pnlEmailField.TabIndex = 0;
+            // 
+            // txtEmail
+            // 
+            txtEmail.BackColor = Color.FromArgb(42, 79, 122);
+            txtEmail.BorderStyle = BorderStyle.None;
+            txtEmail.Dock = DockStyle.Fill;
+            txtEmail.Font = new Font("Century Gothic", 9F);
+            txtEmail.ForeColor = Color.White;
+            txtEmail.Location = new Point(9, 4);
+            txtEmail.Margin = new Padding(3, 2, 3, 2);
+            txtEmail.Name = "txtEmail";
+            txtEmail.PlaceholderText = "e.g., juan.delacruz@email.com";
+            txtEmail.Size = new Size(553, 15);
+            txtEmail.TabIndex = 0;
             // 
             // pnlPersonalCard
             // 
             pnlPersonalCard.BackColor = Color.FromArgb(15, 40, 84);
             pnlPersonalCard.Controls.Add(lblPersonalTitle);
             pnlPersonalCard.Controls.Add(lblStudentId);
-            pnlPersonalCard.Controls.Add(pnlStudentIdBox);
             pnlPersonalCard.Controls.Add(lblBirthDate);
-            pnlPersonalCard.Controls.Add(pnlBirthDateBox);
             pnlPersonalCard.Controls.Add(lblFirstName);
-            pnlPersonalCard.Controls.Add(pnlFirstNameBox);
-            pnlPersonalCard.Controls.Add(lblMiddleName);
-            pnlPersonalCard.Controls.Add(pnlMiddleNameBox);
             pnlPersonalCard.Controls.Add(lblLastName);
+            pnlPersonalCard.Controls.Add(pnlStudentIdBox);
+            pnlPersonalCard.Controls.Add(pnlBirthDateBox);
+            pnlPersonalCard.Controls.Add(pnlFirstNameBox);
             pnlPersonalCard.Controls.Add(pnlLastNameBox);
             pnlPersonalCard.Location = new Point(36, 13);
             pnlPersonalCard.Margin = new Padding(3, 2, 3, 2);
             pnlPersonalCard.Name = "pnlPersonalCard";
-            pnlPersonalCard.Size = new Size(616, 188);
+            pnlPersonalCard.Size = new Size(616, 152);
             pnlPersonalCard.TabIndex = 0;
             // 
             // lblPersonalTitle
@@ -299,7 +349,7 @@
             lblPersonalTitle.Location = new Point(22, 13);
             lblPersonalTitle.Name = "lblPersonalTitle";
             lblPersonalTitle.Size = new Size(157, 18);
-            lblPersonalTitle.TabIndex = 1;
+            lblPersonalTitle.TabIndex = 0;
             lblPersonalTitle.Text = "Personal Information";
             // 
             // lblStudentId
@@ -309,9 +359,42 @@
             lblStudentId.ForeColor = Color.White;
             lblStudentId.Location = new Point(21, 42);
             lblStudentId.Name = "lblStudentId";
-            lblStudentId.Size = new Size(73, 17);
-            lblStudentId.TabIndex = 2;
-            lblStudentId.Text = "Student ID ";
+            lblStudentId.Size = new Size(70, 17);
+            lblStudentId.TabIndex = 1;
+            lblStudentId.Text = "Student ID";
+            // 
+            // lblBirthDate
+            // 
+            lblBirthDate.AutoSize = true;
+            lblBirthDate.Font = new Font("Century Gothic", 9F);
+            lblBirthDate.ForeColor = Color.White;
+            lblBirthDate.Location = new Point(318, 42);
+            lblBirthDate.Name = "lblBirthDate";
+            lblBirthDate.Size = new Size(82, 17);
+            lblBirthDate.TabIndex = 2;
+            lblBirthDate.Text = "Date of Birth";
+            // 
+            // lblFirstName
+            // 
+            lblFirstName.AutoSize = true;
+            lblFirstName.Font = new Font("Century Gothic", 9F);
+            lblFirstName.ForeColor = Color.White;
+            lblFirstName.Location = new Point(21, 94);
+            lblFirstName.Name = "lblFirstName";
+            lblFirstName.Size = new Size(70, 17);
+            lblFirstName.TabIndex = 3;
+            lblFirstName.Text = "First Name";
+            // 
+            // lblLastName
+            // 
+            lblLastName.AutoSize = true;
+            lblLastName.Font = new Font("Century Gothic", 9F);
+            lblLastName.ForeColor = Color.White;
+            lblLastName.Location = new Point(318, 94);
+            lblLastName.Name = "lblLastName";
+            lblLastName.Size = new Size(71, 17);
+            lblLastName.TabIndex = 4;
+            lblLastName.Text = "Last Name";
             // 
             // pnlStudentIdBox
             // 
@@ -329,7 +412,6 @@
             pnlStudentIdField.BackColor = Color.FromArgb(15, 40, 84);
             pnlStudentIdField.Controls.Add(mtxtStudentId);
             pnlStudentIdField.Dock = DockStyle.Fill;
-            pnlStudentIdField.Font = new Font("Century Gothic", 9F);
             pnlStudentIdField.Location = new Point(1, 1);
             pnlStudentIdField.Margin = new Padding(3, 2, 3, 2);
             pnlStudentIdField.Name = "pnlStudentIdField";
@@ -350,17 +432,6 @@
             mtxtStudentId.Name = "mtxtStudentId";
             mtxtStudentId.Size = new Size(256, 19);
             mtxtStudentId.TabIndex = 0;
-            // 
-            // lblBirthDate
-            // 
-            lblBirthDate.AutoSize = true;
-            lblBirthDate.Font = new Font("Century Gothic", 9F);
-            lblBirthDate.ForeColor = Color.White;
-            lblBirthDate.Location = new Point(318, 42);
-            lblBirthDate.Name = "lblBirthDate";
-            lblBirthDate.Size = new Size(85, 17);
-            lblBirthDate.TabIndex = 3;
-            lblBirthDate.Text = "Date of Birth ";
             // 
             // pnlBirthDateBox
             // 
@@ -400,17 +471,7 @@
             dtpBirthDate.Name = "dtpBirthDate";
             dtpBirthDate.Size = new Size(264, 22);
             dtpBirthDate.TabIndex = 0;
-            // 
-            // lblFirstName
-            // 
-            lblFirstName.AutoSize = true;
-            lblFirstName.Font = new Font("Century Gothic", 9F);
-            lblFirstName.ForeColor = Color.White;
-            lblFirstName.Location = new Point(21, 94);
-            lblFirstName.Name = "lblFirstName";
-            lblFirstName.Size = new Size(73, 17);
-            lblFirstName.TabIndex = 4;
-            lblFirstName.Text = "First Name ";
+            dtpBirthDate.Value = new DateTime(2026, 12, 2, 3, 3, 19, 0);
             // 
             // pnlFirstNameBox
             // 
@@ -420,7 +481,7 @@
             pnlFirstNameBox.Margin = new Padding(3, 2, 3, 2);
             pnlFirstNameBox.Name = "pnlFirstNameBox";
             pnlFirstNameBox.Padding = new Padding(1);
-            pnlFirstNameBox.Size = new Size(177, 26);
+            pnlFirstNameBox.Size = new Size(276, 26);
             pnlFirstNameBox.TabIndex = 2;
             // 
             // pnlFirstNameField
@@ -432,7 +493,7 @@
             pnlFirstNameField.Margin = new Padding(3, 2, 3, 2);
             pnlFirstNameField.Name = "pnlFirstNameField";
             pnlFirstNameField.Padding = new Padding(9, 4, 9, 0);
-            pnlFirstNameField.Size = new Size(175, 24);
+            pnlFirstNameField.Size = new Size(274, 24);
             pnlFirstNameField.TabIndex = 0;
             // 
             // txtFirstName
@@ -446,78 +507,19 @@
             txtFirstName.Margin = new Padding(3, 2, 3, 2);
             txtFirstName.Name = "txtFirstName";
             txtFirstName.PlaceholderText = "e.g., Juan";
-            txtFirstName.Size = new Size(157, 15);
+            txtFirstName.Size = new Size(256, 15);
             txtFirstName.TabIndex = 0;
-            // 
-            // lblMiddleName
-            // 
-            lblMiddleName.AutoSize = true;
-            lblMiddleName.Font = new Font("Century Gothic", 9F);
-            lblMiddleName.ForeColor = Color.White;
-            lblMiddleName.Location = new Point(220, 94);
-            lblMiddleName.Name = "lblMiddleName";
-            lblMiddleName.Size = new Size(88, 17);
-            lblMiddleName.TabIndex = 5;
-            lblMiddleName.Text = "Middle Name";
-            // 
-            // pnlMiddleNameBox
-            // 
-            pnlMiddleNameBox.BackColor = Color.FromArgb(123, 175, 212);
-            pnlMiddleNameBox.Controls.Add(pnlMiddleNameField);
-            pnlMiddleNameBox.Location = new Point(220, 110);
-            pnlMiddleNameBox.Margin = new Padding(3, 2, 3, 2);
-            pnlMiddleNameBox.Name = "pnlMiddleNameBox";
-            pnlMiddleNameBox.Padding = new Padding(1);
-            pnlMiddleNameBox.Size = new Size(177, 26);
-            pnlMiddleNameBox.TabIndex = 3;
-            // 
-            // pnlMiddleNameField
-            // 
-            pnlMiddleNameField.BackColor = Color.FromArgb(15, 40, 84);
-            pnlMiddleNameField.Controls.Add(txtMiddleName);
-            pnlMiddleNameField.Dock = DockStyle.Fill;
-            pnlMiddleNameField.Location = new Point(1, 1);
-            pnlMiddleNameField.Margin = new Padding(3, 2, 3, 2);
-            pnlMiddleNameField.Name = "pnlMiddleNameField";
-            pnlMiddleNameField.Padding = new Padding(9, 4, 9, 0);
-            pnlMiddleNameField.Size = new Size(175, 24);
-            pnlMiddleNameField.TabIndex = 0;
-            // 
-            // txtMiddleName
-            // 
-            txtMiddleName.BackColor = Color.FromArgb(15, 40, 84);
-            txtMiddleName.BorderStyle = BorderStyle.None;
-            txtMiddleName.Dock = DockStyle.Fill;
-            txtMiddleName.Font = new Font("Century Gothic", 9F);
-            txtMiddleName.ForeColor = Color.White;
-            txtMiddleName.Location = new Point(9, 4);
-            txtMiddleName.Margin = new Padding(3, 2, 3, 2);
-            txtMiddleName.Name = "txtMiddleName";
-            txtMiddleName.PlaceholderText = "Optional";
-            txtMiddleName.Size = new Size(157, 15);
-            txtMiddleName.TabIndex = 0;
-            // 
-            // lblLastName
-            // 
-            lblLastName.AutoSize = true;
-            lblLastName.Font = new Font("Century Gothic", 9F);
-            lblLastName.ForeColor = Color.White;
-            lblLastName.Location = new Point(418, 94);
-            lblLastName.Name = "lblLastName";
-            lblLastName.Size = new Size(74, 17);
-            lblLastName.TabIndex = 6;
-            lblLastName.Text = "Last Name ";
             // 
             // pnlLastNameBox
             // 
             pnlLastNameBox.BackColor = Color.FromArgb(123, 175, 212);
             pnlLastNameBox.Controls.Add(pnlLastNameField);
-            pnlLastNameBox.Location = new Point(418, 110);
+            pnlLastNameBox.Location = new Point(318, 110);
             pnlLastNameBox.Margin = new Padding(3, 2, 3, 2);
             pnlLastNameBox.Name = "pnlLastNameBox";
             pnlLastNameBox.Padding = new Padding(1);
-            pnlLastNameBox.Size = new Size(177, 26);
-            pnlLastNameBox.TabIndex = 4;
+            pnlLastNameBox.Size = new Size(276, 26);
+            pnlLastNameBox.TabIndex = 3;
             // 
             // pnlLastNameField
             // 
@@ -528,7 +530,7 @@
             pnlLastNameField.Margin = new Padding(3, 2, 3, 2);
             pnlLastNameField.Name = "pnlLastNameField";
             pnlLastNameField.Padding = new Padding(9, 4, 9, 0);
-            pnlLastNameField.Size = new Size(175, 24);
+            pnlLastNameField.Size = new Size(274, 24);
             pnlLastNameField.TabIndex = 0;
             // 
             // txtLastName
@@ -542,7 +544,7 @@
             txtLastName.Margin = new Padding(3, 2, 3, 2);
             txtLastName.Name = "txtLastName";
             txtLastName.PlaceholderText = "e.g., Dela Cruz";
-            txtLastName.Size = new Size(157, 15);
+            txtLastName.Size = new Size(256, 15);
             txtLastName.TabIndex = 0;
             // 
             // pnlFooterBorder
@@ -553,7 +555,7 @@
             pnlFooterBorder.Margin = new Padding(3, 2, 3, 2);
             pnlFooterBorder.Name = "pnlFooterBorder";
             pnlFooterBorder.Size = new Size(704, 1);
-            pnlFooterBorder.TabIndex = 3;
+            pnlFooterBorder.TabIndex = 2;
             // 
             // btnClear
             // 
@@ -571,7 +573,7 @@
             btnClear.Margin = new Padding(3, 2, 3, 2);
             btnClear.Name = "btnClear";
             btnClear.Size = new Size(122, 30);
-            btnClear.TabIndex = 0;
+            btnClear.TabIndex = 1;
             btnClear.Text = "Clear";
             btnClear.UseVisualStyleBackColor = false;
             // 
@@ -606,7 +608,7 @@
             btnSave.Margin = new Padding(3, 2, 3, 2);
             btnSave.Name = "btnSave";
             btnSave.Size = new Size(122, 30);
-            btnSave.TabIndex = 4;
+            btnSave.TabIndex = 0;
             btnSave.Text = "Save";
             btnSave.UseVisualStyleBackColor = false;
             // 
@@ -625,14 +627,16 @@
             pnlHeader.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)picIcon).EndInit();
             pnlBody.ResumeLayout(false);
-            pnlContactCard.ResumeLayout(false);
-            pnlContactCard.PerformLayout();
-            pnlContactBox.ResumeLayout(false);
-            pnlContactField.ResumeLayout(false);
-            pnlContactField.PerformLayout();
-            pnlAddressBox.ResumeLayout(false);
-            pnlAddressField.ResumeLayout(false);
-            pnlAddressField.PerformLayout();
+            pnlAcademicCard.ResumeLayout(false);
+            pnlAcademicCard.PerformLayout();
+            pnlProgramBox.ResumeLayout(false);
+            pnlProgramField.ResumeLayout(false);
+            pnlProgramField.PerformLayout();
+            pnlYearLevelBox.ResumeLayout(false);
+            pnlYearLevelField.ResumeLayout(false);
+            pnlEmailBox.ResumeLayout(false);
+            pnlEmailField.ResumeLayout(false);
+            pnlEmailField.PerformLayout();
             pnlPersonalCard.ResumeLayout(false);
             pnlPersonalCard.PerformLayout();
             pnlStudentIdBox.ResumeLayout(false);
@@ -643,9 +647,6 @@
             pnlFirstNameBox.ResumeLayout(false);
             pnlFirstNameField.ResumeLayout(false);
             pnlFirstNameField.PerformLayout();
-            pnlMiddleNameBox.ResumeLayout(false);
-            pnlMiddleNameField.ResumeLayout(false);
-            pnlMiddleNameField.PerformLayout();
             pnlLastNameBox.ResumeLayout(false);
             pnlLastNameField.ResumeLayout(false);
             pnlLastNameField.PerformLayout();
@@ -665,50 +666,52 @@
         private Panel pnlBody;
         private Panel pnlPersonalCard;
         private Label lblPersonalTitle;
-        private Panel pnlContactCard;
-        private Label lblContactTitle;
+        private Panel pnlAcademicCard;
+        private Label lblAcademicTitle;
 
-        // Student ID
+        // StudentId
         private Label lblStudentId;
         private Panel pnlStudentIdBox;
         private Panel pnlStudentIdField;
         private MaskedTextBox mtxtStudentId;
 
-        // Birth date
+        // BirthDate
         private Label lblBirthDate;
         private Panel pnlBirthDateBox;
         private Panel pnlBirthDateField;
         private DateTimePicker dtpBirthDate;
 
-        // First name
+        // FirstName
         private Label lblFirstName;
         private Panel pnlFirstNameBox;
         private Panel pnlFirstNameField;
         private TextBox txtFirstName;
 
-        // Middle name
-        private Label lblMiddleName;
-        private Panel pnlMiddleNameBox;
-        private Panel pnlMiddleNameField;
-        private TextBox txtMiddleName;
-
-        // Last name
+        // LastName
         private Label lblLastName;
         private Panel pnlLastNameBox;
         private Panel pnlLastNameField;
         private TextBox txtLastName;
 
-        // Contact
-        private Label lblContact;
-        private Panel pnlContactBox;
-        private Panel pnlContactField;
-        private TextBox txtContact;
+        // Program
+        private Label lblProgram;
+        private Panel pnlProgramBox;
+        private Panel pnlProgramField;
+        private TextBox txtProgram;
 
-        // Address
-        private Label lblAddress;
-        private Panel pnlAddressBox;
-        private Panel pnlAddressField;
-        private TextBox txtAddress;
+        // YearLevel
+        private Label lblYearLevel;
+        private Panel pnlYearLevelBox;
+        private Panel pnlYearLevelField;
+        private ComboBox cboYearLevel;
+
+        // Email
+        private Label lblEmail;
+        private Panel pnlEmailBox;
+        private Panel pnlEmailField;
+        private TextBox txtEmail;
+
+        // Footer
         private Panel pnlFooterBorder;
         private Button btnClear;
         private Panel pnlFooter;

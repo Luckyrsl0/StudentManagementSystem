@@ -5,6 +5,9 @@ namespace StudentManagementSystem.Model
 {
     public abstract class User
     {
+        // Automatic mo-hold sa naka-login nga Admin o RegistrarStaff
+        public static User? CurrentLoggedInUser { get; set; }
+
         private int userId;
         private string username;
         private string passwordHash;
@@ -30,11 +33,15 @@ namespace StudentManagementSystem.Model
 
             try
             {
-                return BCrypt.Net.BCrypt.Verify(pw, this.passwordHash);
+                bool isValid = BCrypt.Net.BCrypt.Verify(pw, this.passwordHash);
+                if (isValid)
+                {
+                    CurrentLoggedInUser = this;
+                }
+                return isValid;
             }
             catch (SaltParseException)
             {
-                // Dili mo-crash kung plain text pa ang naa sa database
                 return false;
             }
         }

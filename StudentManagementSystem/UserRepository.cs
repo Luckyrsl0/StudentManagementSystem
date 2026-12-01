@@ -18,10 +18,12 @@ namespace StudentManagementSystem
             using (MySqlConnection conn = new MySqlConnection(connString))
             {
                 conn.Open();
-                string query = @"SELECT u.userId, u.username, u.passwordHash, u.role, a.adminCode 
-                                 FROM users u
-                                 LEFT JOIN Administrator a ON u.userId = a.userId
-                                 WHERE u.username = @username";
+                string query = @"SELECT u.userId, u.username, u.passwordHash, u.role,
+                        a.adminCode, r.employeeNo, r.office
+                 FROM users u
+                 LEFT JOIN Administrator a ON u.userId = a.userId
+                 LEFT JOIN RegistrarStaff r ON u.userId = r.userId
+                 WHERE u.username = @username";
 
                 using (MySqlCommand cmd = new MySqlCommand(query, conn))
                 {
@@ -40,6 +42,13 @@ namespace StudentManagementSystem
                             {
                                 string adminCode = reader.IsDBNull(4) ? "ADM-001" : reader.GetString(4);
                                 return new Administrator(id, uname, dbPassHash, adminCode);
+                            }
+
+                            if (userRole == "Registrar")
+                            {
+                                string employeeNo = reader.IsDBNull(5) ? "REG-001" : reader.GetString(5);
+                                string office = reader.IsDBNull(6) ? "Registrar Office" : reader.GetString(6);
+                                return new RegistrarStaff(id, uname, dbPassHash, employeeNo, office);
                             }
 
                             return new SystemUser(id, uname, dbPassHash, userRole);
