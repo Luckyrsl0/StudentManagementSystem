@@ -117,9 +117,8 @@ namespace StudentManagementSystem.Model
             if (string.IsNullOrWhiteSpace(studentId))
                 return false;
 
-            // TODO: I-delete sa database ang student nga naay studentId == this.studentId
-            // Mapakyas kung naay Enrollment records (ON DELETE RESTRICT)
-            return true;
+            var repo = new StudentRepository();
+            return repo.Delete(studentId);
         }
     }
 }

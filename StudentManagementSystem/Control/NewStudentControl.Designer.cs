@@ -567,7 +567,7 @@
             btnClear.FlatAppearance.MouseDownBackColor = Color.FromArgb(189, 232, 245);
             btnClear.FlatAppearance.MouseOverBackColor = Color.FromArgb(214, 230, 255);
             btnClear.FlatStyle = FlatStyle.Flat;
-            btnClear.Font = new Font("Century Gothic", 10.2F, FontStyle.Bold);
+            btnClear.Font = new Font("Century Gothic", 11.25F, FontStyle.Bold);
             btnClear.ForeColor = Color.White;
             btnClear.Location = new Point(529, 11);
             btnClear.Margin = new Padding(3, 2, 3, 2);
@@ -602,7 +602,7 @@
             btnSave.FlatAppearance.MouseDownBackColor = Color.FromArgb(189, 232, 245);
             btnSave.FlatAppearance.MouseOverBackColor = Color.FromArgb(214, 230, 255);
             btnSave.FlatStyle = FlatStyle.Flat;
-            btnSave.Font = new Font("Century Gothic", 10.2F, FontStyle.Bold);
+            btnSave.Font = new Font("Century Gothic", 11.25F, FontStyle.Bold);
             btnSave.ForeColor = Color.White;
             btnSave.Location = new Point(402, 11);
             btnSave.Margin = new Padding(3, 2, 3, 2);

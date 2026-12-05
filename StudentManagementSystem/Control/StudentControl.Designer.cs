@@ -117,7 +117,7 @@
             button1.FlatAppearance.MouseDownBackColor = Color.FromArgb(15, 40, 84);
             button1.FlatAppearance.MouseOverBackColor = Color.FromArgb(73, 136, 196);
             button1.FlatStyle = FlatStyle.Flat;
-            button1.Font = new Font("Century Gothic", 9F, FontStyle.Bold);
+            button1.Font = new Font("Century Gothic", 11.25F, FontStyle.Bold);
             button1.ForeColor = Color.White;
             button1.Location = new Point(435, 412);
             button1.Name = "button1";
@@ -129,20 +129,21 @@
             // button2
             // 
             button2.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
-            button2.BackColor = Color.FromArgb(244, 177, 131);
+            button2.BackColor = Color.IndianRed;
             button2.Cursor = Cursors.Hand;
             button2.FlatAppearance.BorderSize = 0;
             button2.FlatAppearance.MouseDownBackColor = Color.FromArgb(229, 150, 100);
             button2.FlatAppearance.MouseOverBackColor = Color.FromArgb(238, 160, 112);
             button2.FlatStyle = FlatStyle.Flat;
-            button2.Font = new Font("Century Gothic", 9F, FontStyle.Bold);
-            button2.ForeColor = Color.FromArgb(15, 40, 84);
+            button2.Font = new Font("Century Gothic", 11.25F, FontStyle.Bold);
+            button2.ForeColor = Color.White;
             button2.Location = new Point(567, 412);
             button2.Name = "button2";
             button2.Size = new Size(115, 32);
             button2.TabIndex = 4;
             button2.Text = "Delete";
             button2.UseVisualStyleBackColor = false;
+            button2.Click += DeleteSelectedStudent;
             // 
             // panel1
             // 

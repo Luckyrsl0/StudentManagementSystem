@@ -1,4 +1,5 @@
-﻿using System;
+﻿using MySqlConnector;
+using System;
 using System.Windows.Forms;
 
 namespace StudentManagementSystem.Control
@@ -32,5 +33,55 @@ namespace StudentManagementSystem.Control
                     "Database Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
+
+        public void DeleteSelectedStudent(object? sender, EventArgs e)
+        {
+            if (dataGridView1.CurrentRow == null)
+            {
+                MessageBox.Show("Please select a student to delete.",
+                    "No Selection", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            string? studentId = dataGridView1.CurrentRow.Cells["Student ID"].Value?.ToString();
+            if (string.IsNullOrWhiteSpace(studentId))
+                return;
+
+            DialogResult confirm = MessageBox.Show(
+                $"Are you sure you want to delete Student ID '{studentId}'?",
+                "Confirm Delete",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question);
+
+            if (confirm != DialogResult.Yes)
+                return;
+
+            try
+            {
+                var repo = new StudentRepository();
+                if (repo.Delete(studentId))
+                {
+                    MessageBox.Show("Student record deleted successfully.",
+                        "Deleted", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    LoadStudents();
+                }
+                else
+                {
+                    MessageBox.Show("Student record not found or could not be deleted.",
+                        "Delete Failed", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                }
+            }
+            catch (MySqlException ex) when (ex.Number == 1451)
+            {
+                MessageBox.Show("Cannot delete this student because they have existing enrollment records.",
+                    "Delete Restricted", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Database error: {ex.Message}",
+                    "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
     }
 }

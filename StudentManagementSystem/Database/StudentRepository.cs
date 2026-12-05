@@ -129,5 +129,23 @@ namespace StudentManagementSystem
 
             return table;
         }
+
+        public bool Delete(string studentId)
+        {
+            if (string.IsNullOrWhiteSpace(studentId))
+                return false;
+
+            using (MySqlConnection conn = new MySqlConnection(connString))
+            {
+                conn.Open();
+                const string query = "DELETE FROM students WHERE studentId = @studentId";
+
+                using (MySqlCommand cmd = new MySqlCommand(query, conn))
+                {
+                    cmd.Parameters.AddWithValue("@studentId", studentId.Trim());
+                    return cmd.ExecuteNonQuery() > 0;
+                }
+            }
+        }
     }
 }

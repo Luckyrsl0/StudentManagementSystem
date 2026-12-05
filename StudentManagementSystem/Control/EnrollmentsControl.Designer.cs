@@ -178,7 +178,7 @@
             button2.FlatAppearance.MouseDownBackColor = Color.FromArgb(189, 232, 245);
             button2.FlatAppearance.MouseOverBackColor = Color.FromArgb(214, 230, 255);
             button2.FlatStyle = FlatStyle.Flat;
-            button2.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            button2.Font = new Font("Century Gothic", 11.25F, FontStyle.Bold);
             button2.ForeColor = Color.White;
             button2.Location = new Point(558, 13);
             button2.Margin = new Padding(3, 2, 3, 2);
@@ -197,7 +197,7 @@
             button1.FlatAppearance.MouseDownBackColor = Color.FromArgb(42, 79, 122);
             button1.FlatAppearance.MouseOverBackColor = Color.FromArgb(28, 77, 141);
             button1.FlatStyle = FlatStyle.Flat;
-            button1.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            button1.Font = new Font("Century Gothic", 11.25F, FontStyle.Bold);
             button1.ForeColor = Color.White;
             button1.Location = new Point(420, 13);
             button1.Margin = new Padding(3, 2, 3, 2);
