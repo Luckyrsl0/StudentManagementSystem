@@ -39,6 +39,60 @@ namespace StudentManagementSystem.Control
             }
         }
 
+        private void createBtn_Click(object? sender, EventArgs e)
+        {
+            Administrator? admin = currentAdmin ?? User.CurrentLoggedInUser as Administrator;
+            if (admin == null)
+            {
+                MessageBox.Show("Only an authenticated administrator can create accounts.",
+                    "Access Denied", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            string username = txtUsername.Text.Trim();
+            string plainPassword = txtPassword.Text;
+            string roleInput = txtRole.Text.Trim();
+
+            if (string.IsNullOrWhiteSpace(username) ||
+                string.IsNullOrWhiteSpace(plainPassword) ||
+                string.IsNullOrWhiteSpace(roleInput))
+            {
+                MessageBox.Show("Please enter username, password, and role.",
+                    "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            string hashedPassword = BCrypt.Net.BCrypt.HashPassword(plainPassword);
+            User newUser;
+
+            if (roleInput.Equals("Admin", StringComparison.OrdinalIgnoreCase))
+            {
+                // Leaving adminCode empty lets UserRepository auto-generate ADM-00X
+                newUser = new Administrator(0, username, hashedPassword, string.Empty);
+            }
+            else if (roleInput.Equals("Registrar", StringComparison.OrdinalIgnoreCase))
+            {
+                // Leaving employeeNo empty lets UserRepository auto-generate REG-00X
+                newUser = new RegistrarStaff(0, username, hashedPassword, string.Empty, "Registrar Office");
+            }
+            else
+            {
+                newUser = new SystemUser(0, username, hashedPassword, roleInput);
+            }
+
+            if (admin.CreateAccount(newUser, out string errorMessage))
+            {
+                MessageBox.Show($"User '{username}' created successfully.",
+                    "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                ClearFields();
+            }
+            else
+            {
+                MessageBox.Show($"Failed to create user: {errorMessage}",
+                    "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
         private void clearBtn_Click(object? sender, EventArgs e)
         {
             ClearFields();

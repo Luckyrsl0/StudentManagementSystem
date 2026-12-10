@@ -79,5 +79,106 @@ namespace StudentManagementSystem
                 }
             }
         }
+
+        public bool CreateUser(User user, out string errorMessage)
+        {
+            errorMessage = string.Empty;
+
+            if (user == null ||
+                string.IsNullOrWhiteSpace(user.Username) ||
+                string.IsNullOrWhiteSpace(user.PasswordHash) ||
+                string.IsNullOrWhiteSpace(user.Role))
+            {
+                errorMessage = "Username, password, and role are required.";
+                return false;
+            }
+
+            // Hash only if the password isn't already a BCrypt hash
+            string passwordHash = IsBcryptHash(user.PasswordHash)
+                ? user.PasswordHash
+                : BCrypt.Net.BCrypt.HashPassword(user.PasswordHash);
+
+            using (MySqlConnection conn = new MySqlConnection(connString))
+            {
+                conn.Open();
+                using (MySqlTransaction transaction = conn.BeginTransaction())
+                {
+                    try
+                    {
+                        string insertUserQuery = @"INSERT INTO users (username, passwordHash, role)
+                                           VALUES (@username, @passwordHash, @role)";
+
+                        int newUserId;
+                        using (MySqlCommand userCmd = new MySqlCommand(insertUserQuery, conn, transaction))
+                        {
+                            userCmd.Parameters.AddWithValue("@username", user.Username.Trim());
+                            userCmd.Parameters.AddWithValue("@passwordHash", passwordHash);
+                            userCmd.Parameters.AddWithValue("@role", user.Role.Trim());
+                            userCmd.ExecuteNonQuery();
+
+                            newUserId = Convert.ToInt32(userCmd.LastInsertedId);
+                        }
+
+                        if (user is Administrator admin)
+                        {
+                            string adminCode = string.IsNullOrWhiteSpace(admin.AdminCode)
+                                ? $"ADM-{newUserId:D3}"
+                                : admin.AdminCode.Trim();
+
+                            string insertAdminQuery = @"INSERT INTO Administrator (userId, adminCode)
+                                                VALUES (@userId, @adminCode)";
+
+                            using (MySqlCommand adminCmd = new MySqlCommand(insertAdminQuery, conn, transaction))
+                            {
+                                adminCmd.Parameters.AddWithValue("@userId", newUserId);
+                                adminCmd.Parameters.AddWithValue("@adminCode", adminCode);
+                                adminCmd.ExecuteNonQuery();
+                            }
+                        }
+                        else if (user is RegistrarStaff staff)
+                        {
+                            string employeeNo = string.IsNullOrWhiteSpace(staff.EmployeeNo)
+                                ? $"REG-{newUserId:D3}"
+                                : staff.EmployeeNo.Trim();
+                            string office = string.IsNullOrWhiteSpace(staff.Office)
+                                ? "Registrar Office"
+                                : staff.Office.Trim();
+
+                            string insertStaffQuery = @"INSERT INTO RegistrarStaff (userId, employeeNo, office)
+                                                VALUES (@userId, @employeeNo, @office)";
+
+                            using (MySqlCommand staffCmd = new MySqlCommand(insertStaffQuery, conn, transaction))
+                            {
+                                staffCmd.Parameters.AddWithValue("@userId", newUserId);
+                                staffCmd.Parameters.AddWithValue("@employeeNo", employeeNo);
+                                staffCmd.Parameters.AddWithValue("@office", office);
+                                staffCmd.ExecuteNonQuery();
+                            }
+                        }
+
+                        transaction.Commit();
+                        return true;
+                    }
+                    catch (MySqlException ex) when (ex.Number == 1062)
+                    {
+                        transaction.Rollback();
+                        errorMessage = "Username, admin code, or employee number already exists.";
+                        return false;
+                    }
+                    catch (Exception ex)
+                    {
+                        transaction.Rollback();
+                        errorMessage = ex.Message;
+                        return false;
+                    }
+                }
+            }
+        }
+
+        private static bool IsBcryptHash(string value)
+        {
+            return value.Length == 60 &&
+                   (value.StartsWith("$2a$") || value.StartsWith("$2b$") || value.StartsWith("$2y$"));
+        }
     }
 }

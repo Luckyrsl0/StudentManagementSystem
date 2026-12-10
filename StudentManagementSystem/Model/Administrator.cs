@@ -20,11 +20,24 @@ namespace StudentManagementSystem.Model
 
         public bool CreateAccount(User u)
         {
-            if (u == null || string.IsNullOrWhiteSpace(u.Username) || string.IsNullOrWhiteSpace(u.PasswordHash))
-                return false;
+            return CreateAccount(u, out _);
+        }
 
-            // TODO: I-insert sa database gamit ang u.Username, u.PasswordHash, ug u.Role
-            return true;
+        public bool CreateAccount(User u, out string errorMessage)
+        {
+            errorMessage = string.Empty;
+
+            if (u == null ||
+                string.IsNullOrWhiteSpace(u.Username) ||
+                string.IsNullOrWhiteSpace(u.PasswordHash) ||
+                string.IsNullOrWhiteSpace(u.Role))
+            {
+                errorMessage = "Please fill in all required fields.";
+                return false;
+            }
+
+            var repository = new UserRepository();
+            return repository.CreateUser(u, out errorMessage);
         }
 
         public bool DeleteAccount(int id)
