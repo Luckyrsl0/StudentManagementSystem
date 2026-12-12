@@ -29,6 +29,7 @@
         private void InitializeComponent()
         {
             loginPanel = new Panel();
+            logoPicture = new PictureBox();
             eyeIcon = new PictureBox();
             panel6 = new Panel();
             clearBtn = new Button();
@@ -47,13 +48,12 @@
             panel7 = new Panel();
             userManageLabel = new Label();
             peronPicture = new PictureBox();
-            logoPicture = new PictureBox();
             loginPanel.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)logoPicture).BeginInit();
             ((System.ComponentModel.ISupportInitialize)eyeIcon).BeginInit();
             tablePanel.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)userData).BeginInit();
             ((System.ComponentModel.ISupportInitialize)peronPicture).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)logoPicture).BeginInit();
             SuspendLayout();
             // 
             // loginPanel
@@ -76,6 +76,16 @@
             loginPanel.Name = "loginPanel";
             loginPanel.Size = new Size(307, 397);
             loginPanel.TabIndex = 0;
+            // 
+            // logoPicture
+            // 
+            logoPicture.Image = Properties.Resources.logo;
+            logoPicture.Location = new Point(13, 10);
+            logoPicture.Name = "logoPicture";
+            logoPicture.Size = new Size(279, 83);
+            logoPicture.SizeMode = PictureBoxSizeMode.Zoom;
+            logoPicture.TabIndex = 9;
+            logoPicture.TabStop = false;
             // 
             // eyeIcon
             // 
@@ -133,6 +143,7 @@
             createBtn.TabIndex = 5;
             createBtn.Text = "Create";
             createBtn.UseVisualStyleBackColor = false;
+            createBtn.Click += createBtn_Click;
             // 
             // panel5
             // 
@@ -298,16 +309,6 @@
             peronPicture.TabIndex = 4;
             peronPicture.TabStop = false;
             // 
-            // logoPicture
-            // 
-            logoPicture.Image = Properties.Resources.logo;
-            logoPicture.Location = new Point(13, 10);
-            logoPicture.Name = "logoPicture";
-            logoPicture.Size = new Size(279, 83);
-            logoPicture.SizeMode = PictureBoxSizeMode.Zoom;
-            logoPicture.TabIndex = 9;
-            logoPicture.TabStop = false;
-            // 
             // AdministratorControl
             // 
             AutoScaleDimensions = new SizeF(7F, 17F);
@@ -324,12 +325,12 @@
             Size = new Size(704, 460);
             loginPanel.ResumeLayout(false);
             loginPanel.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)logoPicture).EndInit();
             ((System.ComponentModel.ISupportInitialize)eyeIcon).EndInit();
             tablePanel.ResumeLayout(false);
             tablePanel.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)userData).EndInit();
             ((System.ComponentModel.ISupportInitialize)peronPicture).EndInit();
-            ((System.ComponentModel.ISupportInitialize)logoPicture).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }

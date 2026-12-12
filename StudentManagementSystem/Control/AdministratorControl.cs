@@ -12,9 +12,11 @@ namespace StudentManagementSystem.Control
     {
         private readonly Administrator? currentAdmin;
         private bool isPasswordVisible = false;
+        private readonly UserRepository userRepository = new UserRepository();
         public AdministratorControl()
         {
             InitializeComponent();
+            this.Load += AdministratorControl_Load;
         }
 
         // Constructor nga tawagon gikan sa MainForm
@@ -85,11 +87,37 @@ namespace StudentManagementSystem.Control
                 MessageBox.Show($"User '{username}' created successfully.",
                     "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 ClearFields();
+                LoadUsersGrid(); // Refresh the DataGridView
             }
             else
             {
                 MessageBox.Show($"Failed to create user: {errorMessage}",
                     "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void AdministratorControl_Load(object? sender, EventArgs e)
+        {
+            if (!DesignMode)
+            {
+                LoadUsersGrid();
+            }
+        }
+
+        private void LoadUsersGrid()
+        {
+            try
+            {
+                userData.DataSource = userRepository.GetAllUsers();
+                userData.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+                userData.ReadOnly = true;
+                userData.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+                userData.AllowUserToAddRows = false;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Failed to load users: {ex.Message}",
+                    "Database Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 

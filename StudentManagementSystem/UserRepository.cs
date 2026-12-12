@@ -1,6 +1,7 @@
-﻿using System.Configuration;
+﻿using System.Data;
 using MySqlConnector;
 using StudentManagementSystem.Model;
+using System.Configuration;
 
 namespace StudentManagementSystem
 {
@@ -173,6 +174,34 @@ namespace StudentManagementSystem
                     }
                 }
             }
+        }
+
+        public DataTable GetAllUsers()
+        {
+            DataTable dt = new DataTable();
+
+            using (MySqlConnection conn = new MySqlConnection(connString))
+            {
+                conn.Open();
+                string query = @"SELECT 
+                            u.userId AS 'User ID',
+                            u.username AS 'Username',
+                            u.role AS 'Role',
+                            COALESCE(a.adminCode, r.employeeNo, 'N/A') AS 'Code / Employee No',
+                            COALESCE(r.office, 'N/A') AS 'Office'
+                         FROM users u
+                         LEFT JOIN Administrator a ON u.userId = a.userId
+                         LEFT JOIN RegistrarStaff r ON u.userId = r.userId
+                         ORDER BY u.userId ASC";
+
+                using (MySqlCommand cmd = new MySqlCommand(query, conn))
+                using (MySqlDataAdapter adapter = new MySqlDataAdapter(cmd))
+                {
+                    adapter.Fill(dt);
+                }
+            }
+
+            return dt;
         }
 
         private static bool IsBcryptHash(string value)
