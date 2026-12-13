@@ -262,6 +262,7 @@
             deleteBtn.TabIndex = 7;
             deleteBtn.Text = "Delete";
             deleteBtn.UseVisualStyleBackColor = false;
+            deleteBtn.Click += deleteBtn_Click;
             // 
             // userData
             // 

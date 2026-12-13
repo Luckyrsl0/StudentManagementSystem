@@ -96,6 +96,67 @@ namespace StudentManagementSystem.Control
             }
         }
 
+        private void deleteBtn_Click(object? sender, EventArgs e)
+        {
+            Administrator? admin = currentAdmin ?? User.CurrentLoggedInUser as Administrator;
+            if (admin == null)
+            {
+                MessageBox.Show("Only an authenticated administrator can delete accounts.",
+                    "Access Denied", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            if (userData.SelectedRows.Count == 0 && userData.CurrentRow == null)
+            {
+                MessageBox.Show("Please select a user from the table to delete.",
+                    "No Selection", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            DataGridViewRow selectedRow = userData.SelectedRows.Count > 0
+                ? userData.SelectedRows[0]
+                : userData.CurrentRow!;
+
+            if (selectedRow.Cells["User ID"].Value == null ||
+                !int.TryParse(selectedRow.Cells["User ID"].Value.ToString(), out int targetUserId))
+            {
+                MessageBox.Show("Unable to read the selected user's ID.",
+                    "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            string targetUsername = selectedRow.Cells["Username"].Value?.ToString() ?? "this user";
+
+            if (targetUserId == admin.UserId)
+            {
+                MessageBox.Show("You cannot delete your own logged-in account.",
+                    "Action Not Allowed", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            DialogResult confirm = MessageBox.Show(
+                $"Are you sure you want to delete user '{targetUsername}' (ID: {targetUserId})?",
+                "Confirm Delete",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Warning);
+
+            if (confirm != DialogResult.Yes)
+                return;
+
+            if (admin.DeleteAccount(targetUserId, out string errorMessage))
+            {
+                MessageBox.Show($"User '{targetUsername}' deleted successfully.",
+                    "Deleted", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                ClearFields();
+                LoadUsersGrid();
+            }
+            else
+            {
+                MessageBox.Show($"Failed to delete user: {errorMessage}",
+                    "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
         private void AdministratorControl_Load(object? sender, EventArgs e)
         {
             if (!DesignMode)

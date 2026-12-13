@@ -42,12 +42,27 @@ namespace StudentManagementSystem.Model
 
         public bool DeleteAccount(int id)
         {
-            // Dili tugotan kung invalid ID o kung iyang kaugalingong account ang i-delete
-            if (id <= 0 || id == this.UserId)
-                return false;
+            return DeleteAccount(id, out _);
+        }
 
-            // TODO: I-delete sa database ang user nga naay userId == id
-            return true;
+        public bool DeleteAccount(int id, out string errorMessage)
+        {
+            errorMessage = string.Empty;
+
+            if (id <= 0)
+            {
+                errorMessage = "Invalid user ID.";
+                return false;
+            }
+            
+            if (id == this.UserId)
+            {
+                errorMessage = "You cannot delete your own account.";
+                return false;
+            }
+
+            var repository = new UserRepository();
+            return repository.DeleteUser(id, out errorMessage);
         }
 
         public override string GetPermissions()

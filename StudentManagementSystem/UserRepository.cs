@@ -204,6 +204,45 @@ namespace StudentManagementSystem
             return dt;
         }
 
+        public bool DeleteUser(int userId, out string errorMessage)
+        {
+            errorMessage = string.Empty;
+
+            if (userId <= 0)
+            {
+                errorMessage = "Invalid user ID.";
+                return false;
+            }
+
+            using (MySqlConnection conn = new MySqlConnection(connString))
+            {
+                conn.Open();
+                string query = "DELETE FROM users WHERE userId = @userId";
+
+                try
+                {
+                    using (MySqlCommand cmd = new MySqlCommand(query, conn))
+                    {
+                        cmd.Parameters.AddWithValue("@userId", userId);
+                        int rowsAffected = cmd.ExecuteNonQuery();
+
+                        if (rowsAffected == 0)
+                        {
+                            errorMessage = "User account not found.";
+                            return false;
+                        }
+
+                        return true;
+                    }
+                }
+                catch (Exception ex)
+                {
+                    errorMessage = ex.Message;
+                    return false;
+                }
+            }
+        }
+
         private static bool IsBcryptHash(string value)
         {
             return value.Length == 60 &&
