@@ -2,11 +2,13 @@
 using System.Windows.Forms;
 using MySqlConnector;
 using StudentManagementSystem.Model;
+using System.ComponentModel;
 
 namespace StudentManagementSystem.Control
 {
     public partial class NewStudentControl : UserControl
     {
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public User? CurrentUser { get; set; }
 
         // Optional event so your MainForm can refresh StudentControl after a save

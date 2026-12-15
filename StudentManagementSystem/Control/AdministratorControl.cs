@@ -25,7 +25,7 @@ namespace StudentManagementSystem.Control
             this.currentAdmin = admin;
         }
 
-        private void eyeIcon_Click(object sender, EventArgs e)
+        private void eyeIcon_Click(object? sender, EventArgs e)
         {
             isPasswordVisible = !isPasswordVisible;
 
@@ -117,8 +117,7 @@ namespace StudentManagementSystem.Control
                 ? userData.SelectedRows[0]
                 : userData.CurrentRow!;
 
-            if (selectedRow.Cells["User ID"].Value == null ||
-                !int.TryParse(selectedRow.Cells["User ID"].Value.ToString(), out int targetUserId))
+            if (!int.TryParse(selectedRow.Cells["User ID"].Value?.ToString(), out int targetUserId))
             {
                 MessageBox.Show("Unable to read the selected user's ID.",
                     "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);

@@ -1,31 +1,14 @@
+CREATE DATABASE IF NOT EXISTS studentmanagementsystem;
 USE studentmanagementsystem;
 
--- =====================================================
--- USER HIERARCHY (abstract User -> Administrator / RegistrarStaff)
--- Each subclass shares its primary key with users.userId
--- =====================================================
-
-DELIMITER $$
-
-CREATE TRIGGER trg_students_before_insert
-BEFORE INSERT ON students
-FOR EACH ROW
-BEGIN
-    IF NEW.registeredBy IS NULL AND @current_user_id IS NOT NULL THEN
-        SET NEW.registeredBy = @current_user_id;
-    END IF;
-END$$
-
-DELIMITER ;
-
-CREATE TABLE users (
+CREATE TABLE IF NOT EXISTS users (
     userId INT AUTO_INCREMENT NOT NULL PRIMARY KEY,
     username VARCHAR(50) NOT NULL UNIQUE,
     passwordHash VARCHAR(255) NOT NULL,
     role VARCHAR(50) NOT NULL
 );
 
-CREATE TABLE Administrator (
+CREATE TABLE IF NOT EXISTS Administrator (
     userId INT PRIMARY KEY,
     adminCode VARCHAR(50) NOT NULL UNIQUE,
     CONSTRAINT fk_administrator_user
@@ -34,7 +17,7 @@ CREATE TABLE Administrator (
         ON UPDATE CASCADE
 );
 
-CREATE TABLE RegistrarStaff (
+CREATE TABLE IF NOT EXISTS RegistrarStaff (
     userId INT PRIMARY KEY,
     employeeNo VARCHAR(50) NOT NULL UNIQUE,
     office VARCHAR(100) NOT NULL,
@@ -44,7 +27,7 @@ CREATE TABLE RegistrarStaff (
         ON UPDATE CASCADE
 );
 
-CREATE TABLE Students (
+CREATE TABLE IF NOT EXISTS Students (
     studentId VARCHAR(20) NOT NULL PRIMARY KEY,
     firstName VARCHAR(100) NOT NULL,
     lastName VARCHAR(100) NOT NULL,
@@ -59,3 +42,18 @@ CREATE TABLE Students (
         ON DELETE SET NULL
         ON UPDATE CASCADE
 );
+
+DROP TRIGGER IF EXISTS trg_students_before_insert;
+
+DELIMITER $$
+
+CREATE TRIGGER trg_students_before_insert
+BEFORE INSERT ON Students
+FOR EACH ROW
+BEGIN
+    IF NEW.registeredBy IS NULL AND @current_user_id IS NOT NULL THEN
+        SET NEW.registeredBy = @current_user_id;
+    END IF;
+END$$
+
+DELIMITER ;

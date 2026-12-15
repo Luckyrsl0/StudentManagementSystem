@@ -11,7 +11,9 @@ namespace StudentManagementSystem
 
         public UserRepository()
         {
-            connString = ConfigurationManager.ConnectionStrings["DefaultConnection"].ConnectionString;
+            connString = ConfigurationManager.ConnectionStrings["DefaultConnection"]?.ConnectionString
+                ?? throw new InvalidOperationException(
+                    "Connection string 'DefaultConnection' was not found. Check App.config and Secrets.config.");
         }
 
         public User? GetUserByUsername(string username)
