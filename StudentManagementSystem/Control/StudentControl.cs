@@ -1,4 +1,5 @@
 ﻿using MySqlConnector;
+using StudentManagementSystem.Model;
 using System;
 using System.Windows.Forms;
 
@@ -31,6 +32,70 @@ namespace StudentManagementSystem.Control
             {
                 MessageBox.Show($"Unable to load student records: {ex.Message}",
                     "Database Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        public void EditSelectedStudent(object? sender, EventArgs e)
+        {
+            if (dataGridView1.CurrentRow == null)
+            {
+                MessageBox.Show("Please select a student to edit.",
+                    "No Selection", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            DataGridViewRow row = dataGridView1.CurrentRow;
+            string? studentId = row.Cells["Student ID"].Value?.ToString();
+            if (string.IsNullOrWhiteSpace(studentId))
+                return;
+
+            string firstName = row.Cells["First Name"].Value?.ToString() ?? string.Empty;
+            string lastName = row.Cells["Last Name"].Value?.ToString() ?? string.Empty;
+            string program = row.Cells["Program"].Value?.ToString() ?? string.Empty;
+            string email = row.Cells["Email"].Value?.ToString() ?? string.Empty;
+
+            DateTime birthDate = row.Cells["Birth Date"].Value is DateTime dt
+                ? dt
+                : DateTime.TryParse(row.Cells["Birth Date"].Value?.ToString(), out DateTime parsedDate)
+                    ? parsedDate
+                    : DateTime.Today.AddYears(-18);
+
+            int yearLevel = row.Cells["Year Level"].Value is int yl
+                ? yl
+                : int.TryParse(row.Cells["Year Level"].Value?.ToString(), out int parsedYear)
+                    ? parsedYear
+                    : 1;
+            yearLevel = Math.Max(1, Math.Min(6, yearLevel));
+
+            var student = new Student(studentId, firstName, lastName, birthDate, program, yearLevel, email);
+
+            if (!EditStudentControl.ShowEditDialog(student, FindForm()))
+                return;
+
+            try
+            {
+                var repo = new StudentRepository();
+                if (repo.Update(student))
+                {
+                    MessageBox.Show("Student record updated successfully.",
+                        "Updated", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    LoadStudents();
+                }
+                else
+                {
+                    MessageBox.Show("Student record not found or could not be updated.",
+                        "Update Failed", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                }
+            }
+            catch (MySqlException ex) when (ex.Number == 1062)
+            {
+                MessageBox.Show("That email address is already used by another student.",
+                    "Duplicate Email", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Database error: {ex.Message}",
+                    "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -82,6 +147,5 @@ namespace StudentManagementSystem.Control
                     "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
-
     }
 }

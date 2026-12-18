@@ -125,6 +125,7 @@
             button1.TabIndex = 3;
             button1.Text = "Edit";
             button1.UseVisualStyleBackColor = false;
+            button1.Click += EditSelectedStudent;
             // 
             // button2
             // 
