@@ -58,6 +58,50 @@ CREATE TABLE IF NOT EXISTS Courses (
         ON UPDATE CASCADE
 );
 
+CREATE TABLE IF NOT EXISTS Enrollments (
+    enrollmentId INT AUTO_INCREMENT NOT NULL PRIMARY KEY,
+    studentId VARCHAR(20) NOT NULL,
+    courseId INT NOT NULL,
+    schoolYear VARCHAR(20) NOT NULL,
+    semester VARCHAR(20) NOT NULL,
+    status VARCHAR(20) NOT NULL DEFAULT 'Enrolled',
+    enrollmentDate DATE NOT NULL,
+    enrolledBy INT NULL,
+    CONSTRAINT uq_enrollment_student_course_term
+        UNIQUE (studentId, courseId, schoolYear, semester),
+    CONSTRAINT chk_enrollment_semester
+        CHECK (semester IN ('1st Semester', '2nd Semester', 'Summer')),
+    CONSTRAINT chk_enrollment_status
+        CHECK (status IN ('Enrolled', 'Completed', 'Dropped')),
+    CONSTRAINT fk_enrollment_student
+        FOREIGN KEY (studentId) REFERENCES Students(studentId)
+        ON DELETE CASCADE
+        ON UPDATE CASCADE,
+    CONSTRAINT fk_enrollment_course
+        FOREIGN KEY (courseId) REFERENCES Courses(courseId)
+        ON DELETE RESTRICT
+        ON UPDATE CASCADE,
+    CONSTRAINT fk_enrollment_enrolledby
+        FOREIGN KEY (enrolledBy) REFERENCES users(userId)
+        ON DELETE SET NULL
+        ON UPDATE CASCADE
+);
+
+DROP TRIGGER IF EXISTS trg_enrollments_before_insert;
+
+DELIMITER $$
+
+CREATE TRIGGER trg_enrollments_before_insert
+BEFORE INSERT ON Enrollments
+FOR EACH ROW
+BEGIN
+    IF NEW.enrolledBy IS NULL AND @current_user_id IS NOT NULL THEN
+        SET NEW.enrolledBy = @current_user_id;
+    END IF;
+END$$
+
+DELIMITER ;
+
 DROP TRIGGER IF EXISTS trg_courses_before_insert;
 
 DELIMITER $$
