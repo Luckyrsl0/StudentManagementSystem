@@ -43,6 +43,36 @@ CREATE TABLE IF NOT EXISTS Students (
         ON UPDATE CASCADE
 );
 
+CREATE TABLE IF NOT EXISTS Courses (
+    courseId INT AUTO_INCREMENT NOT NULL PRIMARY KEY,
+    courseCode VARCHAR(20) NOT NULL UNIQUE,
+    courseName VARCHAR(150) NOT NULL,
+    description VARCHAR(255) NULL,
+    units INT NOT NULL DEFAULT 3,
+    department VARCHAR(100) NULL,
+    createdBy INT NULL,
+    CONSTRAINT chk_course_units CHECK (units BETWEEN 1 AND 12),
+    CONSTRAINT fk_course_createdby
+        FOREIGN KEY (createdBy) REFERENCES users(userId)
+        ON DELETE SET NULL
+        ON UPDATE CASCADE
+);
+
+DROP TRIGGER IF EXISTS trg_courses_before_insert;
+
+DELIMITER $$
+
+CREATE TRIGGER trg_courses_before_insert
+BEFORE INSERT ON Courses
+FOR EACH ROW
+BEGIN
+    IF NEW.createdBy IS NULL AND @current_user_id IS NOT NULL THEN
+        SET NEW.createdBy = @current_user_id;
+    END IF;
+END$$
+
+DELIMITER ;
+
 DROP TRIGGER IF EXISTS trg_students_before_insert;
 
 DELIMITER $$

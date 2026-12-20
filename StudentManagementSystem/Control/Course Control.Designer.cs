@@ -28,64 +28,69 @@
         /// </summary>
         private void InitializeComponent()
         {
+            components = new System.ComponentModel.Container();
             DataGridViewCellStyle dataGridViewCellStyle10 = new DataGridViewCellStyle();
             DataGridViewCellStyle dataGridViewCellStyle11 = new DataGridViewCellStyle();
             DataGridViewCellStyle dataGridViewCellStyle12 = new DataGridViewCellStyle();
-            label1 = new Label();
-            pictureBox1 = new PictureBox();
-            panel1 = new Panel();
-            dataGridView1 = new DataGridView();
-            button1 = new Button();
-            button2 = new Button();
-            button3 = new Button();
-            ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
+            lblCourseListTitle = new Label();
+            picCourseIcon = new PictureBox();
+            pnlHeaderDivider = new Panel();
+            dgvCourses = new DataGridView();
+            cmsCourses = new ContextMenuStrip(components);
+            tsmiDeleteCourse = new ToolStripMenuItem();
+            btnAddCourse = new Button();
+            btnEditCourse = new Button();
+            btnDeleteCourse = new Button();
+            btnSaveCourses = new Button();
+            ((System.ComponentModel.ISupportInitialize)picCourseIcon).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)dgvCourses).BeginInit();
+            cmsCourses.SuspendLayout();
             SuspendLayout();
             // 
-            // label1
+            // lblCourseListTitle
             // 
-            label1.Font = new Font("Century Gothic", 21.75F, FontStyle.Bold);
-            label1.ForeColor = Color.FromArgb(15, 40, 84);
-            label1.Location = new Point(70, 11);
-            label1.Name = "label1";
-            label1.Size = new Size(253, 36);
-            label1.TabIndex = 1;
-            label1.Text = "Course List";
+            lblCourseListTitle.Font = new Font("Century Gothic", 21.75F, FontStyle.Bold);
+            lblCourseListTitle.ForeColor = Color.FromArgb(15, 40, 84);
+            lblCourseListTitle.Location = new Point(70, 11);
+            lblCourseListTitle.Name = "lblCourseListTitle";
+            lblCourseListTitle.Size = new Size(253, 36);
+            lblCourseListTitle.TabIndex = 1;
+            lblCourseListTitle.Text = "Course List";
             // 
-            // pictureBox1
+            // picCourseIcon
             // 
-            pictureBox1.Image = Properties.Resources.mail;
-            pictureBox1.Location = new Point(21, 10);
-            pictureBox1.Name = "pictureBox1";
-            pictureBox1.Size = new Size(43, 37);
-            pictureBox1.SizeMode = PictureBoxSizeMode.Zoom;
-            pictureBox1.TabIndex = 2;
-            pictureBox1.TabStop = false;
+            picCourseIcon.Image = Properties.Resources.mail;
+            picCourseIcon.Location = new Point(21, 10);
+            picCourseIcon.Name = "picCourseIcon";
+            picCourseIcon.Size = new Size(43, 37);
+            picCourseIcon.SizeMode = PictureBoxSizeMode.Zoom;
+            picCourseIcon.TabIndex = 2;
+            picCourseIcon.TabStop = false;
             // 
-            // panel1
+            // pnlHeaderDivider
             // 
-            panel1.BackColor = Color.FromArgb(212, 212, 212);
-            panel1.Location = new Point(21, 55);
-            panel1.Name = "panel1";
-            panel1.Size = new Size(676, 1);
-            panel1.TabIndex = 6;
+            pnlHeaderDivider.BackColor = Color.FromArgb(212, 212, 212);
+            pnlHeaderDivider.Location = new Point(21, 55);
+            pnlHeaderDivider.Name = "pnlHeaderDivider";
+            pnlHeaderDivider.Size = new Size(676, 1);
+            pnlHeaderDivider.TabIndex = 6;
             // 
-            // dataGridView1
+            // dgvCourses
             // 
-            dataGridView1.AllowUserToAddRows = false;
-            dataGridView1.AllowUserToDeleteRows = false;
-            dataGridView1.AllowUserToResizeRows = false;
+            dgvCourses.AllowUserToAddRows = false;
+            dgvCourses.AllowUserToDeleteRows = false;
+            dgvCourses.AllowUserToResizeRows = false;
             dataGridViewCellStyle10.BackColor = Color.FromArgb(214, 230, 255);
             dataGridViewCellStyle10.ForeColor = Color.FromArgb(15, 40, 84);
             dataGridViewCellStyle10.SelectionBackColor = Color.FromArgb(73, 136, 196);
             dataGridViewCellStyle10.SelectionForeColor = Color.White;
-            dataGridView1.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle10;
-            dataGridView1.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-            dataGridView1.BackgroundColor = Color.White;
-            dataGridView1.BorderStyle = BorderStyle.None;
-            dataGridView1.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
-            dataGridView1.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
+            dgvCourses.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle10;
+            dgvCourses.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            dgvCourses.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvCourses.BackgroundColor = Color.White;
+            dgvCourses.BorderStyle = BorderStyle.None;
+            dgvCourses.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
+            dgvCourses.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
             dataGridViewCellStyle11.Alignment = DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle11.BackColor = Color.FromArgb(15, 40, 84);
             dataGridViewCellStyle11.Font = new Font("Century Gothic", 9.75F, FontStyle.Bold);
@@ -93,9 +98,10 @@
             dataGridViewCellStyle11.SelectionBackColor = Color.FromArgb(15, 40, 84);
             dataGridViewCellStyle11.SelectionForeColor = Color.White;
             dataGridViewCellStyle11.WrapMode = DataGridViewTriState.True;
-            dataGridView1.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle11;
-            dataGridView1.ColumnHeadersHeight = 34;
-            dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+            dgvCourses.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle11;
+            dgvCourses.ColumnHeadersHeight = 34;
+            dgvCourses.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+            dgvCourses.ContextMenuStrip = cmsCourses;
             dataGridViewCellStyle12.Alignment = DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle12.BackColor = Color.White;
             dataGridViewCellStyle12.Font = new Font("Century Gothic", 9F);
@@ -104,100 +110,143 @@
             dataGridViewCellStyle12.SelectionBackColor = Color.FromArgb(73, 136, 196);
             dataGridViewCellStyle12.SelectionForeColor = Color.White;
             dataGridViewCellStyle12.WrapMode = DataGridViewTriState.False;
-            dataGridView1.DefaultCellStyle = dataGridViewCellStyle12;
-            dataGridView1.EnableHeadersVisualStyles = false;
-            dataGridView1.GridColor = Color.FromArgb(189, 232, 245);
-            dataGridView1.Location = new Point(20, 62);
-            dataGridView1.MultiSelect = false;
-            dataGridView1.Name = "dataGridView1";
-            dataGridView1.ReadOnly = true;
-            dataGridView1.RowHeadersVisible = false;
-            dataGridView1.RowTemplate.Height = 30;
-            dataGridView1.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dataGridView1.Size = new Size(677, 331);
-            dataGridView1.TabIndex = 7;
+            dgvCourses.DefaultCellStyle = dataGridViewCellStyle12;
+            dgvCourses.EnableHeadersVisualStyles = false;
+            dgvCourses.GridColor = Color.FromArgb(189, 232, 245);
+            dgvCourses.Location = new Point(20, 62);
+            dgvCourses.MultiSelect = false;
+            dgvCourses.Name = "dgvCourses";
+            dgvCourses.ReadOnly = true;
+            dgvCourses.RowHeadersVisible = false;
+            dgvCourses.RowTemplate.Height = 30;
+            dgvCourses.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dgvCourses.Size = new Size(677, 331);
+            dgvCourses.TabIndex = 7;
+            dgvCourses.DataError += dgvCourses_DataError;
+            dgvCourses.MouseDown += dgvCourses_MouseDown;
             // 
-            // button1
+            // cmsCourses
             // 
-            button1.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            button1.BackColor = Color.FromArgb(15, 40, 84);
-            button1.Cursor = Cursors.Hand;
-            button1.FlatAppearance.BorderSize = 0;
-            button1.FlatAppearance.MouseDownBackColor = Color.FromArgb(28, 77, 141);
-            button1.FlatAppearance.MouseOverBackColor = Color.FromArgb(28, 77, 141);
-            button1.FlatStyle = FlatStyle.Flat;
-            button1.Font = new Font("Century Gothic", 11.25F, FontStyle.Bold);
-            button1.ForeColor = Color.White;
-            button1.Location = new Point(295, 399);
-            button1.Name = "button1";
-            button1.Size = new Size(130, 45);
-            button1.TabIndex = 8;
-            button1.Text = "+  Add Course";
-            button1.UseVisualStyleBackColor = false;
+            cmsCourses.Items.AddRange(new ToolStripItem[] { tsmiDeleteCourse });
+            cmsCourses.Name = "cmsCourses";
+            cmsCourses.Size = new Size(153, 26);
             // 
-            // button2
+            // tsmiDeleteCourse
             // 
-            button2.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
-            button2.BackColor = Color.FromArgb(28, 77, 141);
-            button2.Cursor = Cursors.Hand;
-            button2.FlatAppearance.BorderSize = 0;
-            button2.FlatAppearance.MouseDownBackColor = Color.FromArgb(15, 40, 84);
-            button2.FlatAppearance.MouseOverBackColor = Color.FromArgb(73, 136, 196);
-            button2.FlatStyle = FlatStyle.Flat;
-            button2.Font = new Font("Century Gothic", 11.25F, FontStyle.Bold);
-            button2.ForeColor = Color.White;
-            button2.Location = new Point(431, 399);
-            button2.Name = "button2";
-            button2.Size = new Size(130, 45);
-            button2.TabIndex = 9;
-            button2.Text = "Edit";
-            button2.UseVisualStyleBackColor = false;
+            tsmiDeleteCourse.Name = "tsmiDeleteCourse";
+            tsmiDeleteCourse.Size = new Size(152, 22);
+            tsmiDeleteCourse.Text = "Delete Course";
+            tsmiDeleteCourse.Click += tsmiDeleteCourse_Click;
             // 
-            // button3
+            // btnAddCourse
             // 
-            button3.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
-            button3.BackColor = Color.FromArgb(123, 175, 212);
-            button3.Cursor = Cursors.Hand;
-            button3.FlatAppearance.BorderSize = 0;
-            button3.FlatAppearance.MouseDownBackColor = Color.FromArgb(15, 40, 84);
-            button3.FlatAppearance.MouseOverBackColor = Color.FromArgb(73, 136, 196);
-            button3.FlatStyle = FlatStyle.Flat;
-            button3.Font = new Font("Century Gothic", 11.25F, FontStyle.Bold);
-            button3.ForeColor = Color.White;
-            button3.Location = new Point(567, 399);
-            button3.Name = "button3";
-            button3.Size = new Size(130, 45);
-            button3.TabIndex = 11;
-            button3.Text = "Save";
-            button3.UseVisualStyleBackColor = false;
+            btnAddCourse.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            btnAddCourse.BackColor = Color.FromArgb(15, 40, 84);
+            btnAddCourse.Cursor = Cursors.Hand;
+            btnAddCourse.FlatAppearance.BorderSize = 0;
+            btnAddCourse.FlatAppearance.MouseDownBackColor = Color.FromArgb(28, 77, 141);
+            btnAddCourse.FlatAppearance.MouseOverBackColor = Color.FromArgb(28, 77, 141);
+            btnAddCourse.FlatStyle = FlatStyle.Flat;
+            btnAddCourse.Font = new Font("Century Gothic", 11.25F, FontStyle.Bold);
+            btnAddCourse.ForeColor = Color.White;
+            btnAddCourse.Location = new Point(159, 399);
+            btnAddCourse.Name = "btnAddCourse";
+            btnAddCourse.Size = new Size(130, 45);
+            btnAddCourse.TabIndex = 8;
+            btnAddCourse.Text = "+  Add Course";
+            btnAddCourse.UseVisualStyleBackColor = false;
+            btnAddCourse.Click += btnAddCourse_Click;
+            // 
+            // btnEditCourse
+            // 
+            btnEditCourse.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            btnEditCourse.BackColor = Color.FromArgb(28, 77, 141);
+            btnEditCourse.Cursor = Cursors.Hand;
+            btnEditCourse.FlatAppearance.BorderSize = 0;
+            btnEditCourse.FlatAppearance.MouseDownBackColor = Color.FromArgb(15, 40, 84);
+            btnEditCourse.FlatAppearance.MouseOverBackColor = Color.FromArgb(73, 136, 196);
+            btnEditCourse.FlatStyle = FlatStyle.Flat;
+            btnEditCourse.Font = new Font("Century Gothic", 11.25F, FontStyle.Bold);
+            btnEditCourse.ForeColor = Color.White;
+            btnEditCourse.Location = new Point(295, 399);
+            btnEditCourse.Name = "btnEditCourse";
+            btnEditCourse.Size = new Size(130, 45);
+            btnEditCourse.TabIndex = 9;
+            btnEditCourse.Text = "Edit";
+            btnEditCourse.UseVisualStyleBackColor = false;
+            btnEditCourse.Click += btnEditCourse_Click;
+            // 
+            // btnDeleteCourse
+            // 
+            btnDeleteCourse.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            btnDeleteCourse.BackColor = Color.FromArgb(192, 57, 43);
+            btnDeleteCourse.Cursor = Cursors.Hand;
+            btnDeleteCourse.FlatAppearance.BorderSize = 0;
+            btnDeleteCourse.FlatAppearance.MouseDownBackColor = Color.FromArgb(150, 40, 27);
+            btnDeleteCourse.FlatAppearance.MouseOverBackColor = Color.FromArgb(220, 76, 60);
+            btnDeleteCourse.FlatStyle = FlatStyle.Flat;
+            btnDeleteCourse.Font = new Font("Century Gothic", 11.25F, FontStyle.Bold);
+            btnDeleteCourse.ForeColor = Color.White;
+            btnDeleteCourse.Location = new Point(431, 399);
+            btnDeleteCourse.Name = "btnDeleteCourse";
+            btnDeleteCourse.Size = new Size(130, 45);
+            btnDeleteCourse.TabIndex = 10;
+            btnDeleteCourse.Text = "Delete";
+            btnDeleteCourse.UseVisualStyleBackColor = false;
+            btnDeleteCourse.Click += btnDeleteCourse_Click;
+            // 
+            // btnSaveCourses
+            // 
+            btnSaveCourses.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            btnSaveCourses.BackColor = Color.FromArgb(123, 175, 212);
+            btnSaveCourses.Cursor = Cursors.Hand;
+            btnSaveCourses.FlatAppearance.BorderSize = 0;
+            btnSaveCourses.FlatAppearance.MouseDownBackColor = Color.FromArgb(15, 40, 84);
+            btnSaveCourses.FlatAppearance.MouseOverBackColor = Color.FromArgb(73, 136, 196);
+            btnSaveCourses.FlatStyle = FlatStyle.Flat;
+            btnSaveCourses.Font = new Font("Century Gothic", 11.25F, FontStyle.Bold);
+            btnSaveCourses.ForeColor = Color.White;
+            btnSaveCourses.Location = new Point(567, 399);
+            btnSaveCourses.Name = "btnSaveCourses";
+            btnSaveCourses.Size = new Size(130, 45);
+            btnSaveCourses.TabIndex = 11;
+            btnSaveCourses.Text = "Save";
+            btnSaveCourses.UseVisualStyleBackColor = false;
+            btnSaveCourses.Click += btnSaveCourses_Click;
             // 
             // Course_Control
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.White;
-            Controls.Add(button3);
-            Controls.Add(button2);
-            Controls.Add(button1);
-            Controls.Add(dataGridView1);
-            Controls.Add(panel1);
-            Controls.Add(pictureBox1);
-            Controls.Add(label1);
+            Controls.Add(btnSaveCourses);
+            Controls.Add(btnDeleteCourse);
+            Controls.Add(btnEditCourse);
+            Controls.Add(btnAddCourse);
+            Controls.Add(dgvCourses);
+            Controls.Add(pnlHeaderDivider);
+            Controls.Add(picCourseIcon);
+            Controls.Add(lblCourseListTitle);
             Name = "Course_Control";
             Size = new Size(704, 460);
-            ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
-            ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
+            Load += Course_Control_Load;
+            ((System.ComponentModel.ISupportInitialize)picCourseIcon).EndInit();
+            ((System.ComponentModel.ISupportInitialize)dgvCourses).EndInit();
+            cmsCourses.ResumeLayout(false);
             ResumeLayout(false);
         }
 
         #endregion
 
-        private Label label1;
-        private PictureBox pictureBox1;
-        private Panel panel1;
-        private DataGridView dataGridView1;
-        private Button button1;
-        private Button button2;
-        private Button button3;
+        private Label lblCourseListTitle;
+        private PictureBox picCourseIcon;
+        private Panel pnlHeaderDivider;
+        private DataGridView dgvCourses;
+        private ContextMenuStrip cmsCourses;
+        private ToolStripMenuItem tsmiDeleteCourse;
+        private Button btnAddCourse;
+        private Button btnEditCourse;
+        private Button btnDeleteCourse;
+        private Button btnSaveCourses;
     }
 }
