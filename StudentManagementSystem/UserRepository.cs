@@ -206,6 +206,66 @@ namespace StudentManagementSystem
             return dt;
         }
 
+        /// <summary>
+        /// Search sa user accounts base sa username, role, admin code,
+        /// employee number, o office. Para sa Sidebar Search sa AdministratorControl.
+        /// Admin lang ang gusto makita sa results, mao nga i-check sa caller ang role.
+        /// Kung blank ang searchText, mu-balik ang tanang users (parehas sa GetAllUsers).
+        /// </summary>
+        public DataTable SearchUsers(string? searchText)
+        {
+            DataTable dt = new DataTable();
+
+            using (MySqlConnection conn = new MySqlConnection(connString))
+            {
+                conn.Open();
+
+                string trimmed = (searchText ?? string.Empty).Trim();
+
+                const string baseQuery = @"
+                    SELECT
+                        u.userId AS 'User ID',
+                        u.username AS 'Username',
+                        u.role AS 'Role',
+                        COALESCE(a.adminCode, r.employeeNo, 'N/A') AS 'Code / Employee No',
+                        COALESCE(r.office, 'N/A') AS 'Office'
+                    FROM users u
+                    LEFT JOIN Administrator a ON u.userId = a.userId
+                    LEFT JOIN RegistrarStaff r ON u.userId = r.userId";
+
+                string query;
+                using (MySqlCommand cmd = new MySqlCommand())
+                {
+                    cmd.Connection = conn;
+
+                    if (trimmed.Length == 0)
+                    {
+                        query = baseQuery + " ORDER BY u.userId ASC";
+                    }
+                    else
+                    {
+                        query = baseQuery + @"
+                    WHERE u.username LIKE @searchText
+                       OR u.role LIKE @searchText
+                       OR a.adminCode LIKE @searchText
+                       OR r.employeeNo LIKE @searchText
+                       OR r.office LIKE @searchText
+                    ORDER BY u.userId ASC";
+                        cmd.Parameters.AddWithValue("@searchText", $"%{trimmed}%");
+                    }
+
+                    cmd.CommandText = query;
+
+                    using (MySqlDataAdapter adapter = new MySqlDataAdapter(cmd))
+                    {
+                        adapter.Fill(dt);
+                    }
+                }
+            }
+
+            return dt;
+        }
+
         public bool DeleteUser(int userId, out string errorMessage)
         {
             errorMessage = string.Empty;

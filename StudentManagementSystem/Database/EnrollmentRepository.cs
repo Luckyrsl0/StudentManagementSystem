@@ -235,6 +235,78 @@ namespace StudentManagementSystem
             return dt;
         }
 
+        /// <summary>
+        /// Search sa enrollments base sa student ID, ngalan sa estudyante,
+        /// course code/name, school year, semester, o status.
+        /// Gamit sa Sidebar Search ug sa global SearchResultsControl.
+        /// Kung blank ang searchText, mu-balik ang tanang enrollments (parehas sa GetAllEnrollments).
+        /// </summary>
+        public DataTable SearchEnrollments(string? searchText)
+        {
+            DataTable dt = new DataTable();
+
+            using (MySqlConnection conn = new MySqlConnection(connString))
+            {
+                conn.Open();
+
+                string trimmed = (searchText ?? string.Empty).Trim();
+
+                const string baseQuery = @"
+                    SELECT
+                        e.enrollmentId,
+                        e.studentId AS 'Student ID',
+                        CONCAT(s.firstName, ' ', s.lastName) AS 'Student Name',
+                        e.courseId,
+                        c.courseCode AS 'Course Code',
+                        c.courseName AS 'Course Name',
+                        c.units AS 'Units',
+                        e.schoolYear AS 'School Year',
+                        e.semester AS 'Semester',
+                        e.status AS 'Status',
+                        e.enrollmentDate AS 'Date Enrolled',
+                        COALESCE(u.username, 'N/A') AS 'Enrolled By'
+                    FROM Enrollments e
+                    INNER JOIN Students s ON e.studentId = s.studentId
+                    INNER JOIN Courses c ON e.courseId = c.courseId
+                    LEFT JOIN users u ON e.enrolledBy = u.userId";
+
+                string query;
+                using (MySqlCommand cmd = new MySqlCommand())
+                {
+                    cmd.Connection = conn;
+
+                    if (trimmed.Length == 0)
+                    {
+                        query = baseQuery + " ORDER BY e.schoolYear DESC, e.semester ASC, s.lastName ASC, c.courseCode ASC";
+                    }
+                    else
+                    {
+                        query = baseQuery + @"
+                    WHERE e.studentId LIKE @searchText
+                       OR s.firstName LIKE @searchText
+                       OR s.lastName LIKE @searchText
+                       OR CONCAT(s.firstName, ' ', s.lastName) LIKE @searchText
+                       OR c.courseCode LIKE @searchText
+                       OR c.courseName LIKE @searchText
+                       OR e.schoolYear LIKE @searchText
+                       OR e.semester LIKE @searchText
+                       OR e.status LIKE @searchText
+                    ORDER BY e.schoolYear DESC, e.semester ASC, s.lastName ASC, c.courseCode ASC";
+                        cmd.Parameters.AddWithValue("@searchText", $"%{trimmed}%");
+                    }
+
+                    cmd.CommandText = query;
+
+                    using (MySqlDataAdapter adapter = new MySqlDataAdapter(cmd))
+                    {
+                        adapter.Fill(dt);
+                    }
+                }
+            }
+
+            return dt;
+        }
+
         public bool Delete(int enrollmentId, out string errorMessage)
         {
             errorMessage = string.Empty;

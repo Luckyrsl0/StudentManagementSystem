@@ -1,12 +1,16 @@
 ﻿using MySqlConnector;
 using StudentManagementSystem.Model;
 using System;
+using System.Data;
 using System.Windows.Forms;
 
 namespace StudentManagementSystem.Control
 {
-    public partial class StudentControl : UserControl
+    public partial class StudentControl : UserControl, ISearchableControl
     {
+        // Ang gi-search nga text gikan sa sidebar (null kung wala pa)
+        private string? activeSearchText;
+
         public StudentControl()
         {
             InitializeComponent();
@@ -27,12 +31,48 @@ namespace StudentManagementSystem.Control
             {
                 var repo = new StudentRepository();
                 dataGridView1.DataSource = repo.GetAllStudents();
+
+                // Kung naay active nga search gikan sa sidebar, i-apply dayon
+                if (!string.IsNullOrWhiteSpace(activeSearchText) &&
+                    dataGridView1.DataSource is DataTable table)
+                {
+                    SearchFilterHelper.ApplyRowFilter(table, activeSearchText);
+                }
             }
             catch (Exception ex)
             {
                 MessageBox.Show($"Unable to load student records: {ex.Message}",
                     "Database Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
+        }
+
+        // ===== Sidebar Search support =====
+
+        /// <summary>
+        /// Tawagon sa MainForm kung mag-type ang user sa sidebar search box.
+        /// Naka-live filter ni sa DataTable so dili na kinahanglan mag-query sa DB.
+        /// </summary>
+        public void ApplySearch(string searchText)
+        {
+            activeSearchText = searchText;
+
+            if (dataGridView1.DataSource is not DataTable table)
+                return;
+
+            SearchFilterHelper.ApplyRowFilter(table, searchText);
+        }
+
+        /// <summary>
+        /// Tawagon sa MainForm kung manglimpyo na ang sidebar search box.
+        /// </summary>
+        public void ClearSearch()
+        {
+            activeSearchText = null;
+
+            if (dataGridView1.DataSource is not DataTable table)
+                return;
+
+            SearchFilterHelper.ApplyRowFilter(table, null);
         }
 
         public void EditSelectedStudent(object? sender, EventArgs e)

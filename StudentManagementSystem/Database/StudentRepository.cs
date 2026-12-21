@@ -130,6 +130,68 @@ namespace StudentManagementSystem
             return table;
         }
 
+        /// <summary>
+        /// Search sa students base sa bisan unsang text (ID, ngalan, program, o email).
+        /// Gamit sa Sidebar Search ug sa global SearchResultsControl.
+        /// Kung blank ang searchText, mu-balik ang tanang students (parehas sa GetAllStudents).
+        /// </summary>
+        public DataTable SearchStudents(string? searchText)
+        {
+            DataTable table = new DataTable();
+
+            using (MySqlConnection conn = new MySqlConnection(connString))
+            {
+                conn.Open();
+
+                string trimmed = (searchText ?? string.Empty).Trim();
+
+                const string baseQuery = @"
+                    SELECT
+                        studentId AS 'Student ID',
+                        firstName AS 'First Name',
+                        lastName AS 'Last Name',
+                        birthDate AS 'Birth Date',
+                        program AS 'Program',
+                        yearLevel AS 'Year Level',
+                        email AS 'Email'
+                    FROM students";
+
+                string query;
+                using (MySqlCommand cmd = new MySqlCommand())
+                {
+                    cmd.Connection = conn;
+
+                    if (trimmed.Length == 0)
+                    {
+                        query = baseQuery + " ORDER BY lastName, firstName";
+                    }
+                    else
+                    {
+                        // LIKE filter sa tanang importanteng columns (case-insensitive)
+                        query = baseQuery + @"
+                    WHERE studentId LIKE @searchText
+                       OR firstName LIKE @searchText
+                       OR lastName LIKE @searchText
+                       OR CONCAT(firstName, ' ', lastName) LIKE @searchText
+                       OR program LIKE @searchText
+                       OR email LIKE @searchText
+                       OR CAST(yearLevel AS CHAR) LIKE @searchText
+                    ORDER BY lastName, firstName";
+                        cmd.Parameters.AddWithValue("@searchText", $"%{trimmed}%");
+                    }
+
+                    cmd.CommandText = query;
+
+                    using (MySqlDataReader reader = cmd.ExecuteReader())
+                    {
+                        table.Load(reader);
+                    }
+                }
+            }
+
+            return table;
+        }
+
         public bool Delete(string studentId)
         {
             if (string.IsNullOrWhiteSpace(studentId))

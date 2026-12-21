@@ -7,10 +7,12 @@ using StudentManagementSystem.Model;
 
 namespace StudentManagementSystem.Control
 {
-    public partial class Course_Control : UserControl
+    public partial class Course_Control : UserControl, ISearchableControl
     {
         private readonly CourseRepository courseRepository = new CourseRepository();
         private DataTable? courseTable;
+        // Ang gi-search nga text gikan sa sidebar (null kung wala pa)
+        private string? activeSearchText;
 
         public Course_Control()
         {
@@ -58,12 +60,55 @@ namespace StudentManagementSystem.Control
                 dgvCourses.DataSource = courseTable;
                 ConfigureGridColumns();
                 SetEditMode(false);
+
+                // Kung naay active nga search gikan sa sidebar, i-apply dayon
+                // aron magpadayon ang filter bisan paghuman sa save/reload
+                if (!string.IsNullOrWhiteSpace(activeSearchText))
+                {
+                    SearchFilterHelper.ApplyRowFilter(courseTable, activeSearchText);
+                }
             }
             catch (Exception ex)
             {
                 MessageBox.Show($"Failed to load courses:\n{ex.Message}",
                     "Database Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
+        }
+
+
+        /// <summary>
+        /// Tawagon sa MainForm kung mag-type ang user sa sidebar search box.
+        /// Naka-live filter ni sa DataTable. Kung naka-edit mode, i-suspend
+        /// una ang filter aron makita tanan ang gi-edit ug bag-ong rows.
+        /// </summary>
+        public void ApplySearch(string searchText)
+        {
+            activeSearchText = searchText;
+
+            if (courseTable == null)
+                return;
+
+            // Edit mode pa - i-apply dayon ang filter kung mahuman na ang edit
+            if (btnSaveCourses.Enabled)
+                return;
+
+            SearchFilterHelper.ApplyRowFilter(courseTable, searchText);
+        }
+
+        /// <summary>
+        /// Tawagon sa MainForm kung manglimpyo na ang sidebar search box.
+        /// </summary>
+        public void ClearSearch()
+        {
+            activeSearchText = null;
+
+            if (courseTable == null)
+                return;
+
+            if (btnSaveCourses.Enabled)
+                return; // Naka-edit mode pa - way filter nga naa pa
+
+            SearchFilterHelper.ApplyRowFilter(courseTable, null);
         }
 
         private void ConfigureGridColumns()
@@ -113,6 +158,18 @@ namespace StudentManagementSystem.Control
             }
 
             btnSaveCourses.Enabled = editing;
+
+            // Edit mode: i-clear una ang filter aron makita ang bag-ong row
+            // Human sa edit mode: i-apply dayon ang active nga sidebar search.
+            if (editing)
+            {
+                if (courseTable != null)
+                    SearchFilterHelper.ApplyRowFilter(courseTable, null);
+            }
+            else if (courseTable != null && !string.IsNullOrWhiteSpace(activeSearchText))
+            {
+                SearchFilterHelper.ApplyRowFilter(courseTable, activeSearchText);
+            }
         }
 
         private bool HasUnsavedChanges()

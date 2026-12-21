@@ -40,7 +40,6 @@ namespace StudentManagementSystem.Model
             if (s == null || !s.Validate())
                 return false;
 
-            // TODO: I-update sa database ang student nga naay studentId == s.StudentId
             return s.Save();
         }
 

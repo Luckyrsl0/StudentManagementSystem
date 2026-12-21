@@ -8,11 +8,13 @@ using System.Windows.Forms;
 
 namespace StudentManagementSystem.Control
 {
-    public partial class AdministratorControl : UserControl
+    public partial class AdministratorControl : UserControl, ISearchableControl
     {
         private readonly Administrator? currentAdmin;
         private bool isPasswordVisible = false;
         private readonly UserRepository userRepository = new UserRepository();
+        // Ang gi-search nga text gikan sa sidebar (null kung wala pa)
+        private string? activeSearchText;
         public AdministratorControl()
         {
             InitializeComponent();
@@ -173,12 +175,47 @@ namespace StudentManagementSystem.Control
                 userData.ReadOnly = true;
                 userData.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
                 userData.AllowUserToAddRows = false;
+
+                // Kung naay active nga search gikan sa sidebar, i-apply dayon
+                if (!string.IsNullOrWhiteSpace(activeSearchText))
+                {
+                    SearchFilterHelper.ApplyRowFilter(
+                        userData.DataSource as DataTable, activeSearchText);
+                }
             }
             catch (Exception ex)
             {
                 MessageBox.Show($"Failed to load users: {ex.Message}",
                     "Database Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
+        }
+
+
+        /// <summary>
+        /// Tawagon sa MainForm kung mag-type ang user sa sidebar search box.
+        /// Naka-live filter ni sa DataTable so dili na kinahanglan mag-query sa DB.
+        /// </summary>
+        public void ApplySearch(string searchText)
+        {
+            activeSearchText = searchText;
+
+            if (userData.DataSource is not DataTable table)
+                return;
+
+            SearchFilterHelper.ApplyRowFilter(table, searchText);
+        }
+
+        /// <summary>
+        /// Tawagon sa MainForm kung manglimpyo na ang sidebar search box.
+        /// </summary>
+        public void ClearSearch()
+        {
+            activeSearchText = null;
+
+            if (userData.DataSource is not DataTable table)
+                return;
+
+            SearchFilterHelper.ApplyRowFilter(table, null);
         }
 
         private void clearBtn_Click(object? sender, EventArgs e)

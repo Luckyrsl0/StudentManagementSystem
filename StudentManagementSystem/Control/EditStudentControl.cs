@@ -17,7 +17,6 @@ namespace StudentManagementSystem.Control
         internal Button SaveButton => btnSave;
         internal Button CancelButton => btnCancel;
 
-        // Kinahanglan ni para ma-open sa Visual Studio WinForms Designer
         public EditStudentControl()
         {
             InitializeComponent();

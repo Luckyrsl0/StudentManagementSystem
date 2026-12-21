@@ -109,6 +109,8 @@
             filterText.PlaceholderText = "Search...";
             filterText.Size = new Size(238, 20);
             filterText.TabIndex = 10;
+            filterText.TextChanged += filterText_TextChanged;
+            filterText.KeyDown += filterText_KeyDown;
             // 
             // addBtn
             // 

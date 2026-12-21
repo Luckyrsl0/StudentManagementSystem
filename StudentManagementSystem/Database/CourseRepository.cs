@@ -177,6 +177,66 @@ namespace StudentManagementSystem
             return dt;
         }
 
+        /// <summary>
+        /// Search sa courses base sa course code, name, department, o description.
+        /// Gamit sa Sidebar Search ug sa global SearchResultsControl.
+        /// Kung blank ang searchText, mu-balik ang tanang courses (parehas sa GetAllCourses).
+        /// </summary>
+        public DataTable SearchCourses(string? searchText)
+        {
+            DataTable dt = new DataTable();
+
+            using (MySqlConnection conn = new MySqlConnection(connString))
+            {
+                conn.Open();
+
+                string trimmed = (searchText ?? string.Empty).Trim();
+
+                const string baseQuery = @"
+                    SELECT
+                        c.courseId,
+                        c.courseCode AS 'Course Code',
+                        c.courseName AS 'Course Name',
+                        c.units AS 'Units',
+                        c.department AS 'Department',
+                        c.description AS 'Description',
+                        COALESCE(u.username, 'N/A') AS 'Created By'
+                    FROM Courses c
+                    LEFT JOIN users u ON c.createdBy = u.userId";
+
+                string query;
+                using (MySqlCommand cmd = new MySqlCommand())
+                {
+                    cmd.Connection = conn;
+
+                    if (trimmed.Length == 0)
+                    {
+                        query = baseQuery + " ORDER BY c.courseCode ASC";
+                    }
+                    else
+                    {
+                        query = baseQuery + @"
+                    WHERE c.courseCode LIKE @searchText
+                       OR c.courseName LIKE @searchText
+                       OR c.department LIKE @searchText
+                       OR c.description LIKE @searchText
+                       OR CAST(c.units AS CHAR) LIKE @searchText
+                    ORDER BY c.courseCode ASC";
+                        cmd.Parameters.AddWithValue("@searchText", $"%{trimmed}%");
+                    }
+
+                    cmd.CommandText = query;
+
+                    using (MySqlDataAdapter adapter = new MySqlDataAdapter(cmd))
+                    {
+                        adapter.Fill(dt);
+                    }
+                }
+            }
+
+            return dt;
+        }
+
         public bool Delete(int courseId, out string errorMessage)
         {
             errorMessage = string.Empty;

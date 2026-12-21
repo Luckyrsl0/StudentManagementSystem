@@ -6,10 +6,12 @@ using StudentManagementSystem.Model;
 
 namespace StudentManagementSystem.Control
 {
-    public partial class EnrollmentsControl : UserControl
+    public partial class EnrollmentsControl : UserControl, ISearchableControl
     {
         private readonly EnrollmentRepository enrollmentRepository = new EnrollmentRepository();
         private EnrollStudentFormControl? enrollFormControl;
+        // Ang gi-search nga text gikan sa sidebar (null kung wala pa)
+        private string? activeSearchText;
 
         public EnrollmentsControl()
         {
@@ -33,12 +35,51 @@ namespace StudentManagementSystem.Control
                 DataTable dt = enrollmentRepository.GetAllEnrollments();
                 dgvEnrollments.DataSource = dt;
                 ConfigureGridColumns();
+
+                // Kung naay active nga search gikan sa sidebar, i-apply dayon
+                if (!string.IsNullOrWhiteSpace(activeSearchText))
+                {
+                    SearchFilterHelper.ApplyRowFilter(dt, activeSearchText);
+                }
             }
             catch (Exception ex)
             {
                 MessageBox.Show($"Failed to load enrollments:\n{ex.Message}",
                     "Database Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
+        }
+
+        
+
+        /// <summary>
+        /// Tawagon sa MainForm kung mag-type ang user sa sidebar search box.
+        /// Naka-live filter ni sa DataTable so dili na kinahanglan mag-query sa DB.
+        /// </summary>
+        public void ApplySearch(string searchText)
+        {
+            activeSearchText = searchText;
+
+            // Kung abli gihapon ang enroll form, dili na dapat mag-filter
+            if (enrollFormControl != null && enrollFormControl.Visible)
+                return;
+
+            if (dgvEnrollments.DataSource is not DataTable table)
+                return;
+
+            SearchFilterHelper.ApplyRowFilter(table, searchText);
+        }
+
+        /// <summary>
+        /// Tawagon sa MainForm kung manglimpyo na ang sidebar search box.
+        /// </summary>
+        public void ClearSearch()
+        {
+            activeSearchText = null;
+
+            if (dgvEnrollments.DataSource is not DataTable table)
+                return;
+
+            SearchFilterHelper.ApplyRowFilter(table, null);
         }
 
         private EnrollStudentFormControl EnsureFormControl()
@@ -89,6 +130,14 @@ namespace StudentManagementSystem.Control
             pnlFooter.Visible = true;
 
             ResumeLayout(true);
+
+            // Kung naay active nga search gikan sa sidebar, i-apply dayon
+            // sa enrollment list kay naka-balik na ang grid view.
+            if (!string.IsNullOrWhiteSpace(activeSearchText) &&
+                dgvEnrollments.DataSource is DataTable table)
+            {
+                SearchFilterHelper.ApplyRowFilter(table, activeSearchText);
+            }
         }
 
         private void EnrollFormControl_EnrollmentSaved(object? sender, EventArgs e)
