@@ -32,20 +32,20 @@
             DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
             DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
             pnlHeader = new Panel();
-            panel1 = new Panel();
-            label1 = new Label();
-            pictureBox1 = new PictureBox();
+            pnlHeaderDivider = new Panel();
+            lblEnrollmentsTitle = new Label();
+            picEnrollmentsIcon = new PictureBox();
             pnlGridCard = new Panel();
-            dataGridView1 = new DataGridView();
+            dgvEnrollments = new DataGridView();
             pnlBody = new Panel();
-            button2 = new Button();
-            button1 = new Button();
+            btnRemoveEnrollment = new Button();
+            btnEnrollStudent = new Button();
             pnlFooterBorder = new Panel();
             pnlFooter = new Panel();
             pnlHeader.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)picEnrollmentsIcon).BeginInit();
             pnlGridCard.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)dgvEnrollments).BeginInit();
             pnlBody.SuspendLayout();
             pnlFooter.SuspendLayout();
             SuspendLayout();
@@ -53,9 +53,9 @@
             // pnlHeader
             // 
             pnlHeader.BackColor = SystemColors.Control;
-            pnlHeader.Controls.Add(panel1);
-            pnlHeader.Controls.Add(label1);
-            pnlHeader.Controls.Add(pictureBox1);
+            pnlHeader.Controls.Add(pnlHeaderDivider);
+            pnlHeader.Controls.Add(lblEnrollmentsTitle);
+            pnlHeader.Controls.Add(picEnrollmentsIcon);
             pnlHeader.Dock = DockStyle.Top;
             pnlHeader.Location = new Point(0, 0);
             pnlHeader.Margin = new Padding(3, 2, 3, 2);
@@ -63,43 +63,44 @@
             pnlHeader.Size = new Size(704, 59);
             pnlHeader.TabIndex = 0;
             // 
-            // panel1
+            // pnlHeaderDivider
             // 
-            panel1.BackColor = Color.FromArgb(212, 212, 212);
-            panel1.Location = new Point(21, 55);
-            panel1.Margin = new Padding(3, 2, 3, 2);
-            panel1.Name = "panel1";
-            panel1.Size = new Size(655, 1);
-            panel1.TabIndex = 0;
+            pnlHeaderDivider.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            pnlHeaderDivider.BackColor = Color.FromArgb(212, 212, 212);
+            pnlHeaderDivider.Location = new Point(21, 55);
+            pnlHeaderDivider.Margin = new Padding(3, 2, 3, 2);
+            pnlHeaderDivider.Name = "pnlHeaderDivider";
+            pnlHeaderDivider.Size = new Size(655, 1);
+            pnlHeaderDivider.TabIndex = 0;
             // 
-            // label1
+            // lblEnrollmentsTitle
             // 
-            label1.AutoSize = true;
-            label1.BackColor = Color.Transparent;
-            label1.Font = new Font("Century Gothic", 21.75F, FontStyle.Bold);
-            label1.ForeColor = Color.FromArgb(15, 40, 84);
-            label1.Location = new Point(71, 9);
-            label1.Name = "label1";
-            label1.Size = new Size(174, 36);
-            label1.TabIndex = 2;
-            label1.Text = "Enrollments";
+            lblEnrollmentsTitle.AutoSize = true;
+            lblEnrollmentsTitle.BackColor = Color.Transparent;
+            lblEnrollmentsTitle.Font = new Font("Century Gothic", 21.75F, FontStyle.Bold);
+            lblEnrollmentsTitle.ForeColor = Color.FromArgb(15, 40, 84);
+            lblEnrollmentsTitle.Location = new Point(71, 9);
+            lblEnrollmentsTitle.Name = "lblEnrollmentsTitle";
+            lblEnrollmentsTitle.Size = new Size(174, 36);
+            lblEnrollmentsTitle.TabIndex = 2;
+            lblEnrollmentsTitle.Text = "Enrollments";
             // 
-            // pictureBox1
+            // picEnrollmentsIcon
             // 
-            pictureBox1.BackColor = Color.Transparent;
-            pictureBox1.Image = Properties.Resources.list;
-            pictureBox1.Location = new Point(22, 9);
-            pictureBox1.Margin = new Padding(3, 2, 3, 2);
-            pictureBox1.Name = "pictureBox1";
-            pictureBox1.Size = new Size(43, 37);
-            pictureBox1.SizeMode = PictureBoxSizeMode.Zoom;
-            pictureBox1.TabIndex = 3;
-            pictureBox1.TabStop = false;
+            picEnrollmentsIcon.BackColor = Color.Transparent;
+            picEnrollmentsIcon.Image = Properties.Resources.list;
+            picEnrollmentsIcon.Location = new Point(22, 9);
+            picEnrollmentsIcon.Margin = new Padding(3, 2, 3, 2);
+            picEnrollmentsIcon.Name = "picEnrollmentsIcon";
+            picEnrollmentsIcon.Size = new Size(43, 37);
+            picEnrollmentsIcon.SizeMode = PictureBoxSizeMode.Zoom;
+            picEnrollmentsIcon.TabIndex = 3;
+            picEnrollmentsIcon.TabStop = false;
             // 
             // pnlGridCard
             // 
             pnlGridCard.BackColor = Color.FromArgb(214, 230, 255);
-            pnlGridCard.Controls.Add(dataGridView1);
+            pnlGridCard.Controls.Add(dgvEnrollments);
             pnlGridCard.Dock = DockStyle.Fill;
             pnlGridCard.Location = new Point(24, 18);
             pnlGridCard.Margin = new Padding(3, 2, 3, 2);
@@ -108,21 +109,21 @@
             pnlGridCard.Size = new Size(656, 298);
             pnlGridCard.TabIndex = 0;
             // 
-            // dataGridView1
+            // dgvEnrollments
             // 
-            dataGridView1.AllowUserToAddRows = false;
-            dataGridView1.AllowUserToDeleteRows = false;
-            dataGridView1.AllowUserToResizeRows = false;
+            dgvEnrollments.AllowUserToAddRows = false;
+            dgvEnrollments.AllowUserToDeleteRows = false;
+            dgvEnrollments.AllowUserToResizeRows = false;
             dataGridViewCellStyle1.BackColor = Color.FromArgb(244, 248, 253);
             dataGridViewCellStyle1.Padding = new Padding(10, 0, 0, 0);
             dataGridViewCellStyle1.SelectionBackColor = Color.FromArgb(214, 230, 255);
             dataGridViewCellStyle1.SelectionForeColor = Color.FromArgb(15, 40, 84);
-            dataGridView1.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
-            dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-            dataGridView1.BackgroundColor = SystemColors.Control;
-            dataGridView1.BorderStyle = BorderStyle.None;
-            dataGridView1.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
-            dataGridView1.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
+            dgvEnrollments.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
+            dgvEnrollments.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvEnrollments.BackgroundColor = SystemColors.Control;
+            dgvEnrollments.BorderStyle = BorderStyle.None;
+            dgvEnrollments.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
+            dgvEnrollments.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
             dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle2.BackColor = Color.FromArgb(15, 40, 84);
             dataGridViewCellStyle2.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
@@ -131,9 +132,9 @@
             dataGridViewCellStyle2.SelectionBackColor = Color.FromArgb(15, 40, 84);
             dataGridViewCellStyle2.SelectionForeColor = Color.White;
             dataGridViewCellStyle2.WrapMode = DataGridViewTriState.False;
-            dataGridView1.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
-            dataGridView1.ColumnHeadersHeight = 42;
-            dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+            dgvEnrollments.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
+            dgvEnrollments.ColumnHeadersHeight = 42;
+            dgvEnrollments.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
             dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle3.BackColor = Color.White;
             dataGridViewCellStyle3.Font = new Font("Segoe UI", 9.5F);
@@ -142,21 +143,22 @@
             dataGridViewCellStyle3.SelectionBackColor = Color.FromArgb(214, 230, 255);
             dataGridViewCellStyle3.SelectionForeColor = Color.FromArgb(15, 40, 84);
             dataGridViewCellStyle3.WrapMode = DataGridViewTriState.False;
-            dataGridView1.DefaultCellStyle = dataGridViewCellStyle3;
-            dataGridView1.Dock = DockStyle.Fill;
-            dataGridView1.EnableHeadersVisualStyles = false;
-            dataGridView1.GridColor = Color.FromArgb(214, 230, 255);
-            dataGridView1.Location = new Point(1, 1);
-            dataGridView1.Margin = new Padding(3, 2, 3, 2);
-            dataGridView1.MultiSelect = false;
-            dataGridView1.Name = "dataGridView1";
-            dataGridView1.ReadOnly = true;
-            dataGridView1.RowHeadersVisible = false;
-            dataGridView1.RowHeadersWidth = 51;
-            dataGridView1.RowTemplate.Height = 38;
-            dataGridView1.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dataGridView1.Size = new Size(654, 296);
-            dataGridView1.TabIndex = 0;
+            dgvEnrollments.DefaultCellStyle = dataGridViewCellStyle3;
+            dgvEnrollments.Dock = DockStyle.Fill;
+            dgvEnrollments.EnableHeadersVisualStyles = false;
+            dgvEnrollments.GridColor = Color.FromArgb(214, 230, 255);
+            dgvEnrollments.Location = new Point(1, 1);
+            dgvEnrollments.Margin = new Padding(3, 2, 3, 2);
+            dgvEnrollments.MultiSelect = false;
+            dgvEnrollments.Name = "dgvEnrollments";
+            dgvEnrollments.ReadOnly = true;
+            dgvEnrollments.RowHeadersVisible = false;
+            dgvEnrollments.RowHeadersWidth = 51;
+            dgvEnrollments.RowTemplate.Height = 38;
+            dgvEnrollments.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dgvEnrollments.Size = new Size(654, 296);
+            dgvEnrollments.TabIndex = 0;
+            dgvEnrollments.CellDoubleClick += dgvEnrollments_CellDoubleClick;
             // 
             // pnlBody
             // 
@@ -170,43 +172,45 @@
             pnlBody.Size = new Size(704, 334);
             pnlBody.TabIndex = 1;
             // 
-            // button2
+            // btnRemoveEnrollment
             // 
-            button2.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            button2.BackColor = Color.FromArgb(255, 128, 128);
-            button2.Cursor = Cursors.Hand;
-            button2.FlatAppearance.BorderColor = Color.FromArgb(73, 136, 196);
-            button2.FlatAppearance.MouseDownBackColor = Color.FromArgb(189, 232, 245);
-            button2.FlatAppearance.MouseOverBackColor = Color.FromArgb(214, 230, 255);
-            button2.FlatStyle = FlatStyle.Flat;
-            button2.Font = new Font("Century Gothic", 11.25F, FontStyle.Bold);
-            button2.ForeColor = Color.White;
-            button2.Location = new Point(558, 13);
-            button2.Margin = new Padding(3, 2, 3, 2);
-            button2.Name = "button2";
-            button2.Size = new Size(122, 39);
-            button2.TabIndex = 0;
-            button2.Text = "Remove";
-            button2.UseVisualStyleBackColor = false;
+            btnRemoveEnrollment.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            btnRemoveEnrollment.BackColor = Color.FromArgb(255, 128, 128);
+            btnRemoveEnrollment.Cursor = Cursors.Hand;
+            btnRemoveEnrollment.FlatAppearance.BorderColor = Color.FromArgb(73, 136, 196);
+            btnRemoveEnrollment.FlatAppearance.MouseDownBackColor = Color.FromArgb(189, 232, 245);
+            btnRemoveEnrollment.FlatAppearance.MouseOverBackColor = Color.FromArgb(214, 230, 255);
+            btnRemoveEnrollment.FlatStyle = FlatStyle.Flat;
+            btnRemoveEnrollment.Font = new Font("Century Gothic", 11.25F, FontStyle.Bold);
+            btnRemoveEnrollment.ForeColor = Color.White;
+            btnRemoveEnrollment.Location = new Point(558, 13);
+            btnRemoveEnrollment.Margin = new Padding(3, 2, 3, 2);
+            btnRemoveEnrollment.Name = "btnRemoveEnrollment";
+            btnRemoveEnrollment.Size = new Size(122, 39);
+            btnRemoveEnrollment.TabIndex = 0;
+            btnRemoveEnrollment.Text = "Remove";
+            btnRemoveEnrollment.UseVisualStyleBackColor = false;
+            btnRemoveEnrollment.Click += btnRemoveEnrollment_Click;
             // 
-            // button1
+            // btnEnrollStudent
             // 
-            button1.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            button1.BackColor = Color.FromArgb(28, 77, 189);
-            button1.Cursor = Cursors.Hand;
-            button1.FlatAppearance.BorderSize = 0;
-            button1.FlatAppearance.MouseDownBackColor = Color.FromArgb(42, 79, 122);
-            button1.FlatAppearance.MouseOverBackColor = Color.FromArgb(28, 77, 141);
-            button1.FlatStyle = FlatStyle.Flat;
-            button1.Font = new Font("Century Gothic", 11.25F, FontStyle.Bold);
-            button1.ForeColor = Color.White;
-            button1.Location = new Point(420, 13);
-            button1.Margin = new Padding(3, 2, 3, 2);
-            button1.Name = "button1";
-            button1.Size = new Size(122, 39);
-            button1.TabIndex = 1;
-            button1.Text = "Enroll Student";
-            button1.UseVisualStyleBackColor = false;
+            btnEnrollStudent.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            btnEnrollStudent.BackColor = Color.FromArgb(28, 77, 189);
+            btnEnrollStudent.Cursor = Cursors.Hand;
+            btnEnrollStudent.FlatAppearance.BorderSize = 0;
+            btnEnrollStudent.FlatAppearance.MouseDownBackColor = Color.FromArgb(42, 79, 122);
+            btnEnrollStudent.FlatAppearance.MouseOverBackColor = Color.FromArgb(28, 77, 141);
+            btnEnrollStudent.FlatStyle = FlatStyle.Flat;
+            btnEnrollStudent.Font = new Font("Century Gothic", 11.25F, FontStyle.Bold);
+            btnEnrollStudent.ForeColor = Color.White;
+            btnEnrollStudent.Location = new Point(420, 13);
+            btnEnrollStudent.Margin = new Padding(3, 2, 3, 2);
+            btnEnrollStudent.Name = "btnEnrollStudent";
+            btnEnrollStudent.Size = new Size(122, 39);
+            btnEnrollStudent.TabIndex = 1;
+            btnEnrollStudent.Text = "Enroll Student";
+            btnEnrollStudent.UseVisualStyleBackColor = false;
+            btnEnrollStudent.Click += btnEnrollStudent_Click;
             // 
             // pnlFooterBorder
             // 
@@ -223,8 +227,8 @@
             pnlFooter.BackColor = SystemColors.Control;
             pnlFooter.BackgroundImage = Properties.Resources.wave2;
             pnlFooter.BackgroundImageLayout = ImageLayout.Stretch;
-            pnlFooter.Controls.Add(button1);
-            pnlFooter.Controls.Add(button2);
+            pnlFooter.Controls.Add(btnEnrollStudent);
+            pnlFooter.Controls.Add(btnRemoveEnrollment);
             pnlFooter.Controls.Add(pnlFooterBorder);
             pnlFooter.Dock = DockStyle.Bottom;
             pnlFooter.Location = new Point(0, 393);
@@ -244,11 +248,12 @@
             Margin = new Padding(3, 2, 3, 2);
             Name = "EnrollmentsControl";
             Size = new Size(704, 460);
+            Load += EnrollmentsControl_Load;
             pnlHeader.ResumeLayout(false);
             pnlHeader.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
+            ((System.ComponentModel.ISupportInitialize)picEnrollmentsIcon).EndInit();
             pnlGridCard.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
+            ((System.ComponentModel.ISupportInitialize)dgvEnrollments).EndInit();
             pnlBody.ResumeLayout(false);
             pnlFooter.ResumeLayout(false);
             ResumeLayout(false);
@@ -256,16 +261,17 @@
 
         #endregion
 
-        // Header
         private Panel pnlHeader;
-        private Panel panel1;
-        private PictureBox pictureBox1;
-        private Label label1;
+        private Panel pnlHeaderDivider;
+        private PictureBox picEnrollmentsIcon;
+        private Label lblEnrollmentsTitle;
+
         private Panel pnlGridCard;
-        private DataGridView dataGridView1;
+        private DataGridView dgvEnrollments;
         private Panel pnlBody;
-        private Button button2;
-        private Button button1;
+
+        private Button btnRemoveEnrollment;
+        private Button btnEnrollStudent;
         private Panel pnlFooterBorder;
         private Panel pnlFooter;
     }
